@@ -10,7 +10,7 @@ Las notas que no son decisiones de arquitectura están en el [apéndice](#notas-
 | ID | Título | Fecha | Estado |
 |---|---|---|---|
 | — | [Tecnología, base de datos, arquitectura del frontend y reglas de negocio](#1-tecnología) (T, B, A, R) | 05/10/2026 (B) | Estado por fila |
-| ADR-005 | [Plantillas fijas para exportación](#adr-005-plantillas-fijas-para-exportación--reemplazada-por-adr-007-y-adr-010) | — | Reemplazada por ADR-007 y ADR-010 |
+| ADR-005 | [Plantillas fijas para exportación](#adr-005-plantillas-fijas-para-exportación--vigente-actualizada-por-adr-007-y-adr-010) | — | Vigente (actualizada por ADR-007 y ADR-010) |
 | — | [Limpieza hexagonal del Sprint 1](#limpieza-hexagonal-del-sprint-1--reemplazada-por-adr-009) | — | Reemplazada por ADR-009 |
 | ADR-006 | [Monorepo de dos aplicaciones independientes](#adr-006-monorepo-de-dos-aplicaciones-independientes-15102026--reemplazada) | 15/10/2026 | Reemplazada (dos repositorios) |
 | ADR-007 | [SCORM 1.2 para Chamilo](#adr-007-scorm-12-para-chamilo-15102026) | 15/10/2026 | Vigente |
@@ -91,7 +91,7 @@ Estados posibles de cada decisión:
 | R12 | Tipos de documento: separata, diapositivas, guía de práctica, sílabo, transcripción | Derivado de HU-002 y del Anexo B (PDF, PPTX, transcripciones) | Propuesta |
 | R13 | Destinos Moodle y Chamilo | SP-003 y catálogo de HU-054 | Tomada en el prototipo |
 
-## ADR-005 Plantillas fijas para exportación · reemplazada por ADR-007 y ADR-010
+## ADR-005 Plantillas fijas para exportación · vigente (actualizada por ADR-007 y ADR-010)
 
 Moodle usa Moodle XML y Chamilo usa QTI 2.1 en ZIP con `imsmanifest.xml`, según
 SP-003 (no está en este repo). QTI 3.0 y SCORM quedan descartados.
