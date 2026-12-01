@@ -4,7 +4,7 @@
 
 **Proyecto:** Plataforma Docente  
 **Ciclo:** Sprint 2 — Atributos de Calidad (Norma ISO/IEC 25010)  
-**Fecha:** 16 de noviembre de 2026  
+**Fecha:** 16 de noviembre de 2026 (actualizado el 1 de diciembre de 2026 con QA-12 a QA-19)  
 **Líder de Calidad y Equipo:** Juan Alegría (Líder), Yan Liu Dai, Sergio Celi Vértiz, Silvana Díaz  
 
 ---
@@ -34,6 +34,33 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 | **QA-09** | Silvana | Usabilidad / Accesibilidad | Accesibilidad WCAG 2.1 AA en todas las vistas de la aplicación y recorrido completo solo con teclado. | 0 violaciones serias o críticas detectadas por axe. Recorrido completo con teclado sin bloqueos y con foco visible. | 8 vistas escaneadas con `@axe-core/playwright` (`accessibility.spec.ts`) con 0 violaciones serias o críticas. Flujo completo por teclado (Login → Curso → Unidad → Exportar Moodle XML) con `:focus-visible` verificado. | **Sí** | PR #21 de `Plataforma_Docente_frontend` integrado en `main`. |
 | **QA-10** | Silvana | Eficiencia de Desempeño y Seguridad | Presupuesto de JavaScript inicial y auditoría de vulnerabilidades npm en el frontend. | JavaScript inicial < 200 kB comprimido (gzip). CI falla si se excede el presupuesto o si `npm audit` detecta vulnerabilidades altas/críticas. | Carga diferida implementada (`React.lazy` y `Suspense`). JavaScript inicial medido: **63 177 bytes gzip** (~63,2 kB, 31,6 % del límite de 200 kB). `npm audit` reporta 11 vulnerabilidades moderadas y 0 altas o críticas (código 0 en CI). | **Sí** | PR #22 de `Plataforma_Docente_frontend` integrado en `main`. |
 | **QA-11** | Juan | Adecuación Funcional | Verificación frase por frase de guiones de audio (`audio_detonante` y `podcast_resumen`). Reverificación de recursos aprobados al leerlos. | Cada frase sustantiva respaldada exclusivamente en los fragmentos citados; frase sin respaldo deja el recurso `insufficient` con motivo detallado. Regla sube a v2. Audios aprobados con v1 se reverifican al leer. | `VERIFICATION_RULE_VERSION = 2`. Función `_check_audio_script` valida guiones frase a frase exclusivamente contra fragmentos citados. `upgrade_resource_verification` reverifica audios antiguos. 12 pruebas unitarias pasando en `test_audio_sentence_verification.py`. | **Sí** | PR #55 del backend integrado en `main`. |
+| **QA-12** | Juan (backend), Silvana (frontend) y Sergio (dominio) | Portabilidad / Seguridad | Dominio propio con HTTPS: `plataformadocente.dev` en Vercel y `api.plataformadocente.dev` en Render. | Certificado válido en ambos; `GET https://api.plataformadocente.dev/health` responde 200; redirección permanente de HTTP a HTTPS; 0 advertencias de contenido mixto; la dirección `.vercel.app` ya no se usa. | 6 de 7 comprobaciones cumplidas: certificados válidos, `/health` 200 por HTTPS, 301/308 de HTTP a HTTPS, CORS para el dominio, bundle apuntando a `api.plataformadocente.dev` y `.vercel.app` redirigida con 308. Falta la captura de la consola (F12) sin advertencias de contenido mixto. | **Parcial** (6/7) | `docs/evidence/QA-12/` (README y 5 capturas, 18/11/2026). |
+| **QA-13** | Silvana | Mantenibilidad | Limpieza de ramas remotas integradas y borrado automático de ramas al fusionar un PR. | 0 ramas remotas ya integradas en `main` (sin contar `main` ni `origin/HEAD`); «Automatically delete head branches» activado en ambos repositorios. | Ramas integradas eliminadas el 17/11/2026 y borrado automático activado en los dos repositorios. Comprobación del 01/12/2026: 0 ramas integradas pendientes en el backend y en el frontend (el frontend solo conserva la rama abierta del PR #41). | **Sí** | `docs/evidence/QA-13/` (README y 4 capturas). |
+| **QA-14** | Silvana | Usabilidad / Eficiencia de desempeño | Auditoría Lighthouse de las pantallas principales, en local y en producción. | Escritorio: Rendimiento ≥ 90, Accesibilidad ≥ 95, Buenas prácticas ≥ 90 y SEO ≥ 90. Móvil: Rendimiento ≥ 80. | Producción (19/11/2026, 4 pantallas × escritorio y móvil): Rendimiento 95–100, Accesibilidad 98–100, Buenas prácticas 100, SEO 91. LCP en escritorio de 550 a 1181 ms y en móvil de 1651 a 2762 ms; TBT 0 ms. | **Sí** | `Plataforma_Docente_frontend/docs/evidence/QA-14/` (README, informes locales e informes de producción en zip) y Frontend CI #87. |
+| **QA-15** | Sergio | Seguridad | Pruebas de inyección SQL en las rutas con entrada del usuario, análisis estático y pruebas e2e con cargas de inyección. | X = 1 − A/B = 1; 0 hallazgos altos de Bandit y Semgrep; pruebas e2e de inyección en verde. | 5 rutas probadas con comillas, comentarios SQL y operadores lógicos: 0 inyecciones, 0 errores 500 y aislamiento entre docentes (X = 1 − 0/5 = 1). Bandit: 0 altos (3 avisos B608 revisados). Semgrep: 0 bloqueantes. `test_sql_injection.py`: 2 pruebas en verde. La corrida con `sqlmap` del plan no tiene evidencia guardada. | **Sí** (sin `sqlmap`) | `docs/evidence/QA-15/` (`summary.md`, `bandit.txt`, `semgrep.txt`, `pytest-sqli.txt`). |
+| **QA-16** | Sergio | Fiabilidad | Límite por IP en las 7 rutas costosas y límite de tamaño del cuerpo; ráfaga de carga con el locustfile de QA-17. | 429 con `Retry-After`; 413 sobre 25 MB (subida) y 1 MB (JSON); durante la ráfaga, X = A/B = 1 en `/health` y el proceso no se reinicia. | Ráfaga del 19/11/2026: `/health` respondió 19 816 de 19 816 consultas sin error (X = 1,00; media 106 ms, p95 160 ms). El exceso de pedidos se rechazó con 429 (837 de 897 `POST /generation-requests`). Pruebas e2e del 429 y del 413: 2 en verde. | **Sí** | `docs/evidence/QA-16/` (`summary.md`, `burst.html`, CSV de Locust y `pytest-qa16.txt`). |
+| **QA-17** | Yan | Eficiencia de desempeño | Concurrencia con Locust: 10, 25, 50 y 100 docentes simultáneos durante 3 minutos por escalón, en la pila local. | Capacidad = máximo de usuarios con p95 < 1 s y errores < 1 %. | Con 100 usuarios: 50,2 peticiones/s, p95 más alto 77 ms y 0 % de errores (0 de 9028). Media de 17,8 ms en las rutas reales. No se alcanzó el límite: capacidad ≥ 100 usuarios. | **Sí** | `docs/evidence/QA-17/` (informes HTML y CSV de Locust por escalón, `docker stats`). |
+| **QA-18** | Juan | Eficiencia de desempeño / Fiabilidad | Punto de quiebre con JMeter en escalones de 50 a 800 hilos y recuperación de `/health` al terminar la carga. | Punto de quiebre = primer escalón con p95 > 5 s o errores > 5 %; peticiones por segundo del último escalón que cumple; `/health` responde 200 en < 1 s en menos de 10 s. | Cumplen 50, 100 y 200 hilos; el punto de quiebre está en 400 hilos (p95 12 525 ms). Último escalón que cumple: 200 hilos con 50,12 peticiones/s (p95 3 236 ms, 0,07 % de errores). 0 errores 5xx. Recuperación: 0,00 s (primer sondeo 200 en 227 ms). Solo se midió la corrida base; la corrida después de QA-16 quedó pendiente. | **Sí** (corrida base) | `docs/evidence/QA-18/` (`summary.md`, `run1-tiers.md`, `run1-statistics.json`, `run1-recovery.txt`). |
+| **QA-19** | Juan | N/A (Cierre) | Informe final con las medidas ISO/IEC 25023 de QA-01 a QA-19. | Tabla con medida, fórmula, valor medido, meta, cumplimiento y evidencia; sin resultados inventados; lo no medido queda como pendiente. | Tabla de la sección 2.1 y conclusión final de la sección 3.7. | **Sí** | Este documento. |
+
+
+### 2.1. Medidas ISO/IEC 25023 (QA-12 a QA-18)
+
+| ID | Medida ISO/IEC 25023 | Fórmula | Valor medido | Meta | ¿Cumple? | Evidencia |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- |
+| **QA-12** | Comprobaciones del dominio con HTTPS (sin medida 25023 asignada en la ficha) | X = A/B (A = comprobaciones cumplidas, B = comprobaciones) | X = 6/7 = 0,86 | X = 1 | **Parcial** | `docs/evidence/QA-12/` |
+| **QA-13** | Ramas integradas pendientes (sin medida 25023 asignada en la ficha) | A = ramas remotas integradas en `main`, sin `main` ni `origin/HEAD` | A = 0 en el backend y 0 en el frontend (01/12/2026) | A = 0 y borrado automático activo | **Sí** | `docs/evidence/QA-13/` |
+| **QA-14** | UAc-1-G Accesibilidad para usuarios con discapacidad | Puntaje de accesibilidad de Lighthouse | 98–100 en producción (escritorio y móvil) | ≥ 95 (escritorio) | **Sí** | `Plataforma_Docente_frontend/docs/evidence/QA-14/` |
+| **QA-14** | PTb-1-G Tiempo medio de respuesta | LCP medio por pantalla | Escritorio: 772 ms (550–1181). Móvil: 1936 ms (1651–2762) | Registrar LCP; Rendimiento ≥ 90 escritorio y ≥ 80 móvil | **Sí** | Ídem |
+| **QA-15** | SCo-1-G Controlabilidad del acceso; SIn-2-G Prevención de corrupción de datos internos | X = 1 − A/B (A = rutas con inyección confirmada, B = rutas probadas) | X = 1 − 0/5 = 1 | X = 1 | **Sí** (sin `sqlmap`) | `docs/evidence/QA-15/` |
+| **QA-16** | RAv-1-G Disponibilidad del sistema; RFt-1-G Prevención de fallos | X = A/B (A = respuestas 200 de `/health` durante la ráfaga, B = consultas a `/health`) | X = 19 816 / 19 816 = 1,00 | X = 1 | **Sí** | `docs/evidence/QA-16/` |
+| **QA-17** | PTb-1-G Tiempo medio de respuesta | Media en ms de las rutas reales por escalón | 21,2 / 18,2 / 17,0 / 17,8 ms con 10 / 25 / 50 / 100 usuarios | p95 < 1 s | **Sí** | `docs/evidence/QA-17/` |
+| **QA-17** | PTb-5-G Rendimiento medio | Peticiones por segundo por escalón | 5,2 / 13,0 / 25,8 / 50,2 peticiones/s | Registrar | **Sí** | Ídem |
+| **QA-17** | PCa-2-G Capacidad de acceso de usuarios | Máximo de usuarios con p95 < 1 s y errores < 1 % | ≥ 100 usuarios (p95 más alto 77 ms, 0 % de errores) | Registrar el máximo | **Sí** | Ídem |
+| **QA-18** | PCa-1-G Capacidad de procesamiento de transacciones | Peticiones por segundo del último escalón que cumple (p95 ≤ 5 s y errores ≤ 5 %) | 50,12 peticiones/s con 200 hilos; quiebre en 400 hilos | Registrar el punto de quiebre | **Sí** | `docs/evidence/QA-18/` |
+| **QA-18** | RRe-1-G Tiempo medio de recuperación | Segundos hasta que `/health` vuelve a 200 en < 1 s | 0,00 s | < 10 s | **Sí** | Ídem |
+
+Todas las mediciones de QA-15 a QA-18 se hicieron en la pila local (generador por reglas, sin Gemini); QA-12 y QA-14 se midieron en producción.
 
 ---
 
@@ -63,6 +90,22 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 
 ### 3.6. Portabilidad
 - **Interoperabilidad LMS:** Se comprobó de forma empírica y automatizada la compatibilidad con Moodle versión 5.3.1 (QA-03). La exportación de cuestionarios XML respeta la taxonomía del estándar, procesa entidades HTML adecuadamente y mapea las calificaciones porcentuales exactas requeridas por Moodle.
+
+
+### 3.7. Conclusión Final
+
+De los 19 escenarios del Sprint 2, 17 cumplen su meta (QA-15 y QA-18 con pendientes menores), QA-05 cumple en promedio y QA-12 cumple 6 de sus 7 comprobaciones. Los resultados medidos muestran:
+
+- **Seguridad y fiabilidad:** sin inyecciones SQL en las rutas probadas (QA-15), disponibilidad de 1,00 durante una ráfaga con límite por IP (QA-16) y recuperación inmediata tras el punto de quiebre (QA-18).
+- **Eficiencia de desempeño:** capacidad de al menos 100 usuarios con p95 de 77 ms (QA-17) y punto de quiebre en 400 hilos, con 50,12 peticiones/s en el último escalón que cumple (QA-18).
+- **Usabilidad:** accesibilidad de 98 a 100 en Lighthouse (QA-14) y 0 violaciones serias en axe (QA-09).
+- **Mantenibilidad y portabilidad:** dominio propio con HTTPS (QA-12) y repositorios sin ramas integradas pendientes (QA-13).
+
+**Pendientes registrados (no medidos):**
+- QA-12: captura de la consola (F12) sin advertencias de contenido mixto.
+- QA-15: corrida con `sqlmap` indicada en el plan.
+- QA-18: segunda corrida de JMeter después de QA-16.
+- Las pruebas de carga se hicieron en la pila local; no se midió la capacidad del plan gratuito de Render y Neon.
 
 ---
 
