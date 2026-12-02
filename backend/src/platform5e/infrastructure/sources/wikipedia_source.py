@@ -11,6 +11,7 @@ from urllib.parse import quote
 import httpx
 
 from platform5e.application.ports.outbound.open_educational_resource_port import OpenEducationalResourcePort
+from platform5e.infrastructure.sources.web_page_extractor import clean_extracted_web_text
 
 # La política de Wikimedia exige un User-Agent con datos de contacto (https://w.wiki/4WJS); sin ellos responde 403.
 USER_AGENT_HEADER: str = (
@@ -78,9 +79,8 @@ class WikipediaSource(OpenEducationalResourcePort):
             target_page = pages[0]
             raw_text = target_page.get("extract") or ""
             trailing_match = _TRAILING_SECTIONS_REGEX.search(raw_text)
-            cleaned_text = (
-                raw_text[: trailing_match.start()] if trailing_match else raw_text
-            ).strip()[:MAX_ARTICLE_CHARS]
+            sliced_text = raw_text[: trailing_match.start()] if trailing_match else raw_text
+            cleaned_text = clean_extracted_web_text(sliced_text)[:MAX_ARTICLE_CHARS]
 
             if len(cleaned_text) < 300:  # Desambiguaciones o páginas demasiado cortas
                 continue

@@ -38,6 +38,9 @@ _NOISE_CLASSES_OR_IDS: frozenset[str] = frozenset(
         "printfooter",
         "sistersitebox",
         "infobox",
+        "mwe-math-element",
+        "mwe-math-mathml-inline",
+        "mwe-math-mathml-display",
     }
 )
 
@@ -55,7 +58,7 @@ _TITLE_SUFFIX_REGEX: re.Pattern[str] = re.compile(
 class _ReadableHTMLParser(HTMLParser):
     """Extrae el título (<title>) y el texto visible ignorando scripts, estilos, navegación y notas."""
 
-    _IGNORED_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside", "iframe", "sup"}
+    _IGNORED_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside", "iframe", "sup", "math"}
     _VOID_TAGS = {
         "area",
         "base",
@@ -201,9 +204,38 @@ def validate_public_http_url(raw_url: str) -> str:
     return cleaned
 
 
+def _strip_latex_blocks(text: str) -> str:
+    """Elimina bloques LaTeX tipo {\\displaystyle ...} generados por Wikimedia."""
+    result: list[str] = []
+    idx = 0
+    marker = "{\\displaystyle"
+    while idx < len(text):
+        start = text.find(marker, idx)
+        if start == -1:
+            result.append(text[idx:])
+            break
+        result.append(text[idx:start])
+        depth = 0
+        end = start
+        while end < len(text):
+            ch = text[end]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    end += 1
+                    break
+            end += 1
+        idx = end
+    return "".join(result)
+
+
 def clean_extracted_web_text(text: str) -> str:
-    """Elimina marcas de edición, notas al pie entre corchetes y secciones finales de bibliografía."""
-    cleaned = re.sub(r"\[editar\]", "", text, flags=re.IGNORECASE)
+    """Elimina marcas de edición, encabezados de Wikipedia, fórmulas LaTeX y secciones de bibliografía."""
+    cleaned = _strip_latex_blocks(text)
+    cleaned = re.sub(r"^\s*Wikipedia,\s*la\s+enciclopedia\s+libre\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\[editar\]", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\[\s*(?:nota\s*|cita requerida)?\d+\s*\]", "", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"\[\s*(?:cita requerida|editar)\s*\]", "", cleaned, flags=re.IGNORECASE)
 
@@ -250,7 +282,10 @@ class WebPageExtractor(WebContentFetcherPort):
         response: httpx.Response | None = None
         for _ in range(MAX_REDIRECTS + 1):
             try:
-                response = self._client.get(current_url)
+                try:
+                    response = self._client.get(current_url)
+                except httpx.RemoteProtocolError:
+                    response = self._client.get(current_url)
             except httpx.TimeoutException as exc:
                 raise MaterialError(
                     "URL_TIMEOUT",
