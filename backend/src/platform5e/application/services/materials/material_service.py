@@ -34,7 +34,7 @@ NO_TEXT_FOUND_MESSAGE: str = (
     "No se encontró texto en el archivo. Si es un PDF escaneado (solo imágenes), "
     "súbelo como PDF con texto seleccionable o copia el contenido en un TXT."
 )
-RELEVANCE_WARNING_THRESHOLD: float = 0.06
+RELEVANCE_WARNING_THRESHOLD: float = 0.10
 RELEVANCE_WARNING_MESSAGE: str = (
     "Este material parece no tener relación con tu unidad. ¿Deseas conservarlo?"
 )
@@ -387,6 +387,7 @@ class MaterialService:
         except MaterialError:
             raise
         except Exception as exc:
+            logger.exception("Error consultando fuente abierta para tema %r", cleaned_topic)
             raise MaterialError(
                 "SOURCE_UNAVAILABLE",
                 "No se pudo consultar la fuente abierta. Revisa la conexión del servidor.",
@@ -466,7 +467,19 @@ class MaterialService:
                 503,
             )
 
-        fetched = self._web_fetcher_port.fetch(url)
+        try:
+            fetched = self._web_fetcher_port.fetch(url)
+        except MaterialError as exc:
+            logger.warning("Error controlado al importar URL %r (%s): %s", url, exc.code, exc.message)
+            raise
+        except Exception as exc:
+            logger.exception("Error inesperado al importar material desde URL %r", url)
+            raise MaterialError(
+                "URL_FETCH_ERROR",
+                "No se pudo importar el contenido de la URL en este momento.",
+                503,
+            ) from exc
+
         final_url = fetched["url"]
         title = fetched["title"]
         text = fetched["text"]
