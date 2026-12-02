@@ -1,4 +1,3 @@
-@'
 -- migrate:up
 CREATE TABLE IF NOT EXISTS ep004_referentes (
     id VARCHAR(64) PRIMARY KEY,
@@ -20,4 +19,3 @@ DROP INDEX IF EXISTS idx_ep004_referentes_document_id;
 DROP INDEX IF EXISTS idx_ep004_referentes_unit_id;
 DROP INDEX IF EXISTS idx_ep004_referentes_teacher_id;
 DROP TABLE IF EXISTS ep004_referentes;
-'@ | Set-Content -Encoding UTF8 backend/database/migrations/20261202000001_referents.sql

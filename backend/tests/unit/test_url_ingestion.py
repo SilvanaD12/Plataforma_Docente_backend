@@ -15,7 +15,7 @@ from platform5e.infrastructure.sources.web_page_extractor import (
     extract_readable_text,
     validate_public_http_url,
 )
-
+from platform5e.infrastructure.sources.web_page_extractor import clean_extracted_web_text
 
 class _InMemoryTeacherRepo:
     def __init__(self, courses: list[dict[str, Any]]) -> None:
@@ -216,3 +216,23 @@ def test_material_service_create_from_url_ingests_and_isolates_units() -> None:
     with pytest.raises(MaterialError) as exc_info:
         service.create_from_url(teacher_id="docente-1", unit_id="u-ajena", url="https://ejemplo.org/bd")
     assert exc_info.value.status_code == 404
+
+def test_clean_extracted_web_text_strips_wikipedia_header_latex_and_references() -> None:
+    raw = (
+        "Wikipedia, la enciclopedia libre\n"
+        "[editar]\n"
+        "La transformada de Fourier relaciona una señal con su espectro "
+        "{\\displaystyle \\hat{f}(\\xi) = \\int_{-\\infty}^{\\infty} f(x) e^{-2\\pi i x \\xi}\\,dx} "
+        "en análisis armónico [1].\n\n"
+        "Referencias\n"
+        "1. Ejemplo de referencia externa."
+    )
+
+    cleaned = clean_extracted_web_text(raw)
+
+    assert "Wikipedia, la enciclopedia libre" not in cleaned
+    assert "\\displaystyle" not in cleaned
+    assert "[editar]" not in cleaned
+    assert "Referencias" not in cleaned
+    assert "La transformada de Fourier relaciona una señal con su espectro" in cleaned
+    assert "en análisis armónico" in cleaned

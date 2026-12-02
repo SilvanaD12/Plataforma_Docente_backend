@@ -1,4 +1,4 @@
-﻿# Evidencia QA-15 — Prevención de Inyección SQL (ISO/IEC 25023)
+# Evidencia QA-15 — Prevención de Inyección SQL (ISO/IEC 25023)
 
 - **Fecha:** 2026-11-28
 - **Entorno:** FastAPI (`LLM_PROVIDER=rules`), SQLite y PostgreSQL 16 + pgvector.
