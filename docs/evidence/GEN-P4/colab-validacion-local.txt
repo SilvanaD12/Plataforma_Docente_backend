@@ -1,0 +1,196 @@
+Verificación local de notebooks/validacion_computacional.ipynb (celdas 2 a 6, sin API)
+Fecha (UTC): 2026-12-04 02:32
+Commit del repositorio: 096d6e96b9a8354f905b386925c94c949c1439a6 (más los cambios sin confirmar de la rama, si los hay)
+Python 3.12.16 · macOS-26.5.2-arm64-arm-64bit
+El código de cada celda se lee del .ipynb y se ejecuta sin cambios. La celda 1 (clonar e instalar) no se
+ejecuta: el backend ya está instalado en backend/.venv. La celda 7 (Gemini) no se ejecuta.
+
+====================================================================================================
+CELDA 0 · ## 0. Configuración común
+====================================================================================================
+Colab: False · evidencia en /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia
+
+====================================================================================================
+CELDA 2 · ## 2. Pruebas automáticas (deterministas, sin API)
+====================================================================================================
+
+### unitarias: pytest tests/unit
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[código de salida 0 · 20.9 s · salida completa en 02_pytest_unit.txt]
+
+### integración: pytest tests/integration
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[código de salida 0 · 5.1 s · salida completa en 02_pytest_integration.txt]
+
+### arquitectura: pytest tests/architecture
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[código de salida 0 · 2.8 s · salida completa en 02_pytest_architecture.txt]
+
+### e2e (SQLite): pytest tests/e2e
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[código de salida 0 · 144.7 s · salida completa en 02_pytest_e2e.txt]
+
+suite        | pruebas | aprobadas | fallidas | omitidas | segundos | código
+-------------+---------+-----------+----------+----------+----------+-------
+unitarias    | 1460    | 1460      | 0        | 0        | 19.5     | 0     
+integración  | 139     | 139       | 0        | 0        | 4.3      | 0     
+arquitectura | 344     | 344       | 0        | 0        | 2.3      | 0     
+e2e (SQLite) | 120     | 120       | 0        | 0        | 143.9    | 0     
+
+ {'estado': 'cumple', 'detalle': '2063 aprobadas, 0 fallidas, 0 omitidas'}
+
+====================================================================================================
+CELDA 3 · ## 3. QA-05: rechazo sin evidencia (sin API)
+====================================================================================================
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/bin/python
+rootdir: ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend
+configfile: pyproject.toml
+plugins: cov-7.1.0, locust-2.47.0, anyio-4.16.0, langsmith-0.16.0, asyncio-1.4.1.post1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/unit/test_topic_coverage.py::test_topic_terms_drop_stopwords_style_and_framing_words_and_remove_accents PASSED [  4%]
+tests/unit/test_topic_coverage.py::test_style_only_instructions_have_no_topic PASSED [  8%]
+tests/unit/test_topic_coverage.py::test_topic_phrases_join_terms_side_by_side_or_with_de PASSED [ 12%]
+tests/unit/test_topic_coverage.py::test_coverage_counts_singular_and_plural_and_ignores_accents PASSED [ 16%]
+tests/unit/test_topic_coverage.py::test_a_phrase_found_in_the_evidence_accepts_low_coverage PASSED [ 20%]
+tests/unit/test_topic_coverage.py::test_low_coverage_without_any_phrase_is_rejected_and_names_what_is_missing PASSED [ 25%]
+tests/unit/test_topic_coverage.py::test_without_instructions_or_with_one_term_nothing_is_checked PASSED [ 29%]
+tests/unit/test_topic_coverage.py::test_a_threshold_of_zero_turns_the_check_off PASSED [ 33%]
+tests/unit/test_topic_coverage.py::test_the_missing_terms_keep_the_teacher_spelling PASSED [ 37%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[-0.5] PASSED [ 41%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[0.7-0.7] PASSED [ 45%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[0-0.0] PASSED [ 50%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[1-1.0] PASSED [ 54%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[-1-0.5] PASSED [ 58%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[1.5-0.5] PASSED [ 62%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[mucho-0.5] PASSED [ 66%]
+tests/unit/test_topic_coverage.py::test_c06_is_rejected_before_drafting_with_the_reason PASSED [ 70%]
+tests/unit/test_topic_coverage.py::test_c01_still_generates_with_the_same_corpus PASSED [ 75%]
+tests/unit/test_topic_coverage.py::test_a_sequence_shares_one_retrieval_and_one_decision PASSED [ 79%]
+tests/unit/test_topic_coverage.py::test_without_a_topic_the_request_is_never_rejected_by_this_check[] PASSED [ 83%]
+tests/unit/test_topic_coverage.py::test_without_a_topic_the_request_is_never_rejected_by_this_check[Usa ejemplos breves y un lenguaje sencillo para los estudiantes.] PASSED [ 87%]
+tests/unit/test_topic_coverage.py::test_the_check_can_be_turned_off PASSED [ 91%]
+tests/unit/test_topic_coverage.py::test_regeneration_from_review_applies_the_same_check PASSED [ 95%]
+tests/e2e/test_collect_samples.py::test_t067_cases_with_the_topic_check_reject_c06_and_keep_c01_to_c05 PASSED [100%]
+
+- generated xml file: /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia/03_junit_qa05.xml -
+============================== 24 passed in 5.61s ==============================
+~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[código de salida 0 · 6.4 s · salida completa en 03_pytest_qa05.txt]
+
+ {'estado': 'cumple', 'detalle': '24 de 24 pruebas aprobadas (incluye C-06 de punta a punta)'}
+
+====================================================================================================
+CELDA 4 · ## 4. Recuperación con BM25 (sin API)
+====================================================================================================
+Modelo OSI.txt: 28 fragmentos
+Protocolo de datagramas de usuario.txt: 8 fragmentos
+bases_datos_relacionales.txt: 8 fragmentos
+direccionamiento_ip_enrutamiento.pptx: 7 fragmentos
+guia_laboratorio_wireshark.docx.pdf: 6 fragmentos
+protocolos_tcp_udp.pdf: 8 fragmentos
+
+caso | fragmentos_en_unidad | recuperados | del_distractor | del_documento_fuente | documento_fuente                      
+-----+----------------------+-------------+----------------+----------------------+---------------------------------------
+C-01 | 65                   | 8           | 0              | 6                    | Modelo OSI.txt                        
+C-02 | 65                   | 8           | 0              | 2                    | Protocolo de datagramas de usuario.txt
+C-03 | 65                   | 8           | 0              | 1                    | protocolos_tcp_udp.pdf                
+C-04 | 65                   | 8           | 0              | 1                    | direccionamiento_ip_enrutamiento.pptx 
+C-05 | 65                   | 8           | 0              | 1                    | guia_laboratorio_wireshark.docx.pdf   
+
+ {'estado': 'cumple', 'detalle': '0 fragmentos del distractor en 40 recuperados; documento fuente presente en 5 de 5 casos'}
+
+====================================================================================================
+CELDA 5 · ## 5. T020: latencia de creación del plan (sin API)
+====================================================================================================
+Generador: Generador por reglas (sin IA) · unidad unidad-e6fe7c99-0cd1-4bfe-a7a2-1b815aa173c2 · 20 planes
+  plan 1/20: 201 · 109 ms · rules
+  plan 2/20: 201 · 103 ms · rules
+  plan 3/20: 201 · 102 ms · rules
+  plan 4/20: 201 · 102 ms · rules
+  plan 5/20: 201 · 101 ms · rules
+  plan 6/20: 201 · 102 ms · rules
+  plan 7/20: 201 · 103 ms · rules
+  plan 8/20: 201 · 103 ms · rules
+  plan 9/20: 201 · 103 ms · rules
+  plan 10/20: 201 · 108 ms · rules
+  plan 11/20: 201 · 103 ms · rules
+  plan 12/20: 201 · 102 ms · rules
+  plan 13/20: 201 · 102 ms · rules
+  plan 14/20: 201 · 102 ms · rules
+  plan 15/20: 201 · 102 ms · rules
+  plan 16/20: 201 · 102 ms · rules
+  plan 17/20: 201 · 102 ms · rules
+  plan 18/20: 201 · 102 ms · rules
+  plan 19/20: 201 · 102 ms · rules
+  plan 20/20: 201 · 102 ms · rules
+
+Planes: 20 de 20 creados (0 fallaron, 0 con problemas de validación).
+Tiempo de POST /generation-plans: p50 102.2 ms · p95 107.9 ms · máximo 108.6 ms.
+Planificador: reglas 20 · IA 0 (respaldo 0, intentos —).
+Meta de V9 con reglas (p95 < 1000 ms): cumple.
+Datos: /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia/05_plan_latency.json
+[código de salida 0 · 2.6 s · salida completa en 05_measure_plan_latency.txt]
+
+plans | created | failed | p50Ms | p95Ms | maxMs | planificador
+------+---------+--------+-------+-------+-------+-------------
+20    | 20      | 0      | 102.2 | 107.9 | 108.6 | reglas      
+
+ {'estado': 'cumple', 'detalle': 'p50 102.2 ms, p95 107.9 ms, máximo 108.6 ms (20 de 20 planes)'}
+
+====================================================================================================
+CELDA 6 · ## 6. GEN-P4: oraciones casi repetidas, con y sin plan (sin API)
+====================================================================================================
+grupo    | informe                  | pedido | oraciones | casi_repetidas_entre_tipos | porcentaje | porcentaje_guardado
+---------+--------------------------+--------+-----------+----------------------------+------------+--------------------
+sin plan | v3r-gemini-baseline.json | 1      | 58        | 19                         | 32.76      | 32.76              
+sin plan | v3r-gemini-baseline.json | 2      | 57        | 21                         | 36.84      | 36.84              
+sin plan | v3r-gemini-baseline.json | 3      | 50        | 18                         | 36.0       | 36.0               
+sin plan | v3r-gemini-baseline.json | 4      | 50        | 13                         | 26.0       | 26.0               
+sin plan | v3r-gemini-baseline.json | 5      | 44        | 13                         | 29.55      | 29.55              
+con plan | v3r-gemini-plan.json     | 1      | 47        | 6                          | 12.77      | 12.77              
+con plan | v3r-gemini-plan.json     | 2      | 57        | 17                         | 29.82      | 29.82              
+con plan | v3r-gemini-plan.json     | 3      | 46        | 2                          | 4.35       | 4.35               
+con plan | v3r-gemini-plan.json     | 4      | 49        | 18                         | 36.73      | 36.73              
+con plan | v3r-gemini-plan.json     | 5      | 56        | 11                         | 19.64      | 19.64              
+con plan | v4-gemini-plan.json      | 1      | 51        | 16                         | 31.37      | 31.37              
+con plan | v4-gemini-plan.json      | 2      | 48        | 4                          | 8.33       | 8.33               
+con plan | v4-gemini-plan.json      | 3      | 63        | 14                         | 22.22      | 22.22              
+con plan | v4-gemini-plan.json      | 4      | 62        | 11                         | 17.74      | 17.74              
+con plan | v4-gemini-plan.json      | 5      | 51        | 13                         | 25.49      | 25.49              
+
+Recalculado frente a lo guardado en cada informe: coincide en todos los pedidos
+sin plan: 5 pedidos · agregado 32.4 % (84/259) · media por pedido 32.2 %
+con plan: 10 pedidos · agregado 21.1 % (112/530) · media por pedido 20.8 %
+
+n_sin_plan | n_con_plan | U    | p_unilateral | p_bilateral | r_biserial_por_rangos | z      | r_z_raiz_N
+-----------+------------+------+--------------+-------------+-----------------------+--------+-----------
+5          | 10         | 42.0 | 0.02         | 0.04        | 0.68                  | 2.0821 | 0.5376    
+
+Comparación con lo esperado (U = 42, p = 0,020, r = 0,68):
+  U = 42 → coincide
+  p unilateral = 0.0200 → coincide
+  r biserial por rangos = 0.6800 → coincide (con r = z/√N sería 0.5376)
+
+ {'estado': 'reproduce', 'detalle': 'U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54)'}
+
+====================================================================================================
+RESUMEN
+- 2. Pruebas automáticas: cumple · 2063 aprobadas, 0 fallidas, 0 omitidas
+- 3. QA-05 rechazo sin evidencia: cumple · 24 de 24 pruebas aprobadas (incluye C-06 de punta a punta)
+- 4. Recuperación BM25: cumple · 0 fragmentos del distractor en 40 recuperados; documento fuente presente en 5 de 5 casos
+- 5. T020 latencia del plan: cumple · p50 102.2 ms, p95 107.9 ms, máximo 108.6 ms (20 de 20 planes)
+- 6. GEN-P4 Mann–Whitney: reproduce · U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54)
