@@ -13,7 +13,9 @@ Vuelve a ejecutar la validación computacional del backend, de arriba abajo:
 
 El procedimiento es fijo: código del repositorio, datos guardados, comandos y umbrales. Solo la celda 7 depende de un modelo externo, y su respuesta puede variar aun con temperatura 0.
 
-El notebook se guarda sin salidas. Cada ejecución deja su evidencia en `/content/evidencia/` y ofrece descargarla en un ZIP.
+El notebook se guarda sin salidas. Cada ejecución deja su evidencia en su propia carpeta y ofrece descargarla en un ZIP (ver [Evidencia que genera](#evidencia-que-genera)).
+
+Si una validación falla, queda registrada en el resumen y el notebook sigue hasta el final. Solo la celda 1 lo detiene: cuando el commit no es el esperado o el árbol de trabajo no está limpio.
 
 ### Cómo abrirlo en Colab
 
@@ -22,7 +24,36 @@ El repositorio es privado, así que Colab no puede abrirlo con un enlace públic
 - **Subir el archivo.** En [Colab](https://colab.research.google.com), *Archivo → Subir notebook* y elige `notebooks/validacion_computacional.ipynb` de una copia local del repositorio.
 - **Desde GitHub.** En Colab, *Archivo → Abrir notebook → GitHub*, marca «Incluir repositorios privados» y autoriza a Colab con tu cuenta de GitHub, que debe tener acceso al repositorio. Busca `SilvanaD12/Plataforma_Docente_backend` y abre `notebooks/validacion_computacional.ipynb`.
 
-Esto solo abre el notebook: el código del repositorio lo descarga la celda 1, con el `GITHUB_TOKEN` o con un ZIP (ver abajo). Después, *Entorno de ejecución → Ejecutar todo*.
+Esto solo abre el notebook: el código del repositorio lo descarga la celda 1, con el `GITHUB_TOKEN` o con un ZIP (ver abajo). Después:
+
+1. Completa el formulario de la celda 1 (ver [Fijar el commit de la entrega](#fijar-el-commit-de-la-entrega)).
+2. *Entorno de ejecución → Ejecutar todo*.
+
+### Fijar el commit de la entrega
+
+La celda 1 tiene dos parámetros de formulario:
+
+| Parámetro | Por defecto | Qué hace |
+| --- | --- | --- |
+| `REPO_REF` | `main` | La rama o etiqueta que se clona. |
+| `COMMIT_ESPERADO` | vacío | El SHA completo, o un prefijo de al menos 7 caracteres, del commit que se entrega. |
+
+Para una entrega, fija `COMMIT_ESPERADO` con el commit que se va a evaluar. Se obtiene con `git rev-parse HEAD` en la rama de la entrega, o en GitHub, en la lista de commits.
+
+Con el commit fijado, la celda 1:
+
+- **Con `GITHUB_TOKEN`:**
+  - clona `REPO_REF` y hace checkout de `COMMIT_ESPERADO`;
+  - comprueba con `git rev-parse HEAD` que coincide;
+  - comprueba que el árbol de trabajo esté limpio (`git status --porcelain` vacío).
+
+  Si el commit no existe, no coincide o el árbol no está limpio, **se detiene** con un mensaje.
+- **Con ZIP:** lee el SHA que GitHub guarda como comentario del ZIP de *Code → Download ZIP* y lo compara con `COMMIT_ESPERADO`. Si no coincide, se detiene. Un ZIP sin comentario (por ejemplo, uno armado a mano) deja el commit como «no verificado» y la validación sigue.
+
+`resumen.md` muestra el commit y su estado:
+- **verificado:** coincide con `COMMIT_ESPERADO`;
+- **no fijado:** `COMMIT_ESPERADO` vacío; se valida lo que haya en `REPO_REF`;
+- **no verificado:** ZIP sin SHA.
 
 ### Secretos
 
@@ -30,7 +61,7 @@ Se configuran en el panel de Secrets de Colab (icono de la llave), con acceso ac
 
 | Secreto | Para qué | Si falta |
 | --- | --- | --- |
-| `GITHUB_TOKEN` | Clonar el repositorio privado (celda 1). Basta un token *fine-grained* de solo lectura (*Contents: Read-only*) para este repositorio. Viaja en una cabecera HTTP y no queda en `.git/config`. | La celda 1 pide subir un ZIP del repositorio (*Code → Download ZIP* en GitHub, o un ZIP de la copia local). Con ZIP, el resumen dice que el commit es desconocido. |
+| `GITHUB_TOKEN` | Clonar el repositorio privado (celda 1). Basta un token *fine-grained* de solo lectura (*Contents: Read-only*) para este repositorio. Viaja en una cabecera HTTP y no queda en `.git/config`. | La celda 1 pide subir un ZIP del repositorio (*Code → Download ZIP* en GitHub, o un ZIP de la copia local). Con un ZIP sin el SHA como comentario, el commit queda «no verificado». |
 | `GEMINI_API_KEY` | Celda 7: el backend redacta con Gemini y Ragas lo usa como juez. **Consume créditos.** | La celda 7 se salta con un mensaje y las demás corren igual. |
 
 ### Celdas y tiempos aproximados
@@ -40,14 +71,14 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 | Celda | Qué valida | Usa API | Tiempo |
 | --- | --- | --- | --- |
 | 0. Configuración | Rutas, carpeta de evidencia y funciones comunes | No | < 1 s |
-| 1. Preparación | Clona (o recibe el ZIP), instala `backend[dev]` y muestra versiones | No (solo GitHub) | 1–3 min |
+| 1. Preparación | Clona `REPO_REF` (o recibe el ZIP), verifica `COMMIT_ESPERADO` y el árbol limpio, instala `backend[dev]` y muestra versiones | No (solo GitHub) | 1–3 min |
 | 2. Pruebas automáticas | Unitarias, integración, arquitectura y e2e con SQLite y `LLM_PROVIDER=rules` | No | 3–5 min |
 | 3. QA-05 | Cobertura del tema y rechazo de C-06 con `INSUFFICIENT_EVIDENCE` | No | ~10 s |
 | 4. Recuperación BM25 | `corpus_t067` con los casos C-01 a C-05: ningún fragmento del distractor | No | ~5 s |
 | 5. T020 | `scripts/measure_plan_latency.py` con el planificador por reglas: p50, p95 y máximo | No | ~15 s |
 | 6. GEN-P4 | Oraciones casi repetidas por pedido, con y sin plan, y U de Mann–Whitney (`scipy`) | No | < 1 s |
-| 7. Gemini (opcional) | `collect_samples.py` y `run_ragas.py` con C-01 a C-06, `LLM_TEMPERATURE=0` | **Sí** | 15–25 min |
-| 8. Resultados | `resumen.md` y ZIP de `/content/evidencia/` | No | < 5 s |
+| 7. Gemini (opcional) | `collect_samples.py` y `run_ragas.py` con C-01 a C-06, `LLM_TEMPERATURE=0`. Estado «cumple», «parcial (N de 6 casos)» o «falló», con el paso y los casos que fallaron | **Sí** | 15–25 min |
+| 8. Resultados | `resumen.md` y el ZIP de la carpeta de esta ejecución | No | < 5 s |
 
 **Resultado esperado de las celdas 2 a 6** (verificación local del 03/12/2026, en [`docs/evidence/GEN-P4/colab-validacion-local.txt`](../docs/evidence/GEN-P4/colab-validacion-local.txt)):
 
@@ -59,14 +90,32 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 
 ### Evidencia que genera
 
-En `/content/evidencia/`:
+Cada ejecución tiene su propia carpeta, así ninguna pisa a otra:
+
+```
+/content/evidencia/
+├── 20261204T051022Z_1c69d09/      # <AAAAMMDDTHHMMSSZ>_<commit corto>, en UTC
+│   ├── resumen.md
+│   ├── 01_preparacion.txt … 08_resultados.txt
+│   ├── 02_pruebas.csv, 04_recuperacion.csv, …
+│   └── 07_gemini/                 # solo si corrió la celda 7
+└── 20261204T051022Z_1c69d09.zip   # el ZIP se llama igual que la carpeta
+```
+
+- **Nombre de la carpeta.** Hasta que la celda 1 conoce el commit, la carpeta se llama `<fecha>_en-curso`. Con un ZIP sin SHA, termina en `_sin-commit`.
+- **Carpeta base.** `EVIDENCIA_DIR`, si está definida, reemplaza a `/content/evidencia`.
+
+Qué guarda cada carpeta:
 
 - **Salida de cada celda:** `NN_<nombre>.txt`.
 - **Salida completa de cada comando:** pytest, scripts y backend, también en `.txt`.
 - **Tablas:** `.csv`.
 - **Informes:** los JUnit de pytest (`.xml`) y el JSON de la latencia.
-- **`resumen.md`:** la fecha, el commit, las versiones y el resultado de cada validación.
+- **`resumen.md`:** la fecha, la carpeta, el commit con su estado («verificado», «no fijado» o «no verificado»), las versiones y el resultado de cada validación.
 
 ### Fuera de Colab
 
-Las celdas 0 y 2 a 8 también corren en un Jupyter local con el entorno del backend (`backend/.venv`), con `REPO_DIR` apuntando a la copia del repositorio y `EVIDENCIA_DIR` a una carpeta de salida. La celda 1 solo instala dentro de Colab, y la 7 solo lee la clave de los Secrets de Colab. La celda 6 necesita `scipy`, que Colab trae instalado pero el backend no declara como dependencia.
+Todas las celdas también corren en un Jupyter local con el entorno del backend (`backend/.venv`), con `REPO_DIR` apuntando a la copia del repositorio y `EVIDENCIA_DIR` a la carpeta base de salida.
+
+- **Celda 1.** No clona ni instala, pero verifica el commit de la copia local y que su árbol esté limpio. `COMMIT_ESPERADO` también se puede pasar como variable de entorno.
+- **Celda 7.** Solo lee la clave de los Secrets de Colab, así que fuera de Colab queda «omitida». La celda 6 necesita `scipy`, que Colab trae instalado pero el backend no declara como dependencia.
