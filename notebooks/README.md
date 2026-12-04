@@ -48,12 +48,14 @@ Con el commit fijado, la celda 1:
   - comprueba que el árbol de trabajo esté limpio (`git status --porcelain` vacío).
 
   Si el commit no existe, no coincide o el árbol no está limpio, **se detiene** con un mensaje.
-- **Con ZIP:** lee el SHA que GitHub guarda como comentario del ZIP de *Code → Download ZIP* y lo compara con `COMMIT_ESPERADO`. Si no coincide, se detiene. Un ZIP sin comentario (por ejemplo, uno armado a mano) deja el commit como «no verificado» y la validación sigue.
+- **Con ZIP:** lee el SHA que GitHub guarda como comentario del ZIP de *Code → Download ZIP* y lo compara con `COMMIT_ESPERADO`. Si no coincide, se detiene. Con un ZIP sin comentario (por ejemplo, uno armado a mano) el commit no se puede comprobar:
+  - con `COMMIT_ESPERADO` fijado, **se detiene** y pide descargar el ZIP desde GitHub o usar `GITHUB_TOKEN`;
+  - sin `COMMIT_ESPERADO`, el commit queda «no verificado» y la validación sigue.
 
 `resumen.md` muestra el commit y su estado:
 - **verificado:** coincide con `COMMIT_ESPERADO`;
 - **no fijado:** `COMMIT_ESPERADO` vacío; se valida lo que haya en `REPO_REF`;
-- **no verificado:** ZIP sin SHA.
+- **no verificado:** ZIP sin SHA y `COMMIT_ESPERADO` vacío.
 
 ### Secretos
 
@@ -61,7 +63,7 @@ Se configuran en el panel de Secrets de Colab (icono de la llave), con acceso ac
 
 | Secreto | Para qué | Si falta |
 | --- | --- | --- |
-| `GITHUB_TOKEN` | Clonar el repositorio privado (celda 1). Basta un token *fine-grained* de solo lectura (*Contents: Read-only*) para este repositorio. Viaja en una cabecera HTTP y no queda en `.git/config`. | La celda 1 pide subir un ZIP del repositorio (*Code → Download ZIP* en GitHub, o un ZIP de la copia local). Con un ZIP sin el SHA como comentario, el commit queda «no verificado». |
+| `GITHUB_TOKEN` | Clonar el repositorio privado (celda 1). Basta un token *fine-grained* de solo lectura (*Contents: Read-only*) para este repositorio. Viaja en una cabecera HTTP y no queda en `.git/config`. | La celda 1 pide subir un ZIP del repositorio (*Code → Download ZIP* en GitHub, o un ZIP de la copia local). Con un ZIP sin el SHA como comentario, el commit queda «no verificado» si `COMMIT_ESPERADO` está vacío; si está fijado, el notebook se detiene. |
 | `GEMINI_API_KEY` | Celda 7: el backend redacta con Gemini y Ragas lo usa como juez. **Consume créditos.** | La celda 7 se salta con un mensaje y las demás corren igual. |
 
 ### Celdas y tiempos aproximados
@@ -77,7 +79,7 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 | 4. Recuperación BM25 | `corpus_t067` con los casos C-01 a C-05: ningún fragmento del distractor | No | ~5 s |
 | 5. T020 | `scripts/measure_plan_latency.py` con el planificador por reglas: p50, p95 y máximo | No | ~15 s |
 | 6. GEN-P4 | Oraciones casi repetidas por pedido, con y sin plan, y U de Mann–Whitney (`scipy`) | No | < 1 s |
-| 7. Gemini (opcional) | `collect_samples.py` y `run_ragas.py` con C-01 a C-06, `LLM_TEMPERATURE=0`. Estado «cumple», «parcial (N de 6 casos)» o «falló», con el paso y los casos que fallaron | **Sí** | 15–25 min |
+| 7. Gemini (opcional) | `collect_samples.py` y `run_ragas.py` con C-01 a C-06, `LLM_TEMPERATURE=0`. Ver [Estados de la celda 7](#estados-de-la-celda-7) | **Sí** | 15–25 min |
 | 8. Resultados | `resumen.md` y el ZIP de la carpeta de esta ejecución | No | < 5 s |
 
 **Resultado esperado de las celdas 2 a 6** (verificación local del 03/12/2026, en [`docs/evidence/GEN-P4/colab-validacion-local.txt`](../docs/evidence/GEN-P4/colab-validacion-local.txt)):
@@ -87,6 +89,30 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 - **Celda 4:** 0 fragmentos del distractor.
 - **Celda 5:** p95 de creación del plan muy por debajo de 1 s.
 - **Celda 6:** U = 42, p unilateral = 0,020 y r = 0,68 (correlación biserial por rangos; con r = z/√N da 0,54).
+
+### Estados de la celda 7
+
+La celda 7 separa «la evaluación terminó» de «se alcanzó la meta».
+
+**La meta:** `faithfulness` ≥ 0,90 (`META_FAITHFULNESS`) en cada caso de C-01 a C-05, con los dos contextos (recuperado y citado), y C-06 rechazado sin recursos.
+
+| Estado | Cuándo |
+| --- | --- |
+| «falló» | Un paso no terminó (instalación, `collect_samples.py` o algún `run_ragas.py`, por código de salida o excepción) o no hay ningún puntaje. |
+| «parcial (N de 6 casos)» | Los pasos terminaron, pero algún caso no se pudo evaluar: sin muestra, redactado por el respaldo por reglas, sin puntaje en algún contexto, o C-06 sin resultado. |
+| «evaluada, no alcanza la meta» | Se evaluaron los 6 casos, pero alguno quedó bajo 0,90 en algún contexto, o C-06 no se rechazó. |
+| «cumple» | Se evaluaron los 6 casos y todos alcanzan la meta. |
+| «omitida» | No hay `GEMINI_API_KEY` en los Secrets de Colab. |
+
+**El detalle** da siempre:
+- el promedio de `faithfulness` por contexto;
+- cada caso bajo la meta, con su valor y su contexto;
+- los pasos que no terminaron y los casos sin evaluar, si los hay;
+- lo que registró el backend: pasos con respaldo y errores del proveedor.
+
+Por ejemplo, con los valores medidos en QA-05: «faithfulness promedio 0.97 (recuperado) / 0.98 (citado) · bajo la meta de 0.90: C-04 0.85 (recuperado)» → «evaluada, no alcanza la meta». Los números usan punto decimal, como el resto del resumen que genera el notebook.
+
+Si la celda 7 corrió, `resumen.md` agrega una línea con esta diferencia entre «evaluada» y «cumple».
 
 ### Evidencia que genera
 
