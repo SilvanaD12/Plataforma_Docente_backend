@@ -1,49 +1,70 @@
-Verificación local de notebooks/validacion_computacional.ipynb (celdas 2 a 6, sin API)
-Fecha (UTC): 2026-12-04 02:32
-Commit del repositorio: 096d6e96b9a8354f905b386925c94c949c1439a6 (más los cambios sin confirmar de la rama, si los hay)
+Verificación local de notebooks/validacion_computacional.ipynb, fuera de Colab y sin API
+Fecha (UTC): 2026-12-04 05:11
+Commit del repositorio: b17dbc1fbaebf2ef47007ae6aa8a9fde6d0d94ba · COMMIT_ESPERADO=b17dbc1fbaebf2ef47007ae6aa8a9fde6d0d94ba
 Python 3.12.16 · macOS-26.5.2-arm64-arm-64bit
-El código de cada celda se lee del .ipynb y se ejecuta sin cambios. La celda 1 (clonar e instalar) no se
-ejecuta: el backend ya está instalado en backend/.venv. La celda 7 (Gemini) no se ejecuta.
+El código de cada celda se lee del .ipynb y se ejecuta sin cambios. Fuera de Colab, la celda 1 no clona
+ni instala (el backend ya está en backend/.venv) y la 7 no encuentra GEMINI_API_KEY en los Secrets de Colab.
+La carpeta base de evidencia (EVIDENCIA_DIR) se muestra como $EVIDENCIA_DIR.
 
 ====================================================================================================
 CELDA 0 · ## 0. Configuración común
 ====================================================================================================
-Colab: False · evidencia en /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia
+Colab: False · evidencia en $EVIDENCIA_DIR/20261204T051120Z_en-curso
+
+====================================================================================================
+CELDA 1 · ## 1. Preparación: repositorio, commit, dependencias y versiones
+====================================================================================================
+Origen: copia local
+Commit: b17dbc1fbaebf2ef47007ae6aa8a9fde6d0d94ba (verificado)
+Carpeta de evidencia: $EVIDENCIA_DIR/20261204T051120Z_b17dbc1
+python       3.12.16
+sistema      macOS-26.5.2-arm64-arm-64bit
+platform5e   0.2.0
+fastapi      0.165.1
+pydantic     2.14.4
+sqlalchemy   2.1.9
+httpx        0.29.0
+uvicorn      0.55.0
+pytest       9.2.0
+numpy        2.5.5
+scipy        1.18.1
+pypdf        7.2.0
+python-pptx  1.0.2
 
 ====================================================================================================
 CELDA 2 · ## 2. Pruebas automáticas (deterministas, sin API)
 ====================================================================================================
 
 ### unitarias: pytest tests/unit
-The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-[código de salida 0 · 20.9 s · salida completa en 02_pytest_unit.txt]
+[código de salida 0 · 20.2 s · salida completa en 02_pytest_unit.txt]
 
 ### integración: pytest tests/integration
-The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-[código de salida 0 · 5.1 s · salida completa en 02_pytest_integration.txt]
+[código de salida 0 · 5.2 s · salida completa en 02_pytest_integration.txt]
 
 ### arquitectura: pytest tests/architecture
-The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
 [código de salida 0 · 2.8 s · salida completa en 02_pytest_architecture.txt]
 
 ### e2e (SQLite): pytest tests/e2e
-The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-[código de salida 0 · 144.7 s · salida completa en 02_pytest_e2e.txt]
+[código de salida 0 · 139.2 s · salida completa en 02_pytest_e2e.txt]
 
 suite        | pruebas | aprobadas | fallidas | omitidas | segundos | código
 -------------+---------+-----------+----------+----------+----------+-------
-unitarias    | 1460    | 1460      | 0        | 0        | 19.5     | 0     
-integración  | 139     | 139       | 0        | 0        | 4.3      | 0     
+unitarias    | 1460    | 1460      | 0        | 0        | 18.6     | 0     
+integración  | 139     | 139       | 0        | 0        | 4.2      | 0     
 arquitectura | 344     | 344       | 0        | 0        | 2.3      | 0     
-e2e (SQLite) | 120     | 120       | 0        | 0        | 143.9    | 0     
+e2e (SQLite) | 120     | 120       | 0        | 0        | 138.4    | 0     
 
  {'estado': 'cumple', 'detalle': '2063 aprobadas, 0 fallidas, 0 omitidas'}
 
@@ -54,7 +75,7 @@ CELDA 3 · ## 3. QA-05: rechazo sin evidencia (sin API)
 platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/bin/python
 rootdir: ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend
 configfile: pyproject.toml
-plugins: cov-7.1.0, locust-2.47.0, anyio-4.16.0, langsmith-0.16.0, asyncio-1.4.1.post1
+plugins: cov-7.1.0, locust-2.47.0, anyio-4.16.0, langsmith-0.16.0, asyncio-1.5.0
 asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
 collecting ... collected 24 items
 
@@ -83,13 +104,13 @@ tests/unit/test_topic_coverage.py::test_the_check_can_be_turned_off PASSED [ 91%
 tests/unit/test_topic_coverage.py::test_regeneration_from_review_applies_the_same_check PASSED [ 95%]
 tests/e2e/test_collect_samples.py::test_t067_cases_with_the_topic_check_reject_c06_and_keep_c01_to_c05 PASSED [100%]
 
-- generated xml file: /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia/03_junit_qa05.xml -
-============================== 24 passed in 5.61s ==============================
-~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
-The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+- generated xml file: $EVIDENCIA_DIR/20261204T051120Z_b17dbc1/03_junit_qa05.xml -
+============================== 24 passed in 5.38s ==============================
+~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 
   warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
-[código de salida 0 · 6.4 s · salida completa en 03_pytest_qa05.txt]
+[código de salida 0 · 6.1 s · salida completa en 03_pytest_qa05.txt]
 
  {'estado': 'cumple', 'detalle': '24 de 24 pruebas aprobadas (incluye C-06 de punta a punta)'}
 
@@ -116,40 +137,40 @@ C-05 | 65                   | 8           | 0              | 1                  
 ====================================================================================================
 CELDA 5 · ## 5. T020: latencia de creación del plan (sin API)
 ====================================================================================================
-Generador: Generador por reglas (sin IA) · unidad unidad-e6fe7c99-0cd1-4bfe-a7a2-1b815aa173c2 · 20 planes
-  plan 1/20: 201 · 109 ms · rules
-  plan 2/20: 201 · 103 ms · rules
-  plan 3/20: 201 · 102 ms · rules
-  plan 4/20: 201 · 102 ms · rules
-  plan 5/20: 201 · 101 ms · rules
-  plan 6/20: 201 · 102 ms · rules
+Generador: Generador por reglas (sin IA) · unidad unidad-eeae35cf-7e24-4640-aca9-4ccbfc3419c4 · 20 planes
+  plan 1/20: 201 · 111 ms · rules
+  plan 2/20: 201 · 102 ms · rules
+  plan 3/20: 201 · 103 ms · rules
+  plan 4/20: 201 · 103 ms · rules
+  plan 5/20: 201 · 103 ms · rules
+  plan 6/20: 201 · 103 ms · rules
   plan 7/20: 201 · 103 ms · rules
-  plan 8/20: 201 · 103 ms · rules
-  plan 9/20: 201 · 103 ms · rules
-  plan 10/20: 201 · 108 ms · rules
+  plan 8/20: 201 · 104 ms · rules
+  plan 9/20: 201 · 104 ms · rules
+  plan 10/20: 201 · 103 ms · rules
   plan 11/20: 201 · 103 ms · rules
-  plan 12/20: 201 · 102 ms · rules
-  plan 13/20: 201 · 102 ms · rules
-  plan 14/20: 201 · 102 ms · rules
-  plan 15/20: 201 · 102 ms · rules
-  plan 16/20: 201 · 102 ms · rules
-  plan 17/20: 201 · 102 ms · rules
-  plan 18/20: 201 · 102 ms · rules
-  plan 19/20: 201 · 102 ms · rules
-  plan 20/20: 201 · 102 ms · rules
+  plan 12/20: 201 · 133 ms · rules
+  plan 13/20: 201 · 105 ms · rules
+  plan 14/20: 201 · 104 ms · rules
+  plan 15/20: 201 · 104 ms · rules
+  plan 16/20: 201 · 103 ms · rules
+  plan 17/20: 201 · 103 ms · rules
+  plan 18/20: 201 · 158 ms · rules
+  plan 19/20: 201 · 104 ms · rules
+  plan 20/20: 201 · 103 ms · rules
 
 Planes: 20 de 20 creados (0 fallaron, 0 con problemas de validación).
-Tiempo de POST /generation-plans: p50 102.2 ms · p95 107.9 ms · máximo 108.6 ms.
+Tiempo de POST /generation-plans: p50 103.4 ms · p95 134.7 ms · máximo 157.8 ms.
 Planificador: reglas 20 · IA 0 (respaldo 0, intentos —).
 Meta de V9 con reglas (p95 < 1000 ms): cumple.
-Datos: /private/tmp/claude-501/-Users-yanliudai-Proyectos-plataforma-docente-Plataforma-Docente-backend/5926ef4d-f130-4ee6-be34-b00ce26d4d72/scratchpad/evidencia/05_plan_latency.json
-[código de salida 0 · 2.6 s · salida completa en 05_measure_plan_latency.txt]
+Datos: $EVIDENCIA_DIR/20261204T051120Z_b17dbc1/05_plan_latency.json
+[código de salida 0 · 2.7 s · salida completa en 05_measure_plan_latency.txt]
 
 plans | created | failed | p50Ms | p95Ms | maxMs | planificador
 ------+---------+--------+-------+-------+-------+-------------
-20    | 20      | 0      | 102.2 | 107.9 | 108.6 | reglas      
+20    | 20      | 0      | 103.4 | 134.7 | 157.8 | reglas      
 
- {'estado': 'cumple', 'detalle': 'p50 102.2 ms, p95 107.9 ms, máximo 108.6 ms (20 de 20 planes)'}
+ {'estado': 'cumple', 'detalle': 'p50 103.4 ms, p95 134.7 ms, máximo 157.8 ms (20 de 20 planes)'}
 
 ====================================================================================================
 CELDA 6 · ## 6. GEN-P4: oraciones casi repetidas, con y sin plan (sin API)
@@ -188,9 +209,62 @@ Comparación con lo esperado (U = 42, p = 0,020, r = 0,68):
  {'estado': 'reproduce', 'detalle': 'U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54)'}
 
 ====================================================================================================
-RESUMEN
+CELDA 7 · ## 7. Opcional: evaluación con Gemini (consume créditos)
+====================================================================================================
+AVISO: esta celda consume créditos de la API de Gemini.
+No hay GEMINI_API_KEY en los Secrets de Colab: se omite la evaluación con Gemini.
+
+ {'estado': 'omitida', 'detalle': 'sin GEMINI_API_KEY'}
+
+====================================================================================================
+CELDA 8 · ## 8. Resultados
+====================================================================================================
+# Validación computacional · resumen
+
+- **Fecha (UTC):** 2026-12-04 05:11
+- **Carpeta de evidencia:** `$EVIDENCIA_DIR/20261204T051120Z_b17dbc1`
+- **Repositorio:** https://github.com/SilvanaD12/Plataforma_Docente_backend.git · `main`
+- **Commit:** `b17dbc1fbaebf2ef47007ae6aa8a9fde6d0d94ba` · verificado
+- **Entorno:** local
+
+## Versiones
+
+- python: 3.12.16
+- sistema: macOS-26.5.2-arm64-arm-64bit
+- platform5e: 0.2.0
+- fastapi: 0.165.1
+- pydantic: 2.14.4
+- sqlalchemy: 2.1.9
+- httpx: 0.29.0
+- uvicorn: 0.55.0
+- pytest: 9.2.0
+- numpy: 2.5.5
+- scipy: 1.18.1
+- pypdf: 7.2.0
+- python-pptx: 1.0.2
+
+## Resultado por validación
+
+| Validación | Estado | Detalle |
+| --- | --- | --- |
+| 1. Preparación | lista | copia local; commit b17dbc1fbaeb (verificado); Python 3.12.16 |
+| 2. Pruebas automáticas | cumple | 2063 aprobadas, 0 fallidas, 0 omitidas |
+| 3. QA-05 rechazo sin evidencia | cumple | 24 de 24 pruebas aprobadas (incluye C-06 de punta a punta) |
+| 4. Recuperación BM25 | cumple | 0 fragmentos del distractor en 40 recuperados; documento fuente presente en 5 de 5 casos |
+| 5. T020 latencia del plan | cumple | p50 103.4 ms, p95 134.7 ms, máximo 157.8 ms (20 de 20 planes) |
+| 6. GEN-P4 Mann–Whitney | reproduce | U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54) |
+| 7. Gemini (opcional) | omitida | sin GEMINI_API_KEY |
+
+Las celdas 2 a 6 no usan ninguna API. La 7 usa Gemini con `LLM_TEMPERATURE=0` y solo corre con `GEMINI_API_KEY`.
+
+ZIP: $EVIDENCIA_DIR/20261204T051120Z_b17dbc1.zip
+
+====================================================================================================
+RESUMEN (RESULTS)
+- 1. Preparación: lista · copia local; commit b17dbc1fbaeb (verificado); Python 3.12.16
 - 2. Pruebas automáticas: cumple · 2063 aprobadas, 0 fallidas, 0 omitidas
 - 3. QA-05 rechazo sin evidencia: cumple · 24 de 24 pruebas aprobadas (incluye C-06 de punta a punta)
 - 4. Recuperación BM25: cumple · 0 fragmentos del distractor en 40 recuperados; documento fuente presente en 5 de 5 casos
-- 5. T020 latencia del plan: cumple · p50 102.2 ms, p95 107.9 ms, máximo 108.6 ms (20 de 20 planes)
+- 5. T020 latencia del plan: cumple · p50 103.4 ms, p95 134.7 ms, máximo 157.8 ms (20 de 20 planes)
 - 6. GEN-P4 Mann–Whitney: reproduce · U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54)
+- 7. Gemini (opcional): omitida · sin GEMINI_API_KEY
