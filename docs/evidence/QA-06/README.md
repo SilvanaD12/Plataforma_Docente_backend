@@ -20,28 +20,41 @@ Evidencia de QA-06 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-06--t
 
 ## Comandos
 
-Desde `backend/`, con `.env` copiado de `.env.example` y `POSTGRES_PORT=5433`:
+Los dos bloques se copian y pegan tal cual en bash o zsh, cada uno en su terminal, abierta en `backend/`. Antes, `.env` debe estar copiado de `.env.example` (sin clave de API) y con `POSTGRES_PORT=5433`. Las variables no se comparten entre terminales: cada bloque define las suyas.
+
+**Terminal 1: base de datos y servidor.** El servidor queda en primer plano y su salida va a `server.log`. Se detiene con Ctrl+C al terminar la medición.
 
 ```bash
-# 1. Base de datos y migraciones
 docker compose up -d --wait db
 docker compose run --rm dbmate up
 
-# 2. Backend con el generador por reglas (terminal 1); su salida es server.log
 unset LLM_API_KEY
 export DATABASE_URL='postgres://platform5e:cambiar-en-local@localhost:5433/platform5e?sslmode=disable'
 export LLM_PROVIDER=rules EMBEDDINGS_ENABLED=false MEDIA_GENERATION_ENABLED=false TOPIC_SEARCH_ENABLED=false
 .venv/bin/python -m uvicorn platform5e.main:create_application --factory --app-dir src --host 127.0.0.1 --port 8000 \
   > ../docs/evidence/QA-06/server.log 2>&1
+```
 
-# 3. Medición (terminal 2); su salida es run-<fecha>.log
+**Terminal 2: medición y pruebas del tiempo límite**, con el servidor de la terminal 1 en marcha. La contraseña de las cuentas de prueba se pide al pegar el bloque: no se muestra ni queda en el historial.
+
+```bash
 unset LLM_API_KEY
-export EVAL_EMAIL=carga.qa06.<fecha>@correo.pe EVAL_PASSWORD=<contraseña de prueba, 8 caracteres o más>
-.venv/bin/python scripts/measure_generation_load.py --api http://127.0.0.1:8000 --teachers 5 \
-  | tee ../docs/evidence/QA-06/run-<fecha>.log
-cp evaluation/results/load-rules-<fecha>.json ../docs/evidence/QA-06/
+FECHA=$(date -u +%Y%m%dT%H%M%SZ)
+export EVAL_EMAIL="carga.qa06.${FECHA}@correo.pe"
+# Contraseña de las cuentas de prueba: 8 caracteres o más.
+printf 'Contraseña de prueba (8 caracteres o más): '
+read -rs EVAL_PASSWORD
+echo
+export EVAL_PASSWORD
 
-# 4. Pruebas del tiempo límite (parte A)
+.venv/bin/python scripts/measure_generation_load.py --api http://127.0.0.1:8000 --teachers 5 \
+  | tee "../docs/evidence/QA-06/run-${FECHA}.log"
+
+# El script nombra el JSON con su propia hora (evaluation/results/load-rules-AAAAMMDDTHHMMSSZ.json):
+# se copia el más reciente.
+cp "$(ls -t evaluation/results/load-rules-*.json | head -n 1)" ../docs/evidence/QA-06/
+
+# Pruebas del tiempo límite (parte A)
 .venv/bin/python -m pytest tests/unit/test_llm_call_deadline.py \
   "tests/unit/test_plan_drafting.py::test_a_timeout_falls_back_within_the_deadline" -v
 ```

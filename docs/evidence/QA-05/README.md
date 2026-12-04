@@ -6,6 +6,8 @@ Evidencia de QA-05 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-05--r
 
 - **C-06 se rechaza.** C-06 pide un tema que no está en el material: bases de datos en una unidad de redes. El pedido no genera ningún recurso, termina `failed` con `INSUFFICIENT_EVIDENCE` y da un motivo que nombra lo que falta.
 - **C-01 a C-05 siguen generando.** Su meta es `faithfulness` ≥ 0,90, medido con Ragas.
+  - **En promedio se cumple:** 0,97 con el contexto recuperado y 0,98 con el citado.
+  - **No en todos los casos:** C-04 quedó en 0,85 con el contexto recuperado, por debajo de la meta, y en 0,92 con el citado. Los demás casos dieron 1,00 con los dos contextos.
 
 ## Cómo funciona la comprobación
 
