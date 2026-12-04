@@ -9,6 +9,9 @@ LLM_MODEL                   opcional; por defecto gemini-3.8-flash, claude-sonne
 LLM_BASE_URL                opcional; para proxies o servicios compatibles con OpenAI
 LLM_TIMEOUT_SECONDS         tiempo de espera de cada operación de red con el proveedor (conectar, cada lectura); nunca
                             pasa de LLM_CALL_DEADLINE_SECONDS. En Render debe ser 60 o menos
+LLM_TEMPERATURE             opcional; temperatura de las llamadas de texto a Gemini (recursos y plan), de 0 a 2. Sin
+                            definir (o con un valor vacío, no numérico o fuera de rango) no se envía y Gemini usa la
+                            suya. La validación reproducible en Colab usa 0
 LLM_CALL_DEADLINE_SECONDS   QA-06: tiempo límite total de cada llamada a Gemini (texto, imagen, voz y cada lote de
                             embeddings), de punta a punta (por defecto 60, máximo 60). Al vencer se usa el respaldo
 TOPIC_SEARCH_ENABLED        true (por defecto) | false: búsqueda de material por tema en Wikipedia
@@ -159,6 +162,21 @@ def llm_read_timeout_seconds(default: float, environment: Mapping[str, str] | No
     if not seconds > 0:
         seconds = default
     return min(seconds, llm_call_deadline_seconds(environment))
+
+
+MIN_LLM_TEMPERATURE: float = 0.0
+MAX_LLM_TEMPERATURE: float = 2.0
+
+
+def llm_temperature(environment: Mapping[str, str] | None = None) -> float | None:
+    """Temperatura de las llamadas de texto a Gemini, de 0 a 2, o None si LLM_TEMPERATURE no está definida o no es
+    válida: entonces no se envía y el comportamiento es el de siempre."""
+    value = read_setting("LLM_TEMPERATURE", "", environment).strip()
+    try:
+        temperature = float(value)
+    except ValueError:
+        return None
+    return temperature if MIN_LLM_TEMPERATURE <= temperature <= MAX_LLM_TEMPERATURE else None
 
 
 def topic_coverage_threshold(environment: Mapping[str, str] | None = None) -> float:

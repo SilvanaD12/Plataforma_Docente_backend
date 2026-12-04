@@ -18,6 +18,7 @@ from platform5e.infrastructure.llm.gemini_media_generator import GeminiMediaGene
 from platform5e.infrastructure.settings import (
     llm_call_deadline_seconds,
     llm_read_timeout_seconds,
+    llm_temperature,
     read_flag,
     read_setting,
 )
@@ -47,6 +48,7 @@ def create_generators(
         base_url=setting("LLM_BASE_URL") or None,
         timeout=llm_read_timeout_seconds(90.0, environment),
         call_deadline_seconds=llm_call_deadline_seconds(environment),
+        temperature=llm_temperature(environment),
     )
     return primary_generator, fallback_generator
 
