@@ -9,6 +9,7 @@ El backend seguirá una arquitectura hexagonal.
 
 La [constitución](.specify/memory/constitution.md) reúne los acuerdos del equipo.
 Las [especificaciones](specs/) describen el alcance de cada cambio.
+La [validación computacional reproducible](notebooks/validacion_computacional.ipynb) se puede volver a ejecutar en Google Colab ([instrucciones](notebooks/README.md)).
 
 ## Entorno de producción
 
