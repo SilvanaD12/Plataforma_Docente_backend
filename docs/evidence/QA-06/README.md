@@ -1,0 +1,94 @@
+# QA-06 · Tiempos de respuesta y límite de Gemini
+
+Evidencia de QA-06 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-06--tiempos-de-respuesta-y-límite-de-gemini), [tareas](../../../specs/005-atributos-calidad/tasks.md)): tiempo de respuesta al crear pedidos de generación en paralelo y tiempo límite de cada llamada a Gemini.
+
+## Qué mide
+
+- **Parte A, tiempo límite por llamada.** Ninguna llamada a Gemini queda colgada más de 60 s. El límite es `LLM_CALL_DEADLINE_SECONDS` (`infrastructure/settings.py`): 60 por defecto y nunca más de 60. Se aplica de punta a punta en `infrastructure/llm/call_deadline.py`, para texto, imagen, voz y embeddings. Al vencer, el paso sigue con el respaldo (generador por reglas, tarjeta de la imagen o voz del navegador) y el motivo «Gemini no respondió en 60 s».
+- **Parte B, tiempo de respuesta.** 5 docentes, cada uno con su cuenta, su curso, su unidad y su material, envían a la vez una secuencia (8 tipos × 5) con `POST /api/v1/generation-requests`. Meta: **p95 < 500 ms** en ese `POST`.
+
+## Entorno
+
+- Mac local: Apple M1, 8 GB de RAM, macOS 26.5.2; Python 3.12.16 (`backend/.venv`).
+- PostgreSQL 17.8 con pgvector 0.8.1 en Docker (`backend/docker-compose.yml`, imagen `pgvector/pgvector:0.8.1-pg17`, contenedor `backend-db-1`, puerto 5433 del equipo). Migraciones aplicadas con dbmate antes de la corrida.
+- Un solo proceso de `uvicorn`, fuera de Docker, con:
+  - `LLM_PROVIDER=rules` (generador por reglas, sin Gemini) y sin `LLM_API_KEY`;
+  - `EMBEDDINGS_ENABLED=false` (búsqueda `bm25_fallback`), `MEDIA_GENERATION_ENABLED=false` y `TOPIC_SEARCH_ENABLED=false`;
+  - `GENERATION_MAX_WORKERS` y `GENERATION_REQUIRE_PLAN` por defecto (2 y `true`).
+- El script corre en el mismo equipo. Las 5 cuentas son de prueba: el correo de `EVAL_EMAIL` con `.carga1` a `.carga5` antes de la @.
+- Ninguna clave de API.
+
+## Comandos
+
+Desde `backend/`, con `.env` copiado de `.env.example` y `POSTGRES_PORT=5433`:
+
+```bash
+# 1. Base de datos y migraciones
+docker compose up -d --wait db
+docker compose run --rm dbmate up
+
+# 2. Backend con el generador por reglas (terminal 1); su salida es server.log
+unset LLM_API_KEY
+export DATABASE_URL='postgres://platform5e:cambiar-en-local@localhost:5433/platform5e?sslmode=disable'
+export LLM_PROVIDER=rules EMBEDDINGS_ENABLED=false MEDIA_GENERATION_ENABLED=false TOPIC_SEARCH_ENABLED=false
+.venv/bin/python -m uvicorn platform5e.main:create_application --factory --app-dir src --host 127.0.0.1 --port 8000 \
+  > ../docs/evidence/QA-06/server.log 2>&1
+
+# 3. Medición (terminal 2); su salida es run-<fecha>.log
+unset LLM_API_KEY
+export EVAL_EMAIL=carga.qa06.<fecha>@correo.pe EVAL_PASSWORD=<contraseña de prueba, 8 caracteres o más>
+.venv/bin/python scripts/measure_generation_load.py --api http://127.0.0.1:8000 --teachers 5 \
+  | tee ../docs/evidence/QA-06/run-<fecha>.log
+cp evaluation/results/load-rules-<fecha>.json ../docs/evidence/QA-06/
+
+# 4. Pruebas del tiempo límite (parte A)
+.venv/bin/python -m pytest tests/unit/test_llm_call_deadline.py \
+  "tests/unit/test_plan_drafting.py::test_a_timeout_falls_back_within_the_deadline" -v
+```
+
+Desde T021, el script crea y aprueba el plan de cada docente (`POST /api/v1/generation-plans`) antes de los envíos simultáneos. Los tiempos medidos son solo los de `POST /api/v1/generation-requests`.
+
+## Resultados
+
+| Corrida | Envíos | `POST` p50 | `POST` p95 | `POST` máximo | Pedidos terminados | Creado→terminado p50 / p95 | Recursos | Pasos con respaldo | `DEADLINE_EXCEEDED` |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Original, 16/11/2026 | 5 de 5 con 202 | 80 ms | 96 ms | 99 ms | 5 `succeeded` | 1,4 s / 1,8 s | 125 | 0 de 40 | 0 |
+| Nueva, 03/12/2026 (04/12 02:19 UTC) | 5 de 5 con 202 | 66 ms | 68 ms | 68 ms | 5 `succeeded` | 1,3 s / 1,6 s | 55 | 0 de 40 | 0 |
+
+**Meta p95 < 500 ms: cumple en las dos corridas.**
+
+- **Corrida original.** Fue antes de T021: cada pedido llevaba los parámetros de la secuencia, sin plan.
+- **Corrida nueva.** Cada pedido parte de un plan aprobado, así que la cantidad de recursos la fija el plan.
+- **Recursos y rechazos por repetición.** No se comparan entre las dos corridas: 125 y 50 en la original, 55 y 40 en la nueva.
+- **Tiempo de punta a punta.** Iniciado→terminado fue p50 0,6 s y p95 0,6 s en la nueva corrida.
+
+## Cómo se prueba el límite de 60 s
+
+Las llamadas reales a Gemini no se prueban aquí (gastan créditos). El límite se prueba sin red, con un transporte falso que envía la respuesta de a poco y nunca dispara el timeout de httpx. Salida completa: [`pytest-deadline.txt`](pytest-deadline.txt), **18 pruebas, todas pasan** (03/12/2026).
+
+- **El valor del límite.** `test_the_call_deadline_is_at_most_60_seconds`, en 7 casos: vacío, 30, 0,5, 120, 0, −5 y texto. Un valor mayor que 60, vacío o inválido queda en 60.
+- **El límite manda sobre el timeout.** Con `test_llm_timeout_seconds_cannot_go_above_the_call_deadline`, `LLM_TIMEOUT_SECONDS` no supera el límite. Con `test_the_factory_gives_every_gemini_adapter_the_deadline_and_a_capped_timeout`, cada adaptador de Gemini recibe el límite.
+- **Texto.** Con un límite de 0,3 s:
+  - `test_a_trickling_text_answer_ends_at_the_deadline_with_a_generic_reason` y `test_the_call_ends_long_before_the_trickle_does`: la llamada termina antes de 0,55 s, con el motivo genérico.
+  - `test_the_retry_after_invalid_json_shares_the_same_deadline`: el reintento por JSON inválido usa el mismo plazo.
+  - `test_the_step_falls_back_to_the_rules_with_the_reason`: el paso pasa al generador por reglas con el motivo.
+  - `test_a_fast_answer_is_not_affected`: una respuesta rápida no cambia.
+- **Imagen, voz y embeddings.** `test_a_trickling_media_answer_falls_back_with_the_reason[imagen]` y `[voz]`, y `test_a_trickling_embedding_answer_ends_at_the_deadline_with_the_reason`.
+- **Plan de generación.** `test_plan_drafting.py::test_a_timeout_falls_back_within_the_deadline`: si Gemini no responde dentro del límite, el plan se arma con reglas.
+
+## Archivos
+
+- `load-rules-20261116T063405Z.json`: informe del script de la corrida original (16/11/2026), sin cambios.
+- `load-rules-20261204T021911Z.json`: informe del script de la corrida nueva, copiado de `backend/evaluation/results/`. Trae cada `POST` (estado y ms), cada pedido con sus pasos y el resumen (`summary.postMs`).
+- `run-20261203.log`: salida completa de consola del script en la corrida nueva.
+- `server.log`: salida de `uvicorn` durante la corrida nueva. Incluye el alta de las 5 cuentas, los planes, los 5 `POST /api/v1/generation-requests` con 202 y las consultas de estado. El `GET /api/v1/generator` del inicio es la comprobación de que el servidor estaba listo.
+- `pytest-deadline.txt`: salida de las pruebas del tiempo límite. La ruta de la carpeta personal se cambió por `~`.
+
+## Límites
+
+- **Solo en local.** Un solo equipo, con el script y el backend en la misma máquina, y la base en un contenedor local. No es Render ni Neon.
+- **Generador por reglas, sin Gemini.** El `POST` solo encola el pedido, así que su tiempo no depende del proveedor. La duración de punta a punta con Gemini es otra, y la acota el límite de 60 s por llamada.
+- **5 pedidos por corrida.** El p95 de 5 muestras es casi el máximo. La capacidad con más usuarios la miden QA-17 y QA-18.
+- **El límite de 60 s está probado con un proveedor falso**, no con una llamada real a Gemini que se cuelgue.
+
+Ningún archivo de esta carpeta contiene tokens, contraseñas ni claves de API. La contraseña de las cuentas de prueba se generó al azar en la terminal y no quedó guardada.

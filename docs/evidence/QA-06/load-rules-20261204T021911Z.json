@@ -1,0 +1,1177 @@
+{
+  "api": "http://127.0.0.1:8000",
+  "runId": "20261204T021908",
+  "generator": {
+    "description": "Generador por reglas (sin IA)",
+    "usesAi": false,
+    "provider": "rules",
+    "model": null
+  },
+  "mode": "teachers",
+  "complete": true,
+  "teachers": 5,
+  "types": [
+    "pregunta_detonante",
+    "sondeo_diagnostico",
+    "guia_exploracion",
+    "caso_indagacion",
+    "explicacion",
+    "glosario",
+    "ejercicio_aplicacion",
+    "item_opcion_multiple"
+  ],
+  "quantity": 5,
+  "posts": [
+    {
+      "teacher": 0,
+      "key": "load-20261204T021908-teacher-0",
+      "status": 202,
+      "ms": 66.2,
+      "requestId": "gen-req-6a6b4983-021e-4dc5-ad38-c47fb68358d5",
+      "errorCode": null
+    },
+    {
+      "teacher": 1,
+      "key": "load-20261204T021908-teacher-1",
+      "status": 202,
+      "ms": 62.4,
+      "requestId": "gen-req-5e0010f7-5bf1-4722-8288-be7d221fd45d",
+      "errorCode": null
+    },
+    {
+      "teacher": 2,
+      "key": "load-20261204T021908-teacher-2",
+      "status": 202,
+      "ms": 66.2,
+      "requestId": "gen-req-ab7a98d0-866f-41e6-be15-bd36c9ed802a",
+      "errorCode": null
+    },
+    {
+      "teacher": 3,
+      "key": "load-20261204T021908-teacher-3",
+      "status": 202,
+      "ms": 66.7,
+      "requestId": "gen-req-1fbb7023-104b-4973-b24e-2928b4734b0f",
+      "errorCode": null
+    },
+    {
+      "teacher": 4,
+      "key": "load-20261204T021908-teacher-4",
+      "status": 202,
+      "ms": 68.0,
+      "requestId": "gen-req-ad003bd9-e421-4a67-986b-9b95c531e8bf",
+      "errorCode": null
+    }
+  ],
+  "requests": [
+    {
+      "id": "gen-req-6a6b4983-021e-4dc5-ad38-c47fb68358d5",
+      "idempotencyKey": "load-20261204T021908-teacher-0",
+      "status": "succeeded",
+      "finished": true,
+      "error": {},
+      "retrievalMode": "bm25_fallback",
+      "failure": null,
+      "createdAt": "2026-12-04T02:19:09.085544+00:00",
+      "startedAt": "2026-12-04T02:19:09.136055+00:00",
+      "finishedAt": "2026-12-04T02:19:09.779384+00:00",
+      "durationSeconds": 0.69384,
+      "runSeconds": 0.643329,
+      "steps": [
+        {
+          "position": 0,
+          "stage": "engage",
+          "resourceType": "pregunta_detonante",
+          "status": "succeeded",
+          "resources": 3,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre TCP?» repetía «¿Qué sabes sobre IP?» (62 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre capa de transporte?» repetía «¿Qué sabes sobre IP?» (61 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.146815+00:00",
+          "finishedAt": "2026-12-04T02:19:09.218734+00:00"
+        },
+        {
+          "position": 1,
+          "stage": "engage",
+          "resourceType": "sondeo_diagnostico",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (80 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.234713+00:00",
+          "finishedAt": "2026-12-04T02:19:09.387918+00:00"
+        },
+        {
+          "position": 2,
+          "stage": "explore",
+          "resourceType": "guia_exploracion",
+          "status": "succeeded",
+          "resources": 2,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo dns» repetía «Guía de exploración: propio encabezado» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo http» repetía «Guía de exploración: propio encabezado» (72 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.400895+00:00",
+          "finishedAt": "2026-12-04T02:19:09.479875+00:00"
+        },
+        {
+          "position": 3,
+          "stage": "explore",
+          "resourceType": "caso_indagacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.491590+00:00",
+          "finishedAt": "2026-12-04T02:19:09.532948+00:00"
+        },
+        {
+          "position": 4,
+          "stage": "explain",
+          "resourceType": "explicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.543558+00:00",
+          "finishedAt": "2026-12-04T02:19:09.585626+00:00"
+        },
+        {
+          "position": 5,
+          "stage": "explain",
+          "resourceType": "glosario",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.593412+00:00",
+          "finishedAt": "2026-12-04T02:19:09.651263+00:00"
+        },
+        {
+          "position": 6,
+          "stage": "elaborate",
+          "resourceType": "ejercicio_aplicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.662145+00:00",
+          "finishedAt": "2026-12-04T02:19:09.703463+00:00"
+        },
+        {
+          "position": 7,
+          "stage": "evaluate",
+          "resourceType": "item_opcion_multiple",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.711903+00:00",
+          "finishedAt": "2026-12-04T02:19:09.768992+00:00"
+        }
+      ]
+    },
+    {
+      "id": "gen-req-5e0010f7-5bf1-4722-8288-be7d221fd45d",
+      "idempotencyKey": "load-20261204T021908-teacher-1",
+      "status": "succeeded",
+      "finished": true,
+      "error": {},
+      "retrievalMode": "bm25_fallback",
+      "failure": null,
+      "createdAt": "2026-12-04T02:19:09.085357+00:00",
+      "startedAt": "2026-12-04T02:19:09.133928+00:00",
+      "finishedAt": "2026-12-04T02:19:09.779037+00:00",
+      "durationSeconds": 0.69368,
+      "runSeconds": 0.645109,
+      "steps": [
+        {
+          "position": 0,
+          "stage": "engage",
+          "resourceType": "pregunta_detonante",
+          "status": "succeeded",
+          "resources": 3,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre TCP?» repetía «¿Qué sabes sobre IP?» (62 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre capa de transporte?» repetía «¿Qué sabes sobre IP?» (61 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.146263+00:00",
+          "finishedAt": "2026-12-04T02:19:09.217886+00:00"
+        },
+        {
+          "position": 1,
+          "stage": "engage",
+          "resourceType": "sondeo_diagnostico",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (80 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.234253+00:00",
+          "finishedAt": "2026-12-04T02:19:09.388847+00:00"
+        },
+        {
+          "position": 2,
+          "stage": "explore",
+          "resourceType": "guia_exploracion",
+          "status": "succeeded",
+          "resources": 2,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo dns» repetía «Guía de exploración: propio encabezado» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo http» repetía «Guía de exploración: propio encabezado» (72 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.400449+00:00",
+          "finishedAt": "2026-12-04T02:19:09.478395+00:00"
+        },
+        {
+          "position": 3,
+          "stage": "explore",
+          "resourceType": "caso_indagacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.490315+00:00",
+          "finishedAt": "2026-12-04T02:19:09.529681+00:00"
+        },
+        {
+          "position": 4,
+          "stage": "explain",
+          "resourceType": "explicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.541661+00:00",
+          "finishedAt": "2026-12-04T02:19:09.582659+00:00"
+        },
+        {
+          "position": 5,
+          "stage": "explain",
+          "resourceType": "glosario",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.592283+00:00",
+          "finishedAt": "2026-12-04T02:19:09.646018+00:00"
+        },
+        {
+          "position": 6,
+          "stage": "elaborate",
+          "resourceType": "ejercicio_aplicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.661010+00:00",
+          "finishedAt": "2026-12-04T02:19:09.702051+00:00"
+        },
+        {
+          "position": 7,
+          "stage": "evaluate",
+          "resourceType": "item_opcion_multiple",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:09.711524+00:00",
+          "finishedAt": "2026-12-04T02:19:09.769361+00:00"
+        }
+      ]
+    },
+    {
+      "id": "gen-req-ab7a98d0-866f-41e6-be15-bd36c9ed802a",
+      "idempotencyKey": "load-20261204T021908-teacher-2",
+      "status": "succeeded",
+      "finished": true,
+      "error": {},
+      "retrievalMode": "bm25_fallback",
+      "failure": null,
+      "createdAt": "2026-12-04T02:19:09.095980+00:00",
+      "startedAt": "2026-12-04T02:19:09.783721+00:00",
+      "finishedAt": "2026-12-04T02:19:10.395642+00:00",
+      "durationSeconds": 1.299662,
+      "runSeconds": 0.611921,
+      "steps": [
+        {
+          "position": 0,
+          "stage": "engage",
+          "resourceType": "pregunta_detonante",
+          "status": "succeeded",
+          "resources": 3,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre TCP?» repetía «¿Qué sabes sobre IP?» (62 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre capa de transporte?» repetía «¿Qué sabes sobre IP?» (61 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.791115+00:00",
+          "finishedAt": "2026-12-04T02:19:09.864642+00:00"
+        },
+        {
+          "position": 1,
+          "stage": "engage",
+          "resourceType": "sondeo_diagnostico",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (80 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.877453+00:00",
+          "finishedAt": "2026-12-04T02:19:10.008249+00:00"
+        },
+        {
+          "position": 2,
+          "stage": "explore",
+          "resourceType": "guia_exploracion",
+          "status": "succeeded",
+          "resources": 2,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo dns» repetía «Guía de exploración: propio encabezado» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo http» repetía «Guía de exploración: propio encabezado» (72 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:10.017922+00:00",
+          "finishedAt": "2026-12-04T02:19:10.096245+00:00"
+        },
+        {
+          "position": 3,
+          "stage": "explore",
+          "resourceType": "caso_indagacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.107897+00:00",
+          "finishedAt": "2026-12-04T02:19:10.149883+00:00"
+        },
+        {
+          "position": 4,
+          "stage": "explain",
+          "resourceType": "explicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.157583+00:00",
+          "finishedAt": "2026-12-04T02:19:10.198021+00:00"
+        },
+        {
+          "position": 5,
+          "stage": "explain",
+          "resourceType": "glosario",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.209010+00:00",
+          "finishedAt": "2026-12-04T02:19:10.263061+00:00"
+        },
+        {
+          "position": 6,
+          "stage": "elaborate",
+          "resourceType": "ejercicio_aplicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.277206+00:00",
+          "finishedAt": "2026-12-04T02:19:10.319896+00:00"
+        },
+        {
+          "position": 7,
+          "stage": "evaluate",
+          "resourceType": "item_opcion_multiple",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.328864+00:00",
+          "finishedAt": "2026-12-04T02:19:10.385318+00:00"
+        }
+      ]
+    },
+    {
+      "id": "gen-req-1fbb7023-104b-4973-b24e-2928b4734b0f",
+      "idempotencyKey": "load-20261204T021908-teacher-3",
+      "status": "succeeded",
+      "finished": true,
+      "error": {},
+      "retrievalMode": "bm25_fallback",
+      "failure": null,
+      "createdAt": "2026-12-04T02:19:09.097696+00:00",
+      "startedAt": "2026-12-04T02:19:09.783937+00:00",
+      "finishedAt": "2026-12-04T02:19:10.395341+00:00",
+      "durationSeconds": 1.297645,
+      "runSeconds": 0.611404,
+      "steps": [
+        {
+          "position": 0,
+          "stage": "engage",
+          "resourceType": "pregunta_detonante",
+          "status": "succeeded",
+          "resources": 3,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre TCP?» repetía «¿Qué sabes sobre IP?» (62 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre capa de transporte?» repetía «¿Qué sabes sobre IP?» (61 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.791518+00:00",
+          "finishedAt": "2026-12-04T02:19:09.865524+00:00"
+        },
+        {
+          "position": 1,
+          "stage": "engage",
+          "resourceType": "sondeo_diagnostico",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (80 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:09.877034+00:00",
+          "finishedAt": "2026-12-04T02:19:10.006727+00:00"
+        },
+        {
+          "position": 2,
+          "stage": "explore",
+          "resourceType": "guia_exploracion",
+          "status": "succeeded",
+          "resources": 2,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo dns» repetía «Guía de exploración: propio encabezado» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo http» repetía «Guía de exploración: propio encabezado» (72 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:10.017534+00:00",
+          "finishedAt": "2026-12-04T02:19:10.094794+00:00"
+        },
+        {
+          "position": 3,
+          "stage": "explore",
+          "resourceType": "caso_indagacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.107484+00:00",
+          "finishedAt": "2026-12-04T02:19:10.149254+00:00"
+        },
+        {
+          "position": 4,
+          "stage": "explain",
+          "resourceType": "explicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.157975+00:00",
+          "finishedAt": "2026-12-04T02:19:10.199240+00:00"
+        },
+        {
+          "position": 5,
+          "stage": "explain",
+          "resourceType": "glosario",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.209375+00:00",
+          "finishedAt": "2026-12-04T02:19:10.267188+00:00"
+        },
+        {
+          "position": 6,
+          "stage": "elaborate",
+          "resourceType": "ejercicio_aplicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.277610+00:00",
+          "finishedAt": "2026-12-04T02:19:10.319532+00:00"
+        },
+        {
+          "position": 7,
+          "stage": "evaluate",
+          "resourceType": "item_opcion_multiple",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.328467+00:00",
+          "finishedAt": "2026-12-04T02:19:10.384961+00:00"
+        }
+      ]
+    },
+    {
+      "id": "gen-req-ad003bd9-e421-4a67-986b-9b95c531e8bf",
+      "idempotencyKey": "load-20261204T021908-teacher-4",
+      "status": "succeeded",
+      "finished": true,
+      "error": {},
+      "retrievalMode": "bm25_fallback",
+      "failure": null,
+      "createdAt": "2026-12-04T02:19:09.097399+00:00",
+      "startedAt": "2026-12-04T02:19:10.401791+00:00",
+      "finishedAt": "2026-12-04T02:19:10.773237+00:00",
+      "durationSeconds": 1.675838,
+      "runSeconds": 0.371446,
+      "steps": [
+        {
+          "position": 0,
+          "stage": "engage",
+          "resourceType": "pregunta_detonante",
+          "status": "succeeded",
+          "resources": 3,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre TCP?» repetía «¿Qué sabes sobre IP?» (62 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«¿Qué sabes sobre capa de transporte?» repetía «¿Qué sabes sobre IP?» (61 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:10.412163+00:00",
+          "finishedAt": "2026-12-04T02:19:10.459588+00:00"
+        },
+        {
+          "position": 1,
+          "stage": "engage",
+          "resourceType": "sondeo_diagnostico",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (80 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Sondeo de ideas previas: Protocolos de transporte» repetía «Sondeo de ideas previas: Protocolos de transporte» (81 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:10.474213+00:00",
+          "finishedAt": "2026-12-04T02:19:10.544205+00:00"
+        },
+        {
+          "position": 2,
+          "stage": "explore",
+          "resourceType": "guia_exploracion",
+          "status": "succeeded",
+          "resources": 2,
+          "rejections": [
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo dns» repetía «Guía de exploración: propio encabezado» (73 %)."
+            },
+            {
+              "kind": "repetition",
+              "reason": "«Guía de exploración: protocolo http» repetía «Guía de exploración: propio encabezado» (72 %)."
+            }
+          ],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 2,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": true
+          },
+          "startedAt": "2026-12-04T02:19:10.553068+00:00",
+          "finishedAt": "2026-12-04T02:19:10.592054+00:00"
+        },
+        {
+          "position": 3,
+          "stage": "explore",
+          "resourceType": "caso_indagacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.600313+00:00",
+          "finishedAt": "2026-12-04T02:19:10.621771+00:00"
+        },
+        {
+          "position": 4,
+          "stage": "explain",
+          "resourceType": "explicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.628601+00:00",
+          "finishedAt": "2026-12-04T02:19:10.650426+00:00"
+        },
+        {
+          "position": 5,
+          "stage": "explain",
+          "resourceType": "glosario",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.657854+00:00",
+          "finishedAt": "2026-12-04T02:19:10.688711+00:00"
+        },
+        {
+          "position": 6,
+          "stage": "elaborate",
+          "resourceType": "ejercicio_aplicacion",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.695612+00:00",
+          "finishedAt": "2026-12-04T02:19:10.720104+00:00"
+        },
+        {
+          "position": 7,
+          "stage": "evaluate",
+          "resourceType": "item_opcion_multiple",
+          "status": "succeeded",
+          "resources": 1,
+          "rejections": [],
+          "usesAi": false,
+          "fallback": false,
+          "errorCode": null,
+          "deadlineExceeded": false,
+          "modelCalls": {
+            "generatorCalls": 1,
+            "aiCallsMin": 0,
+            "aiCallsMax": 0,
+            "repetitionRetry": false
+          },
+          "startedAt": "2026-12-04T02:19:10.728838+00:00",
+          "finishedAt": "2026-12-04T02:19:10.763734+00:00"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "requests": 5,
+    "expectedRequests": 5,
+    "finishedRequests": 5,
+    "unfinishedRequests": [],
+    "complete": true,
+    "percentileSample": 5,
+    "byStatus": {
+      "succeeded": 5
+    },
+    "durationSeconds": {
+      "p50": 1.297645,
+      "p95": 1.6006027999999999
+    },
+    "runSeconds": {
+      "p50": 0.611921,
+      "p95": 0.644753
+    },
+    "resources": 55,
+    "rejections": 40,
+    "rejectionsByKind": {
+      "repetition": 40
+    },
+    "fallbackSteps": 0,
+    "steps": 40,
+    "generatorCallsPerStep": {
+      "min": 1,
+      "avg": 1.38,
+      "max": 2
+    },
+    "aiCallsPerStepMin": {
+      "min": 0,
+      "avg": 0.0,
+      "max": 0
+    },
+    "aiCallsPerStepMax": {
+      "min": 0,
+      "avg": 0.0,
+      "max": 0
+    },
+    "deadlineExceededSteps": 0,
+    "deadlineExceededRequests": 0,
+    "concurrencyCheck": null,
+    "postMs": {
+      "sent": 5,
+      "measured": 5,
+      "p50": 66.2,
+      "p95": 67.74,
+      "max": 68.0,
+      "byStatus": {
+        "202": 5
+      }
+    }
+  }
+}

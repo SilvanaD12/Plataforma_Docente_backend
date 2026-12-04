@@ -1,0 +1,38 @@
+~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend/.venv/bin/python
+rootdir: ~/Proyectos/plataforma-docente/Plataforma_Docente_backend/backend
+configfile: pyproject.toml
+plugins: cov-7.1.0, locust-2.47.0, anyio-4.16.0, langsmith-0.16.0, asyncio-1.4.1.post1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[-60.0] PASSED [  5%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[30-30.0] PASSED [ 11%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[0.5-0.5] PASSED [ 16%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[120-60.0] PASSED [ 22%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[0-60.0] PASSED [ 27%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[-5-60.0] PASSED [ 33%]
+tests/unit/test_llm_call_deadline.py::test_the_call_deadline_is_at_most_60_seconds[mucho-60.0] PASSED [ 38%]
+tests/unit/test_llm_call_deadline.py::test_llm_timeout_seconds_cannot_go_above_the_call_deadline PASSED [ 44%]
+tests/unit/test_llm_call_deadline.py::test_the_factory_gives_every_gemini_adapter_the_deadline_and_a_capped_timeout PASSED [ 50%]
+tests/unit/test_llm_call_deadline.py::test_a_trickling_text_answer_ends_at_the_deadline_with_a_generic_reason PASSED [ 55%]
+tests/unit/test_llm_call_deadline.py::test_the_call_ends_long_before_the_trickle_does PASSED [ 61%]
+tests/unit/test_llm_call_deadline.py::test_the_retry_after_invalid_json_shares_the_same_deadline PASSED [ 66%]
+tests/unit/test_llm_call_deadline.py::test_the_step_falls_back_to_the_rules_with_the_reason PASSED [ 72%]
+tests/unit/test_llm_call_deadline.py::test_a_fast_answer_is_not_affected PASSED [ 77%]
+tests/unit/test_llm_call_deadline.py::test_a_trickling_media_answer_falls_back_with_the_reason[imagen] PASSED [ 83%]
+tests/unit/test_llm_call_deadline.py::test_a_trickling_media_answer_falls_back_with_the_reason[voz] PASSED [ 88%]
+tests/unit/test_llm_call_deadline.py::test_a_trickling_embedding_answer_ends_at_the_deadline_with_the_reason PASSED [ 94%]
+tests/unit/test_plan_drafting.py::test_a_timeout_falls_back_within_the_deadline PASSED [100%]
+
+============================= slowest 5 durations ==============================
+0.60s call     tests/unit/test_plan_drafting.py::test_a_timeout_falls_back_within_the_deadline
+0.55s call     tests/unit/test_llm_call_deadline.py::test_a_trickling_text_answer_ends_at_the_deadline_with_a_generic_reason
+0.51s call     tests/unit/test_llm_call_deadline.py::test_the_retry_after_invalid_json_shares_the_same_deadline
+0.51s call     tests/unit/test_llm_call_deadline.py::test_a_trickling_media_answer_falls_back_with_the_reason[voz]
+0.51s call     tests/unit/test_llm_call_deadline.py::test_the_call_ends_long_before_the_trickle_does
+============================== 18 passed in 4.99s ==============================
