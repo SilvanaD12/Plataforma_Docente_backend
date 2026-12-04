@@ -1,0 +1,66 @@
+INFO:     Started server process [26215]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58899 - "GET /api/v1/generator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/courses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents/doc-api-210176bb-6997-4125-a475-66c5841d9e66/process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests?unitId=unidad-e65a54d9-1dc8-4092-a7ce-73b4813e2eca&active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/courses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents/doc-api-b6e1b143-0c35-4f07-aa81-f655d5d16036/process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests?unitId=unidad-667a2efe-7a3f-419f-9640-50a98bb315d5&active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/courses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents/doc-api-04e6d436-c5e3-40c9-8c2f-8f0f1d50dbaf/process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests?unitId=unidad-89f67782-8e96-4292-bd09-4718c9f07686&active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/courses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents/doc-api-64745b80-ca86-4cbc-afe7-0afbcde6b23d/process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests?unitId=unidad-34e514a3-ea4d-4ae7-a25d-3943ac431c3b&active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/accounts HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/courses HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/courses HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "GET /api/v1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/documents/doc-api-7df88e27-0c9e-4155-b3a0-e92f7bc922f8/process HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests?unitId=unidad-e9617ca1-3f8b-47cc-aac2-11da10fcb680&active=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generator HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans/gen-plan-ed5d1992-0f7c-4a31-8020-9dcde9d341e4/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans/gen-plan-72338f5b-66eb-41ac-ad32-73202892c589/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans/gen-plan-4d310702-c928-4f0b-bd53-bde56ba1d019/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans/gen-plan-13e963bd-4ecd-4b07-9056-f9ce022f92da/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans HTTP/1.1" 201 Created
+INFO:     127.0.0.1:58900 - "POST /api/v1/generation-plans/gen-plan-83f2ce3c-89c8-4f55-ba73-d00fc295bb99/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58903 - "POST /api/v1/generation-requests HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58902 - "POST /api/v1/generation-requests HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58906 - "POST /api/v1/generation-requests HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58905 - "POST /api/v1/generation-requests HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58904 - "POST /api/v1/generation-requests HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-6a6b4983-021e-4dc5-ad38-c47fb68358d5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-6a6b4983-021e-4dc5-ad38-c47fb68358d5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-5e0010f7-5bf1-4722-8288-be7d221fd45d HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-ab7a98d0-866f-41e6-be15-bd36c9ed802a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-1fbb7023-104b-4973-b24e-2928b4734b0f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58900 - "GET /api/v1/generation-requests/gen-req-ad003bd9-e421-4a67-986b-9b95c531e8bf HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [26215]
