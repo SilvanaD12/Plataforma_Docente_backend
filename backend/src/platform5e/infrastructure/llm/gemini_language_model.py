@@ -294,6 +294,7 @@ class GeminiLanguageModel(ResourceGeneratorPort):
         timeout: float = 60.0,
         client: httpx.Client | None = None,
         call_deadline_seconds: float = DEFAULT_CALL_DEADLINE_SECONDS,
+        temperature: float | None = None,
     ) -> None:
         if provider not in DEFAULT_MODELS:
             raise ValueError(
@@ -306,6 +307,8 @@ class GeminiLanguageModel(ResourceGeneratorPort):
         self._client = client or httpx.Client(timeout=timeout)
         # QA-06: tiempo límite total de cada generate(), con el reintento por JSON inválido y el de esquema incluidos.
         self.call_deadline_seconds = call_deadline_seconds
+        # LLM_TEMPERATURE: solo se envía si está definida; si no, Gemini usa su temperatura por defecto.
+        self.temperature = temperature
         self._enforce_schema = provider == "gemini"
         self.description = f"{PROVIDER_DISPLAY_NAMES[provider]} · {self.model}"
 
@@ -369,6 +372,8 @@ class GeminiLanguageModel(ResourceGeneratorPort):
             generation_config: dict[str, Any] = {"responseMimeType": "application/json"}
             if self._enforce_schema:
                 generation_config["responseSchema"] = schema or GEMINI_RESPONSE_SCHEMA
+            if self.temperature is not None:
+                generation_config["temperature"] = self.temperature
 
             try:
                 response_data = self._post_request(
