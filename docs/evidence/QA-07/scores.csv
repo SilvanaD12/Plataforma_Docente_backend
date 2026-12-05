@@ -1,0 +1,6 @@
+case_id,stage,resource_type,cites_material,faithfulness,answer_relevancy,context_precision,context_recall
+C-01,explain,explicacion,True,1.0,0.8251,0.3313,1.0
+C-02,explain,explicacion,True,1.0,0.9133,0.6488,1.0
+C-03,explain,explicacion,True,1.0,0.9409,0.6488,0.0
+C-04,explain,explicacion,True,1.0,0.9064,1.0,1.0
+C-05,explain,explicacion,True,0.8889,0.9003,0.25,0.0
