@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category"><category><text>$course$/top/QA-101 · Unidad 1/Nivel 2 · Intermedio</text></category><info format="html"><text><![CDATA[<p>Cada pregunta vale 20 puntos.</p>]]></text></info><idnumber></idnumber></question>
+  <question type="multichoice">
+    <name><text>Concepto clave 1: Matemática</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Según el material de la unidad, ¿qué término completa correctamente la siguiente afirmación?</p><p>«Las ________, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.»</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: Las matemáticas aplicadas, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>matemáticas aplicadas</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Correcto. El material lo afirma así: «Las matemáticas aplicadas, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>ciencias sociales</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «ciencias sociales» aparece en el material, pero con otro sentido. La afirmación original es: «Las matemáticas aplicadas, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>humanismo de las universidades</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «humanismo de las universidades» aparece en el material, pero con otro sentido. La afirmación original es: «Las matemáticas aplicadas, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>dentro de las siete artes</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «dentro de las siete artes» aparece en el material, pero con otro sentido. La afirmación original es: «Las matemáticas aplicadas, rama de la matemática destinada a la aplicación del conocimiento matemático a otros ámbitos, inspiran y hacen uso de los nuevos descubrimientos matemáticos y, en ocasiones, conducen al desarrollo de nuevas disciplinas.»</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Concepto clave 1: Matemática</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Según el material de la unidad, ¿qué término completa correctamente la siguiente afirmación?</p><p>«La ________ es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.»</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: La estadística es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>posible diferencia</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «posible diferencia» aparece en el material, pero con otro sentido. La afirmación original es: «La estadística es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>teoría de juegos</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «teoría de juegos» aparece en el material, pero con otro sentido. La afirmación original es: «La estadística es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>estadística</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Correcto. El material lo afirma así: «La estadística es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.»</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>matemáticas</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. «matemáticas» aparece en el material, pero con otro sentido. La afirmación original es: «La estadística es la rama de la matemática que estudia la variabilidad, así como el proceso aleatorio que la genera siguiendo leyes de probabilidad.»</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>

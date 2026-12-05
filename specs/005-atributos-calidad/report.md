@@ -122,12 +122,12 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
 - [x] `CORS_ALLOWED_ORIGINS`: Configurada en Render con `https://plataformadocente.dev,https://www.plataformadocente.dev` para admitir únicamente el dominio propio en producción (QA-12).
 
 ### 4.2. Infraestructura y Base de Datos
-- [ ] Extensión `vector` habilitada en Neon:
+- [x] Extensión `vector` habilitada en Neon:
   ```sql
   CREATE EXTENSION IF NOT EXISTS vector;
   ```
-  Pendiente: confirmar en Neon con `SELECT extname FROM pg_extension WHERE extname = 'vector';`. La migración `20261029000001_unified_schema.sql` la activa solo si está disponible, así que un arranque correcto no lo demuestra.
-- [x] Tablas y esquemas de base de datos migrados: el backend aplica al arrancar las migraciones pendientes de `backend/database/migrations` (`migration_runner.py`) y no abre el puerto si alguna falla. El 04/12/2026 arrancó y `GET /health` responde 200 (evidencia: `docs/evidence/QA-04/`).
+  Comprobado el 04/12/2026 en el SQL Editor de Neon: `SELECT extname FROM pg_extension;` devuelve `plpgsql` y `vector` (evidencia: `docs/evidence/QA-04/`). Hacía falta comprobarlo aparte, porque la migración `20261029000001_unified_schema.sql` la activa solo si está disponible y un arranque correcto no lo demuestra.
+- [x] Tablas y esquemas de base de datos migrados: el backend aplica al arrancar las migraciones pendientes de `backend/database/migrations` (`migration_runner.py`) y no abre el puerto si alguna falla. El 04/12/2026 arrancó y `GET /health` responde 200, y en Neon las últimas versiones de `schema_migrations` son `20261202000001` (referentes, PR #88), `20261125000001` y `20261123000002` (evidencia: `docs/evidence/QA-04/`).
 - [ ] Índice vectorial HNSW `ep002_fragmentos_embedding_hnsw` en la tabla de fragmentos. Pendiente: confirmar en Neon con `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';` (se crea solo si existe `vector`).
 - [x] Verificación de conectividad desde el contenedor de Render hacia Neon: `database: up` (551,5 ms) en `GET /health/dependencies` el 04/12/2026 (evidencia: `docs/evidence/QA-04/`).
 
@@ -172,7 +172,7 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   - Revisar y aprobar recursos (incluyendo audio detonante y preguntas Moodle).
   - Descargar el archivo Moodle XML y validar su estructura.
 
-  Pendiente en producción.
+  Avance del 04/12/2026 (evidencia: `docs/evidence/QA-04/`): material procesado, secuencia generada desde un plan, 8 recursos aprobados y un Moodle XML bien formado con 2 preguntas de opción múltiple. Falta el audio detonante.
 
 ### 4.5. Procedimiento de Reversión (Rollback Plan)
 - [ ] **Reversión en Render:** Si el servicio backend presenta errores fatales, revertirlo de inmediato con **Rollback** en Render → Events, eligiendo el último deploy estable anterior. El último deploy estable comprobado antes del 04/12/2026 es `6c63b3b` (PR #84, 28/11/2026). La migración de referentes (`20261202000001_referents.sql`) solo agrega una tabla, así que el código anterior puede convivir con ella.
