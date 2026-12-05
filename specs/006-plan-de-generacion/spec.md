@@ -23,7 +23,7 @@ Otros equipos programan contra este contrato:
 | MAT-P2 | Sergio | Los «referentes» del tema (autores principales), por un puerto de Material. El plan los guarda; pueden faltar. |
 | CUR-P3 | Silvana | Las tipologías usadas en las sesiones anteriores del curso, para que el plan siguiente varíe. Pueden faltar. |
 | CUR-P2 | Silvana | El catálogo configurable de tipos: de 10 a 15 por etapa, selección múltiple y cantidad opcional. |
-| REV-P3 | Juan | El indicador de duplicación entre recursos de una misma generación, por similitud de embeddings. Mide P4. |
+| REV-P3 | Juan | El aviso de contenido duplicado que ve el docente en Revisión (`GET /units/{unit_id}/duplication-report`). Ya está integrado y es el indicador definitivo: similitud léxica en Python puro, sin Gemini (`domain/review/duplication.py`), con umbral 0,70 configurable con `REVIEW_DUPLICATE_THRESHOLD`. No mide P4 (ver PLAN-C11). |
 
 Fuera de alcance: lo que cambia en la recuperación con los referentes (P8) y el editor WYSIWYG (P10) quedan como [preguntas abiertas](#preguntas-abiertas-para-el-profesor).
 
@@ -52,7 +52,7 @@ Como docente, quiero que cada recurso desarrolle completo lo que le asignó el p
 | PLAN-C8 | Se genera un plan aprobado | Cada recurso se redacta por separado con su ítem (propósito, conceptos propios, conceptos ajenos) y el resumen de lo que cubrieron los ítems anteriores. Usa la evidencia que el plan congeló. |
 | PLAN-C9 | Un recurso no desarrolla ninguno de sus conceptos, o desarrolla un concepto de otro ítem | Se pide de nuevo una vez con la indicación del problema; si sigue igual, se rechaza con `kind: plan` y su motivo. |
 | PLAN-C10 | Se regenera desde Revisión un recurso que nació de un plan | Lee su ítem del plan y el resumen de los demás recursos del plan, sin crear ni escribir un plan: aunque el plan esté usado, no responde `PLAN_ALREADY_USED`. Si los fragmentos del ítem ya no existen, falla con `PLAN_EVIDENCE_STALE` y el recurso se conserva. |
-| PLAN-C11 | Se mide la duplicación con el corpus de T067 antes y después del plan | La duplicación medida con el indicador de REV-P3 baja hasta la meta de [P4](#criterios-de-éxito), sin perder recursos ni `faithfulness`. |
+| PLAN-C11 | Se mide la duplicación con el corpus de T067 antes y después del plan | La duplicación medida con `evaluation/measure_duplication.py` (embeddings de Gemini y umbrales calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4)) baja hasta la meta de [P4](#criterios-de-éxito), sin perder recursos ni `faithfulness`. |
 
 ## Historia de revisión del plan en la interfaz
 
@@ -94,5 +94,5 @@ Como docente, quiero revisar el plan en la pantalla de Generación, corregirlo y
 - Cursos (CUR-P3) lee y guarda las tipologías por sesión; mientras no exista, el contexto de sesión queda vacío. Una sesión se cuenta cuando un plan pasa a `used`, y el plan muestra las últimas 3 del mismo curso ([research R9](research.md#r9-contexto-de-sesión-cur-p3)).
 - Los conceptos de unidades anteriores salen de los planes ya guardados de Generación y del orden de las unidades de Cursos (`number`), por un puerto propio como el de CUR-P3; no hace falta otro dato de Cursos ([research R11](research.md#r11-conceptos-de-unidades-anteriores)).
 - Cursos (CUR-P2) mantiene el catálogo de tipos; Generación lo lee por un puerto ([research R6](research.md#r6-catálogo-configurable-cur-p2)).
-- Revisión (REV-P3) entrega el indicador de duplicación por embeddings.
+- Revisión (REV-P3) muestra al docente el aviso de contenido duplicado, con similitud léxica (`domain/review/duplication.py`, umbral 0,70 con `REVIEW_DUPLICATE_THRESHOLD`); ya está integrado. Los embeddings quedaron como trabajo futuro en [specs/001, research D13](../001-revision-citas/research.md#d13-detección-de-duplicidad-de-recursos-y-preguntas-rev-p3). La medición de P4 (GEN-P4) no depende de REV-P3: `measure_duplication.py` usa su propia similitud, con embeddings de Gemini y los umbrales calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4) (τ = 0,885 para pares y 0,865 para oraciones).
 - QA-16 agrega `POST /api/v1/generation-plans` a sus rutas costosas con límite por IP.
