@@ -207,7 +207,7 @@ Descarga del HTML de `https://plataformadocente.dev` e inspección del script `/
 | **Cabecera CORS para `https://plataformadocente.dev`** | Preflight `OPTIONS` desde `https://plataformadocente.dev` devuelve `access-control-allow-origin: https://plataformadocente.dev` | **Sí** |
 | **JS del frontend apunta a la API nueva** | El bundle `/assets/index-BoaTFLHp.js` contiene `api.plataformadocente.dev` y no contiene `onrender.com` | **Sí** |
 | **Dirección `.vercel.app` redirigida a `plataformadocente.dev` y fuera de los repositorios** | `curl` a `https://plataforma-docente-frontend.vercel.app` devuelve `308 Permanent Redirect` con `Location: https://plataformadocente.dev/`; no aparece en código ni documentación vigente de los repositorios | **Sí** |
-| **0 advertencias de contenido mixto y 0 errores de CORS en la consola** | La captura `frontend-consola.png` actual muestra la interfaz de `https://plataformadocente.dev/courses` en producción sin bloqueos visuales, pero no incluye el panel de herramientas de desarrollo (consola F12) abierto para verificar los registros directamente | **Pendiente** (captura con consola F12) |
+| **0 advertencias de contenido mixto y 0 errores de CORS en la consola** | Comprobado el 04/12/2026 en producción (`https://plataformadocente.dev`, pestaña Exportación de una unidad), con DevTools abierto: la consola no muestra ningún mensaje al filtrar «Mixed» ni al filtrar «CORS» (`frontend-consola-f12-mixed.png` y `frontend-consola-f12-cors.png`), y el panel Issues indica «No issues detected» (`frontend-issues-f12.png`). | **Sí** |
 
 ---
 
@@ -234,3 +234,15 @@ Las siguientes capturas de pantalla han sido incorporadas en esta carpeta como r
 5. **Frontend en ejecución en el navegador:**
    ![Frontend en ejecución](frontend-consola.png)
    *Vista de la aplicación web en producción en `https://plataformadocente.dev/courses`.*
+
+6. **Consola F12 filtrada por «Mixed» (04/12/2026):**
+   ![Consola F12 filtrada por Mixed](frontend-consola-f12-mixed.png)
+   *Sin mensajes de contenido mixto en la consola de producción.*
+
+7. **Consola F12 filtrada por «CORS» (04/12/2026):**
+   ![Consola F12 filtrada por CORS](frontend-consola-f12-cors.png)
+   *Sin errores de CORS en la consola de producción.*
+
+8. **Panel Issues de DevTools (04/12/2026):**
+   ![Panel Issues sin problemas](frontend-issues-f12.png)
+   *«No issues detected»: 0 errores, 0 advertencias y 0 avisos.*

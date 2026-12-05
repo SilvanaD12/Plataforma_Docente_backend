@@ -1,0 +1,6 @@
+tier,threads,samples,duration_s,rps,mean_ms,p50_ms,p95_ms,max_ms,error_pct,error_count,expected_429_pct,expected_429_count,rate_limit_429_count,active_requests_429_count,unclassified_429_count,sla_status
+Tier 1,50,2414,115.75,20.85,193.79,100.00,693.00,2310.00,0.00,0,4.60,111,103,8,0,"Cumple SLA (p95 ≤ 5 s, err ≤ 5 %)"
+Tier 2,100,4692,116.94,40.12,237.02,161.00,744.00,4013.00,0.06,3,7.35,345,325,20,0,"Cumple SLA (p95 ≤ 5 s, err ≤ 5 %)"
+Tier 3,200,7480,117.33,63.75,791.75,736.00,1739.00,3890.00,0.08,6,8.01,599,586,13,0,"Cumple SLA (p95 ≤ 5 s, err ≤ 5 %)"
+Tier 4,400,929,30.75,30.21,7569.12,7747.00,15469.00,18126.00,0.00,0,0.43,4,4,0,0,Punto de quiebre alcanzado (p95 > 5 s)
+Tier 5,800,0,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0,0.00,0,0,0,0,No ejecutado (parada automática)

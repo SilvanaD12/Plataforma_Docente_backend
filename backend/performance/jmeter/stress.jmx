@@ -122,6 +122,25 @@ if (stats.total >= minTierSamples &amp;&amp; elapsedSec >= minTierSec) {
         </stringProp>
       </JSR223Listener>
       <hashTree/>
+      <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Classify 429 Response Message" enabled="true">
+        <stringProp name="scriptLanguage">groovy</stringProp>
+        <stringProp name="parameters"></stringProp>
+        <stringProp name="filename"></stringProp>
+        <stringProp name="cacheKey">true</stringProp>
+        <stringProp name="script">
+if ("429".equals(prev.getResponseCode())) {
+    String body = prev.getResponseDataAsString();
+    if (body != null) {
+        if (body.contains("RATE_LIMIT_EXCEEDED")) {
+            prev.setResponseMessage("RATE_LIMIT_EXCEEDED");
+        } else if (body.contains("TOO_MANY_ACTIVE_REQUESTS")) {
+            prev.setResponseMessage("TOO_MANY_ACTIVE_REQUESTS");
+        }
+    }
+}
+        </stringProp>
+      </JSR223PostProcessor>
+      <hashTree/>
 
       <!-- Tier 1: 50 Threads -->
       <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Tier-1-50-Threads" enabled="true">
