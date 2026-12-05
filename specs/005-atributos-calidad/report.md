@@ -4,7 +4,7 @@
 
 **Proyecto:** Plataforma Docente  
 **Ciclo:** Sprint 2 — Atributos de Calidad (Norma ISO/IEC 25010)  
-**Fecha:** 16 de noviembre de 2026 (actualizado el 1 de diciembre de 2026 con QA-12 a QA-19)  
+**Fecha:** 16 de noviembre de 2026 (actualizado el 1 de diciembre de 2026 con QA-12 a QA-19; actualizado el 4 de diciembre de 2026 con la corrida 2 de QA-18)  
 **Líder de Calidad y Equipo:** Juan Alegría (Líder), Yan Liu Dai, Sergio Celi Vértiz, Silvana Díaz  
 
 ---
@@ -40,7 +40,7 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 | **QA-15** | Sergio | Seguridad | Pruebas de inyección SQL en las rutas con entrada del usuario, análisis estático y pruebas e2e con cargas de inyección. | X = 1 − A/B = 1; 0 hallazgos altos de Bandit y Semgrep; pruebas e2e de inyección en verde. | 5 rutas probadas con comillas, comentarios SQL y operadores lógicos: 0 inyecciones, 0 errores 500 y aislamiento entre docentes (X = 1 − 0/5 = 1). Bandit: 0 altos (3 avisos B608 revisados). Semgrep: 0 bloqueantes. `test_sql_injection.py`: 2 pruebas en verde. La corrida con `sqlmap` del plan no tiene evidencia guardada. | **Sí** (sin `sqlmap`) | `docs/evidence/QA-15/` (`summary.md`, `bandit.txt`, `semgrep.txt`, `pytest-sqli.txt`). |
 | **QA-16** | Sergio | Fiabilidad | Límite por IP en las 7 rutas costosas y límite de tamaño del cuerpo; ráfaga de carga con el locustfile de QA-17. | 429 con `Retry-After`; 413 sobre 25 MB (subida) y 1 MB (JSON); durante la ráfaga, X = A/B = 1 en `/health` y el proceso no se reinicia. | Ráfaga del 19/11/2026: `/health` respondió 19 816 de 19 816 consultas sin error (X = 1,00; media 106 ms, p95 160 ms). El exceso de pedidos se rechazó con 429 (837 de 897 `POST /generation-requests`). Pruebas e2e del 429 y del 413: 2 en verde. | **Sí** | `docs/evidence/QA-16/` (`summary.md`, `burst.html`, CSV de Locust y `pytest-qa16.txt`). |
 | **QA-17** | Yan | Eficiencia de desempeño | Concurrencia con Locust: 10, 25, 50 y 100 docentes simultáneos durante 3 minutos por escalón, en la pila local. | Capacidad = máximo de usuarios con p95 < 1 s y errores < 1 %. | Con 100 usuarios: 50,2 peticiones/s, p95 más alto 77 ms y 0 % de errores (0 de 9028). Media de 17,8 ms en las rutas reales. No se alcanzó el límite: capacidad ≥ 100 usuarios. | **Sí** | `docs/evidence/QA-17/` (informes HTML y CSV de Locust por escalón, `docker stats`). |
-| **QA-18** | Juan | Eficiencia de desempeño / Fiabilidad | Punto de quiebre con JMeter en escalones de 50 a 800 hilos y recuperación de `/health` al terminar la carga. | Punto de quiebre = primer escalón con p95 > 5 s o errores > 5 %; peticiones por segundo del último escalón que cumple; `/health` responde 200 en < 1 s en menos de 10 s. | Cumplen 50, 100 y 200 hilos; el punto de quiebre está en 400 hilos (p95 12 525 ms). Último escalón que cumple: 200 hilos con 50,12 peticiones/s (p95 3 236 ms, 0,07 % de errores). 0 errores 5xx. Recuperación: 0,00 s (primer sondeo 200 en 227 ms). Solo se midió la corrida base; la corrida después de QA-16 quedó pendiente. | **Sí** (corrida base) | `docs/evidence/QA-18/` (`summary.md`, `run1-tiers.md`, `run1-statistics.json`, `run1-recovery.txt`). |
+| **QA-18** | Juan | Eficiencia de desempeño / Fiabilidad | Punto de quiebre con JMeter en escalones de 50 a 800 hilos y recuperación de `/health` al terminar la carga. | Punto de quiebre = primer escalón con p95 > 5 s o errores > 5 %; peticiones por segundo del último escalón que cumple; `/health` responde 200 en < 1 s en menos de 10 s. | Corrida 1 (base, 18/11): cumplen 50, 100 y 200 hilos (50,12 req/s, p95 3 236 ms, 0,07 % err); quiebre en 400 hilos (p95 12 525 ms); 0 errores 5xx; recuperación 0,00 s (227,4 ms). Corrida 2 (con QA-16, 04/12): cumplen 50, 100 y 200 hilos (63,75 req/s, p95 1 739 ms, 0,08 % err); quiebre en 400 hilos (p95 15 469 ms); 0 errores 5xx; 1 059 respuestas 429 (`1 018 RATE_LIMIT_EXCEEDED`, `41 TOO_MANY_ACTIVE_REQUESTS`); recuperación 0,00 s (354,2 ms). Control sin límite en el mismo commit (`run2c`): 48,15 req/s en 200 hilos (p95 3 398 ms), quiebre en 400 hilos (p95 17 913 ms), recuperación 0,00 s. | **Sí** | `docs/evidence/QA-18/` (`summary.md`, `run1-*`, `run2c-*`, `run2-*`). |
 | **QA-19** | Juan | N/A (Cierre) | Informe final con las medidas ISO/IEC 25023 de QA-01 a QA-19. | Tabla con medida, fórmula, valor medido, meta, cumplimiento y evidencia; sin resultados inventados; lo no medido queda como pendiente. | Tabla de la sección 2.1 y conclusión final de la sección 3.7. | **Sí** | Este documento. |
 
 
@@ -57,8 +57,8 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 | **QA-17** | PTb-1-G Tiempo medio de respuesta | Media en ms de las rutas reales por escalón | 21,2 / 18,2 / 17,0 / 17,8 ms con 10 / 25 / 50 / 100 usuarios | p95 < 1 s | **Sí** | `docs/evidence/QA-17/` |
 | **QA-17** | PTb-5-G Rendimiento medio | Peticiones por segundo por escalón | 5,2 / 13,0 / 25,8 / 50,2 peticiones/s | Registrar | **Sí** | Ídem |
 | **QA-17** | PCa-2-G Capacidad de acceso de usuarios | Máximo de usuarios con p95 < 1 s y errores < 1 % | ≥ 100 usuarios (p95 más alto 77 ms, 0 % de errores) | Registrar el máximo | **Sí** | Ídem |
-| **QA-18** | PCa-1-G Capacidad de procesamiento de transacciones | Peticiones por segundo del último escalón que cumple (p95 ≤ 5 s y errores ≤ 5 %) | 50,12 peticiones/s con 200 hilos; quiebre en 400 hilos | Registrar el punto de quiebre | **Sí** | `docs/evidence/QA-18/` |
-| **QA-18** | RRe-1-G Tiempo medio de recuperación | Segundos hasta que `/health` vuelve a 200 en < 1 s | 0,00 s | < 10 s | **Sí** | Ídem |
+| **QA-18** | PCa-1-G Capacidad de procesamiento de transacciones | Peticiones por segundo del último escalón que cumple (p95 ≤ 5 s y errores ≤ 5 %) | Corrida 2 (con QA-16): 63,75 peticiones/s con 200 hilos; quiebre en 400 hilos (p95 15 469 ms). Control sin límite (`run2c`): 48,15 peticiones/s con 200 hilos; quiebre en 400 hilos (p95 17 913 ms). Corrida 1 base: 50,12 peticiones/s | Registrar el punto de quiebre | **Sí** | `docs/evidence/QA-18/` |
+| **QA-18** | RRe-1-G Tiempo medio de recuperación | Segundos hasta que `/health` vuelve a 200 en < 1 s | 0,00 s en corrida 2 con QA-16 (sondeo 1: 200 en 354,2 ms), en control `run2c` (0,00 s; 286,6 ms) y en corrida 1 (0,00 s; 227,4 ms) | < 10 s | **Sí** | Ídem |
 
 Todas las mediciones de QA-15 a QA-18 se hicieron en la pila local (generador por reglas, sin Gemini); QA-12 y QA-14 se midieron en producción.
 
@@ -94,17 +94,16 @@ Todas las mediciones de QA-15 a QA-18 se hicieron en la pila local (generador po
 
 ### 3.7. Conclusión Final
 
-De los 19 escenarios del Sprint 2, 17 cumplen su meta (QA-15 y QA-18 con pendientes menores), QA-05 cumple en promedio y QA-12 cumple 6 de sus 7 comprobaciones. Los resultados medidos muestran:
+De los 19 escenarios del Sprint 2, 17 cumplen su meta (QA-15 con un pendiente menor), QA-05 cumple en promedio y QA-12 cumple 6 de sus 7 comprobaciones. Los resultados medidos muestran:
 
 - **Seguridad y fiabilidad:** sin inyecciones SQL en las rutas probadas (QA-15), disponibilidad de 1,00 durante una ráfaga con límite por IP (QA-16) y recuperación inmediata tras el punto de quiebre (QA-18).
-- **Eficiencia de desempeño:** capacidad de al menos 100 usuarios con p95 de 77 ms (QA-17) y punto de quiebre en 400 hilos, con 50,12 peticiones/s en el último escalón que cumple (QA-18).
+- **Eficiencia de desempeño:** capacidad de al menos 100 usuarios con p95 de 77 ms (QA-17) y punto de quiebre en 400 hilos, con 63,75 peticiones/s en el último escalón que cumple en la corrida 2 con QA-16 (control sin límite `run2c`: 48,15 peticiones/s; corrida 1 base: 50,12 peticiones/s) (QA-18).
 - **Usabilidad:** accesibilidad de 98 a 100 en Lighthouse (QA-14) y 0 violaciones serias en axe (QA-09).
 - **Mantenibilidad y portabilidad:** dominio propio con HTTPS (QA-12) y repositorios sin ramas integradas pendientes (QA-13).
 
 **Pendientes registrados (no medidos):**
 - QA-12: captura de la consola (F12) sin advertencias de contenido mixto.
 - QA-15: corrida con `sqlmap` indicada en el plan.
-- QA-18: segunda corrida de JMeter después de QA-16.
 - Las pruebas de carga se hicieron en la pila local; no se midió la capacidad del plan gratuito de Render y Neon.
 
 ---
@@ -115,11 +114,11 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
 
 ### 4.1. Configuración y Variables de Entorno (Antes de desplegar)
 - [x] `LLM_TIMEOUT_SECONDS`: En Render, configurar `LLM_TIMEOUT_SECONDS = 60` antes de desplegar (QA-06; configurado y verificado en 60 s).
-- [ ] `LLM_CALL_DEADLINE_SECONDS`: Límite máximo de pared por llamada a Gemini fijado en 60 s.
-- [ ] `DATABASE_URL`: Cadena de conexión PostgreSQL hacia Neon configurada con SSL habilitado (`sslmode=require`).
-- [ ] `GEMINI_API_KEY`: Clave de API de Google Gemini activa y con cuota habilitada para los modelos configurados.
-- [ ] `LLM_PROVIDER`: Fijado en `gemini` para entornos desplegados (`rules` reservado para pruebas locales y CI).
-- [ ] `SECRET_KEY`: Llave criptográfica configurada para la firma y verificación de tokens de sesión.
+- [x] `LLM_CALL_DEADLINE_SECONDS`: Límite máximo de pared por llamada a Gemini fijado en 60 s. No se define en Render: el valor por defecto es 60 s y el código no permite más de 60 (`backend/src/platform5e/infrastructure/settings.py`).
+- [x] `DATABASE_URL`: Cadena de conexión PostgreSQL hacia Neon (host con pooling, `-pooler`) con SSL habilitado (`sslmode=require`). Comprobado el 04/12/2026: `GET /health/dependencies` responde `database: up` (evidencia: `docs/evidence/QA-04/`). Neon solo acepta conexiones cifradas, así que una conexión correcta usa SSL.
+- [x] `LLM_API_KEY`: Clave de API de Gemini (el backend lee `LLM_API_KEY`; no existe `GEMINI_API_KEY`). Definida en Render; el 04/12/2026 `GET /health/dependencies` responde `gemini: up` («metadatos del modelo obtenidos») (evidencia: `docs/evidence/QA-04/`). Esa comprobación no consume tokens y no mide la cuota.
+- [ ] `LLM_PROVIDER`: Fijado en `gemini` para entornos desplegados (`rules` reservado para pruebas locales y CI). Pendiente: confirmar el valor en Render → Environment.
+- [x] **Tokens de sesión:** no requieren clave de firma (no existe `SECRET_KEY`). El backend genera un token aleatorio por sesión (`secrets.token_urlsafe`) y guarda solo su huella SHA-256 (`backend/src/platform5e/application/services/accounts/account_service.py`).
 - [x] `CORS_ALLOWED_ORIGINS`: Configurada en Render con `https://plataformadocente.dev,https://www.plataformadocente.dev` para admitir únicamente el dominio propio en producción (QA-12).
 
 ### 4.2. Infraestructura y Base de Datos
@@ -127,8 +126,10 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   ```sql
   CREATE EXTENSION IF NOT EXISTS vector;
   ```
-- [ ] Tablas y esquemas de base de datos migrados e índices vectoriales HNSW creados en la tabla de fragmentos.
-- [ ] Verificación de conectividad desde el contenedor de Render hacia Neon.
+  Pendiente: confirmar en Neon con `SELECT extname FROM pg_extension WHERE extname = 'vector';`. La migración `20261029000001_unified_schema.sql` la activa solo si está disponible, así que un arranque correcto no lo demuestra.
+- [x] Tablas y esquemas de base de datos migrados: el backend aplica al arrancar las migraciones pendientes de `backend/database/migrations` (`migration_runner.py`) y no abre el puerto si alguna falla. El 04/12/2026 arrancó y `GET /health` responde 200 (evidencia: `docs/evidence/QA-04/`).
+- [ ] Índice vectorial HNSW `ep002_fragmentos_embedding_hnsw` en la tabla de fragmentos. Pendiente: confirmar en Neon con `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';` (se crea solo si existe `vector`).
+- [x] Verificación de conectividad desde el contenedor de Render hacia Neon: `database: up` (551,5 ms) en `GET /health/dependencies` el 04/12/2026 (evidencia: `docs/evidence/QA-04/`).
 
 ### 4.3. Pipeline de Integración Continua (CI/CD)
 - [ ] Tubería `Backend CI` en verde en GitHub Actions:
@@ -143,23 +144,27 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   - Pruebas de accesibilidad Playwright aprobadas.
 
 ### 4.4. Verificaciones Post-Despliegue (Smoke Tests)
-- [ ] **Liveness Probe:**
+- [x] **Liveness Probe:**
   ```http
   GET /health
   ```
   Debe retornar HTTP 200 con `{"status": "ok"}`.
-- [ ] **Dependency Probe (QA-02):**
+  Comprobado el 04/12/2026 en `https://api.plataformadocente.dev/health`: `{"status":"ok"}` (evidencia: `docs/evidence/QA-04/`).
+- [x] **Dependency Probe (QA-02):**
   ```http
   GET /health/dependencies
   ```
-  Debe retornar HTTP 200 con `status: "healthy"` para `database`, `gemini` y `wikipedia`.
-- [ ] **Cabeceras de Seguridad (QA-08):**
+  Debe retornar HTTP 200 con `status: "ok"` (`degraded` si algún servicio está `down` o `slow`) y cada comprobación (`database`, `gemini` y `wikipedia`) en `up`. Los otros estados posibles de una comprobación son `slow`, `down` y `not_configured`.
+  Comprobado el 04/12/2026: `status: "ok"`, con `database` (551,5 ms), `gemini` (442,1 ms) y `wikipedia` (539,8 ms) en `up` (evidencia: `docs/evidence/QA-04/`).
+- [x] **Cabeceras de Seguridad (QA-08):**
   Inspeccionar que la respuesta incluya:
   - `X-Content-Type-Options: nosniff`
   - `Content-Security-Policy: frame-ancestors 'none'`
   - `Referrer-Policy: strict-origin-when-cross-origin`
+
+  Comprobado el 04/12/2026 en `https://api.plataformadocente.dev/health`: las tres cabeceras están presentes (evidencia: `docs/evidence/QA-04/`).
 - [ ] **Protección de Login (QA-08):**
-  Comprobar que tras 6 credenciales incorrectas consecutivas el sistema responda HTTP 429 con `Retry-After`.
+  Comprobar que, tras 5 intentos fallidos con el mismo correo, el sexto responda HTTP 429 `TOO_MANY_LOGIN_ATTEMPTS` con `Retry-After` (ventana de 15 minutos). Pendiente en producción.
 - [ ] **Flujo de Usuario Básico:**
   - Iniciar sesión como docente.
   - Subir un material de prueba en una unidad.
@@ -167,8 +172,10 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   - Revisar y aprobar recursos (incluyendo audio detonante y preguntas Moodle).
   - Descargar el archivo Moodle XML y validar su estructura.
 
+  Pendiente en producción.
+
 ### 4.5. Procedimiento de Reversión (Rollback Plan)
-- [ ] **Reversión en Render:** Si el servicio backend presenta errores fatales, revertir de inmediato al commit previo estable de `main` (`f073529`).
+- [ ] **Reversión en Render:** Si el servicio backend presenta errores fatales, revertirlo de inmediato con **Rollback** en Render → Events, eligiendo el último deploy estable anterior. El último deploy estable comprobado antes del 04/12/2026 es `6c63b3b` (PR #84, 28/11/2026). La migración de referentes (`20261202000001_referents.sql`) solo agrega una tabla, así que el código anterior puede convivir con ella.
 - [ ] **Reversión en Vercel:** Desplegar instantáneamente el alias de producción a la versión de compilación anterior.
 - [ ] **Compatibilidad de Datos:** Las modificaciones de verificación (regla v2 de QA-11) son retrocompatibles y no alteran destructivamente las columnas existentes en la base de datos; la función `upgrade_resource_verification` mantiene compatibilidad con recursos legados sin verificación.
 
@@ -185,9 +192,9 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   - Dominio personalizado configurado: `api.plataformadocente.dev` (con emisión y renovación automática de certificado TLS/HTTPS gestionado).
   - Variable de entorno `CORS_ALLOWED_ORIGINS`: configurada en `https://plataformadocente.dev,https://www.plataformadocente.dev` para restringir el acceso cross-origin exclusivamente al frontend oficial.
   - Variable de entorno `LLM_TIMEOUT_SECONDS`: configurada en `60` (QA-06).
-- [ ] **Configuración en Vercel (Frontend):**
+- [x] **Configuración en Vercel (Frontend):**
   - Dominios asignados: `plataformadocente.dev` (producción) y `www.plataformadocente.dev` (con redirección permanente 308 hacia el principal).
-  - Variable de entorno `VITE_API_URL`: configurada en `https://api.plataformadocente.dev` (requiere nuevo despliegue de compilación de Vite para fijar la URL en los assets empaquetados; actualmente el bundle empaquetado conserva la URL anterior).
+  - Variable de entorno `VITE_API_URL`: configurada en `https://api.plataformadocente.dev`. Después del nuevo despliegue, el bundle publicado apunta a `api.plataformadocente.dev` y ya no contiene `onrender.com` (`docs/evidence/QA-12/README.md`, 18/11/2026).
 - [x] **Comandos de Verificación:**
   ```bash
   # 1. Redirección HTTP a HTTPS en la API (301)
