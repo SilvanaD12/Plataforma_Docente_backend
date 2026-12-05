@@ -57,7 +57,7 @@ Prepara la unidad con `corpus_t067`, crea 20 planes seguidos (sin aprobarlos ni 
 - **Métricas:** oraciones casi repetidas y conceptos explicados otra vez (evidencia principal), y la tasa de pares con τ calibrado ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
 - **Comparación:** sin plan (línea base con `GENERATION_IMPLICIT_PLAN=false`, el mismo servidor y la misma base) frente a plan aprobado sin cambios; comandos en [plan](plan.md#medición-de-p4).
 
-Registrar en `docs/evidence/GEN-P4/` la tasa de pares duplicados (indicador de REV-P3, τ = 0,85 mientras REV-P3 no fije otro), la similitud máxima media, los recursos entregados y la `faithfulness` media.
+Registrar en `docs/evidence/GEN-P4/` la tasa de pares duplicados (similitud propia de `measure_duplication.py`, no REV-P3: con embeddings de Gemini, τ = 0,885 para pares y 0,865 para oraciones, calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4)), la similitud máxima media, los recursos entregados y la `faithfulness` media.
 
 **Meta.** Duplicación ≤ 5 % y al menos 50 % menos que la línea base, sin perder recursos ni bajar la `faithfulness` de 0,90.
 

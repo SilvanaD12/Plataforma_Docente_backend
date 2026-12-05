@@ -236,7 +236,10 @@ Un plan de la IA con conceptos repetidos entre ítems no se corrige a mano: cuen
 - **Pares repetidos:** el mismo recurso con sus oraciones en otro orden, y medio recurso copiado. En oraciones: la misma oración sin su primera palabra y con sus mitades cambiadas.
 - **Umbral sugerido:** el punto medio entre el p95 de los pares sin repetición y el p5 de los repetidos.
 - **Si se mezclan** (`overlap`), se informa el p95 de los pares sin repetición, y esa métrica no sirve para separar «mismo tema» de «repetido». Es lo que se espera de los pares completos.
-- **Registro:** el umbral elegido y el informe de calibración van en `docs/evidence/GEN-P4/`. τ = 0,85 queda hasta que la calibración o REV-P3 fijen otro.
+- **Registro:** el umbral elegido y el informe de calibración van en `docs/evidence/GEN-P4/`.
+  - **Umbrales calibrados** (`calibration-v2.json`): τ = 0,885 para pares y 0,865 para oraciones. Se pasan con `--threshold` y `--sentence-threshold`.
+  - **Sin esos parámetros,** el script usa τ = 0,85, y 0,92 en oraciones con embeddings.
+  - **No son los umbrales de REV-P3.** El 0,70 de REV-P3 es de otra similitud, la léxica del aviso de Revisión.
 
 **Procedimiento.**
 - **Corpus:** `corpus_t067` (unidad de redes de C-01 a C-05).
@@ -332,7 +335,7 @@ Se registran en `docs/evidence/GEN-P4/` los dos informes (con su fidelidad) y la
 - **Recursos:** los entregados no bajan.
 - **Fidelidad:** la `faithfulness` media sigue en 0,90 o más. Como meta absoluta solo aplica a los tipos de contenido (ver «v5 (descartada)»); el criterio por tipo queda para decidirlo con el profesor.
 
-Mientras REV-P3 no esté, sin embeddings la medición usa la similitud léxica (Jaccard de `most_similar`, `domain/generation/sequence.py`), registrada como provisional.
+Sin embeddings, la medición usa la similitud léxica de `most_similar` (Jaccard, `domain/generation/sequence.py`), registrada como provisional. Pasa con `--similarity lexical`, o con `auto` sin modelo; con modelo, `auto` usa embeddings. La medición no usa REV-P3: es el aviso léxico de duplicados que ve el docente en Revisión (`domain/review/duplication.py`, umbral 0,70), es otra similitud y no mide P4. Los embeddings en REV-P3 quedaron como trabajo futuro ([specs/001, research D13](../001-revision-citas/research.md#d13-detección-de-duplicidad-de-recursos-y-preguntas-rev-p3)).
 
 ## R8. La interfaz no menciona la metodología 5E
 

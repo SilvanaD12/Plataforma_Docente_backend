@@ -26,7 +26,7 @@ Acuerdos con otros módulos (no bloquean el diseño, sí algunas tareas):
 1. **MAT-P2 (Sergio):** `ReferentsPort` y, con MAT-01, `EvidenceProviderPort.existing_fragment_ids` para la evidencia vigente.
 2. **CUR-P3 (Silvana):** `SessionTypologyPort`, con la sesión contada cuando un plan pasa a `used` ([research R9](research.md#r9-contexto-de-sesión-cur-p3)).
 3. **CUR-P2 (Silvana):** `ResourceCatalogPort` con los campos de [research R6](research.md#r6-catálogo-configurable-cur-p2).
-4. **REV-P3 (Juan):** el indicador de duplicación por embeddings y su umbral τ para medir P4.
+4. **REV-P3 (Juan):** el aviso léxico de duplicados que ve el docente en Revisión (`domain/review/duplication.py`, umbral 0,70 con `REVIEW_DUPLICATE_THRESHOLD`), ya integrado; los embeddings quedaron como trabajo futuro ([specs/001, research D13](../001-revision-citas/research.md#d13-detección-de-duplicidad-de-recursos-y-preguntas-rev-p3)). La [medición de P4](#medición-de-p4) no depende de él.
 
 ## Revisión de la Constitución
 
@@ -137,7 +137,7 @@ Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada
 - prepara la unidad con `corpus_t067`;
 - pide 5 veces (`--runs`, 5 por defecto) la secuencia de 8 tipos de texto × 2 recursos (con `--mode plan`, creando y aprobando el plan sin cambios);
 - calcula la evidencia principal de «no repetición»: las oraciones casi repetidas y los conceptos explicados en más de un recurso ([research R7](research.md#r7-medición-de-la-duplicación-p4));
-- calcula la tasa de pares duplicados con el indicador de REV-P3 (o la similitud léxica, marcada como provisional), con la meta de P4;
+- calcula la tasa de pares duplicados con la meta de P4, con su propia similitud y no con REV-P3. Con `--similarity auto`, usa el coseno de embeddings de Gemini si hay modelo, con los umbrales calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4) (`--threshold 0.885 --sentence-threshold 0.865`). Sin modelo, usa la similitud léxica de `most_similar`, marcada como provisional;
 - informa por corrida los pasos de la IA y del respaldo, los avisos del plan y si el plan salió de Gemini o de reglas;
 - escribe los resultados en `docs/evidence/GEN-P4/`.
 
