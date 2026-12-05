@@ -119,3 +119,102 @@ def test_summarize_jtl_computes_metrics_and_classifications(tmp_path: Path) -> N
 
     md_content = md_file.read_text(encoding="utf-8")
     assert "| **Tier 1** | 50 | 10 |" in md_content
+
+    endpoints_file = out_dir / "run1-endpoints.md"
+    assert endpoints_file.exists()
+
+
+def test_summarize_jtl_classifies_429_breakdown_and_endpoint_summary(tmp_path: Path) -> None:
+    jtl_file = tmp_path / "run2.jtl"
+    out_dir = tmp_path / "evidence"
+    headers = [
+        "timeStamp",
+        "elapsed",
+        "label",
+        "responseCode",
+        "responseMessage",
+        "threadName",
+        "dataType",
+        "success",
+        "failureMessage",
+        "bytes",
+        "sentBytes",
+        "grpThreads",
+        "allThreads",
+        "URL",
+        "Latency",
+        "IdleTime",
+        "Connect",
+    ]
+    rows = [
+        ["1000", "50", "GET /health", "200", "OK", "Tier-1-50-Threads 1-1", "text", "true", "", "10", "10", "1", "1", "http://localhost", "50", "0", "1"],
+        ["1200", "80", "POST /api/v1/generation-requests", "202", "Accepted", "Tier-1-50-Threads 1-2", "text", "true", "", "10", "10", "1", "1", "http://localhost", "80", "0", "1"],
+        ["1400", "25", "POST /api/v1/generation-requests", "429", "RATE_LIMIT_EXCEEDED", "Tier-1-50-Threads 1-3", "text", "true", "", "10", "10", "1", "1", "http://localhost", "25", "0", "1"],
+        ["1600", "30", "POST /api/v1/generation-requests", "429", "RATE_LIMIT_EXCEEDED", "Tier-1-50-Threads 1-4", "text", "true", "", "10", "10", "1", "1", "http://localhost", "30", "0", "1"],
+        ["1800", "40", "POST /api/v1/generation-requests", "429", "TOO_MANY_ACTIVE_REQUESTS", "Tier-1-50-Threads 1-5", "text", "true", "", "10", "10", "1", "1", "http://localhost", "40", "0", "1"],
+        ["2000", "35", "POST /api/v1/generation-requests", "429", "Too Many Requests", "Tier-1-50-Threads 1-6", "text", "true", "", "10", "10", "1", "1", "http://localhost", "35", "0", "1"],
+        ["2200", "120", "GET /api/v1/courses", "503", "Service Unavailable", "Tier-1-50-Threads 1-7", "text", "false", "503", "10", "10", "1", "1", "http://localhost", "120", "0", "1"],
+    ]
+    with open(jtl_file, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(headers)
+        writer.writerows(rows)
+
+    metrics = summarize_jtl.summarize_jtl(jtl_file, out_dir)
+    tier1 = metrics[0]
+    assert tier1.samples == 7
+    assert tier1.error_count == 1
+    assert tier1.expected_429_count == 4
+    assert tier1.rate_limit_429_count == 2
+    assert tier1.active_requests_429_count == 1
+    assert tier1.unclassified_429_count == 1
+
+    with open(out_dir / "run2-tiers.csv", "r", encoding="utf-8") as f:
+        csv_rows = list(csv.DictReader(f))
+    assert csv_rows[0]["expected_429_count"] == "4"
+    assert csv_rows[0]["rate_limit_429_count"] == "2"
+    assert csv_rows[0]["active_requests_429_count"] == "1"
+    assert csv_rows[0]["unclassified_429_count"] == "1"
+
+    tiers_md = (out_dir / "run2-tiers.md").read_text(encoding="utf-8")
+    assert "429 RATE_LIMIT_EXCEEDED" in tiers_md
+    assert "429 TOO_MANY_ACTIVE_REQUESTS" in tiers_md
+    assert "| 2 | 1 | 1 |" in tiers_md
+
+    endpoints_md = (out_dir / "run2-endpoints.md").read_text(encoding="utf-8")
+    assert "| `POST /api/v1/generation-requests` | 5 | 0.00 % (0) | 80.00 % (4) | 2 | 1 | 1 |" in endpoints_md
+    assert "| `GET /api/v1/courses` | 1 | 100.00 % (1) | 0.00 % (0) | 0 | 0 | 0 |" in endpoints_md
+    assert "| `GET /health` | 1 | 0.00 % (0) | 0.00 % (0) | 0 | 0 | 0 |" in endpoints_md
+    assert "| **Total Global** | **7** | **14.29 % (1)** | **57.14 % (4)** | **2** | **1** | **1** |" in endpoints_md
+
+
+def test_summarize_jtl_cli_prefix_and_missing_response_message(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    jtl_file = tmp_path / "run2c.jtl"
+    out_dir = tmp_path / "evidence"
+    headers = ["timeStamp", "elapsed", "label", "responseCode", "threadName", "success"]
+    rows = [
+        ["1000", "45", "POST /api/v1/generation-requests", "429", "Tier-1-50-Threads 1-1", "true"],
+        ["1500", "90", "GET /health", "200", "Tier-1-50-Threads 1-2", "true"],
+    ]
+    with open(jtl_file, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(headers)
+        writer.writerows(rows)
+
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        ["summarize_jtl.py", "--jtl", str(jtl_file), "--out", str(out_dir), "--prefix", "run2c"],
+    )
+    summarize_jtl.main()
+
+    assert (out_dir / "run2c-tiers.csv").exists()
+    assert (out_dir / "run2c-tiers.md").exists()
+    assert (out_dir / "run2c-endpoints.md").exists()
+
+    with open(out_dir / "run2c-tiers.csv", "r", encoding="utf-8") as f:
+        csv_rows = list(csv.DictReader(f))
+    assert csv_rows[0]["expected_429_count"] == "1"
+    assert csv_rows[0]["rate_limit_429_count"] == "0"
+    assert csv_rows[0]["active_requests_429_count"] == "0"
+    assert csv_rows[0]["unclassified_429_count"] == "1"
