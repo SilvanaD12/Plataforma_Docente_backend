@@ -139,7 +139,7 @@ Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada
 - calcula la evidencia principal de «no repetición»: las oraciones casi repetidas y los conceptos explicados en más de un recurso ([research R7](research.md#r7-medición-de-la-duplicación-p4));
 - calcula la tasa de pares duplicados con la meta de P4, con su propia similitud y no con REV-P3. Con `--similarity auto`, usa el coseno de embeddings de Gemini si hay modelo, con los umbrales calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4) (`--threshold 0.885 --sentence-threshold 0.865`). Sin modelo, usa la similitud léxica de `most_similar`, marcada como provisional;
 - informa por corrida los pasos de la IA y del respaldo, los avisos del plan y si el plan salió de Gemini o de reglas;
-- escribe los resultados en `docs/evidence/GEN-P4/`.
+- escribe los resultados en `docs/evidence/calidad-ia/GEN-P4/`.
 
 **Interruptor de medición `GENERATION_IMPLICIT_PLAN`.** Solo sirve para medir P4. Con `true` (por defecto) el cuerpo anterior crea un plan implícito, como pide [research R2](research.md#r2-el-plan-es-obligatorio-compatibilidad-del-pedido-sin-plan). Con `false`, el cuerpo anterior se redacta como antes de GEN-P1: sin plan implícito, sin comprobación del plan y con los prompts de entonces.
 - **Nunca en `false` en Render ni en producción.** No se define en el panel de Render; el valor por defecto es `true`.
@@ -170,11 +170,11 @@ GENERATION_IMPLICIT_PLAN=true .venv/bin/python -m uvicorn platform5e.main:create
 export EVAL_EMAIL=duplicacion.p4@correo.pe EVAL_PASSWORD=clave-segura-9
 # Con el backend 1 (línea base)
 .venv/bin/python evaluation/measure_duplication.py --mode baseline --corpus evaluation/corpus_t067 --runs 5 \
-  --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v4-gemini-baseline.json
+  --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-baseline.json
 # Con el backend 2 (plan), con la comparación con la meta
 .venv/bin/python evaluation/measure_duplication.py --mode plan --corpus evaluation/corpus_t067 --runs 5 \
-  --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v4-gemini-plan.json \
-  --compare ../docs/evidence/GEN-P4/v4-gemini-baseline.json
+  --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-plan.json \
+  --compare ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-baseline.json
 ```
 
 - **Guarda de la línea base:** si un pedido de `--mode baseline` vuelve con un plan, el backend tiene el interruptor encendido. El script se detiene sin escribir el informe.
@@ -190,15 +190,15 @@ read -rs GEMINI_API_KEY && export GEMINI_API_KEY   # el juez de run_ragas.py; la
 # Con el backend 1 (línea base, GENERATION_IMPLICIT_PLAN=false)
 .venv/bin/python evaluation/measure_duplication.py --mode baseline --corpus evaluation/corpus_t067 --runs 5 \
   --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --faithfulness \
-  --out ../docs/evidence/GEN-P4/v5-gemini-baseline.json
+  --out ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-baseline.json
 # Con el backend 2 (plan, GENERATION_IMPLICIT_PLAN=true)
 .venv/bin/python evaluation/measure_duplication.py --mode plan --corpus evaluation/corpus_t067 --runs 5 \
   --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --faithfulness \
-  --out ../docs/evidence/GEN-P4/v5-gemini-plan.json --compare ../docs/evidence/GEN-P4/v5-gemini-baseline.json
+  --out ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-plan.json --compare ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-baseline.json
 ```
 
 - **Juez:** el modelo de `run_ragas.py` (`--judge-model`, o `RAGAS_JUDGE_MODEL`), con 2 llamadas a la vez (`--judge-concurrency`). Si el plan gratuito limita las solicitudes por minuto, `--judge-concurrency 1`.
-- **Errores del juez:** quedan en cada recurso. Para calificar solo esos después, sin generar: `--recompute --from ../docs/evidence/GEN-P4/v5-gemini-plan.json --faithfulness --out ../docs/evidence/GEN-P4/v5-gemini-plan.json` (con los mismos `--threshold` y `--sentence-threshold`).
+- **Errores del juez:** quedan en cada recurso. Para calificar solo esos después, sin generar: `--recompute --from ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-plan.json --faithfulness --out ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-plan.json` (con los mismos `--threshold` y `--sentence-threshold`).
 - **Informes anteriores:** `--recompute --faithfulness` también califica la v4; la primera vez lee los textos citados de la API con la misma cuenta.
 - **Qué mirar:** `summary.faithfulness` (media, `atLeastTarget`, `aiOnly`, `byType`) y `comparison.faithfulness` (`difference` y `planMeetsTarget`). Las cifras de conceptos de la v5 no se comparan con las de la v3 y la v4 (otra extracción, T027 b).
 
@@ -218,25 +218,25 @@ sqlite3 -readonly v5.db "SELECT id, idempotency_key, status FROM gen_generation_
 # Con el backend sobre la misma base (v5.db) y la misma cuenta:
 .venv/bin/python evaluation/measure_duplication.py --mode plan --from-requests <id1> <id2> <id3> <id4> <id5> \
   --threshold 0.885 --sentence-threshold 0.865 --faithfulness \
-  --out ../docs/evidence/GEN-P4/v5-gemini-plan.json --compare ../docs/evidence/GEN-P4/v5-gemini-baseline.json
+  --out ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-plan.json --compare ../docs/evidence/calidad-ia/GEN-P4/v5-gemini-baseline.json
 ```
 
 **Calibrar los umbrales** con los informes guardados. Los informes traen los textos de los recursos; los anteriores, sin textos, se leen de la API con el mismo backend, la misma base y **la misma cuenta que los creó**. Si la API no devuelve un pedido (otra cuenta, otra base), la calibración se detiene con el motivo.
 
 ```bash
 .venv/bin/python evaluation/measure_duplication.py --calibrate \
-  --from ../docs/evidence/GEN-P4/v3-gemini-plan.json ../docs/evidence/GEN-P4/v3-gemini-baseline.json \
-  --out ../docs/evidence/GEN-P4/calibration-v3.json
+  --from ../docs/evidence/calidad-ia/GEN-P4/v3-gemini-plan.json ../docs/evidence/calidad-ia/GEN-P4/v3-gemini-baseline.json \
+  --out ../docs/evidence/calidad-ia/GEN-P4/calibration-v3.json
 ```
 
 **Recalcular sin generar** (solo embeddings) un informe con las métricas corregidas, y compararlo. Los dos informes se recalculan con los mismos umbrales; para leer los conceptos que los informes v3 no guardan, con la misma cuenta:
 
 ```bash
-.venv/bin/python evaluation/measure_duplication.py --recompute --from ../docs/evidence/GEN-P4/v3-gemini-baseline.json \
-  --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v3r-gemini-baseline.json
-.venv/bin/python evaluation/measure_duplication.py --recompute --from ../docs/evidence/GEN-P4/v3-gemini-plan.json \
-  --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v3r-gemini-plan.json \
-  --compare ../docs/evidence/GEN-P4/v3r-gemini-baseline.json
+.venv/bin/python evaluation/measure_duplication.py --recompute --from ../docs/evidence/calidad-ia/GEN-P4/v3-gemini-baseline.json \
+  --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v3r-gemini-baseline.json
+.venv/bin/python evaluation/measure_duplication.py --recompute --from ../docs/evidence/calidad-ia/GEN-P4/v3-gemini-plan.json \
+  --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v3r-gemini-plan.json \
+  --compare ../docs/evidence/calidad-ia/GEN-P4/v3r-gemini-baseline.json
 ```
 
 Después se vuelve a correr la medición con `--threshold` y `--sentence-threshold` sugeridos, si cambian.

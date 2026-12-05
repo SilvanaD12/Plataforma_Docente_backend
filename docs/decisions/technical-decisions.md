@@ -498,9 +498,9 @@ decisiones de diseño, en su [research.md](../../specs/006-plan-de-generacion/re
   - Con `GENERATION_REQUIRE_PLAN=true` (por defecto desde T021), un pedido sin plan responde `422 PLAN_REQUIRED`. La
     regeneración desde Revisión está exenta.
   - Las oraciones casi repetidas entre recursos de distinto tipo bajaron un 35 % (32,4 % → 21,2 % y 21,1 % en las dos
-    corridas con plan; GEN-P4, research R7). Datos en [`docs/evidence/GEN-P4/`](../evidence/GEN-P4/).
+    corridas con plan; GEN-P4, research R7). Datos en [`docs/evidence/calidad-ia/GEN-P4/`](../evidence/calidad-ia/GEN-P4/).
   - Crear un plan con el planificador por reglas toma p95 de 40,8 ms (20 planes, T020). Datos en
-    [`docs/evidence/GEN-P1/`](../evidence/GEN-P1/README.md).
+    [`docs/evidence/calidad-ia/GEN-P1/`](../evidence/calidad-ia/GEN-P1/README.md).
 
 
 ## Notas del repo inicial

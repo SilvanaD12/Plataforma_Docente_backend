@@ -1,6 +1,6 @@
 # GEN-P1 · Tiempo de creación del plan (T020, V9)
 
-Evidencia de [T020](../../../specs/006-plan-de-generacion/tasks.md) y de [V9 en quickstart](../../../specs/006-plan-de-generacion/quickstart.md#v9--tiempos): cuánto tarda `POST /api/v1/generation-plans` con el planificador por reglas.
+Evidencia de [T020](../../../../specs/006-plan-de-generacion/tasks.md) y de [V9 en quickstart](../../../../specs/006-plan-de-generacion/quickstart.md#v9--tiempos): cuánto tarda `POST /api/v1/generation-plans` con el planificador por reglas.
 
 ## Entorno
 

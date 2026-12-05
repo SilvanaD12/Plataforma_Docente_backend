@@ -52,7 +52,7 @@ python performance\jmeter\summarize_jtl.py --jtl performance\jmeter\results\run1
 
 ## 3. Resultados por Escalón de Carga (Corrida 1 — Base)
 
-Tabla consolidada generada automáticamente por `summarize_jtl.py` a partir de `run1.jtl` (`docs/evidence/QA-18/run1-tiers.csv`):
+Tabla consolidada generada automáticamente por `summarize_jtl.py` a partir de `run1.jtl` (`docs/evidence/estres-y-disponibilidad/QA-18/run1-tiers.csv`):
 
 | Escalón (Tier) | Hilos concurrentes | Peticiones totales | Duración (s) | Throughput (RPS) | Latencia Media (ms) | Latencia P50 (ms) | Latencia P95 (ms) | Latencia Máx (ms) | Errores 5xx/Timeout (%) | 429 Esperados (%) | Estado SLA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ Tabla consolidada generada automáticamente por `summarize_jtl.py` a partir de `
 
 ## 4. Desglose Global por Endpoint (Corrida 1)
 
-Datos consolidados extraídos de `docs/evidence/QA-18/run1-statistics.json`:
+Datos consolidados extraídos de `docs/evidence/estres-y-disponibilidad/QA-18/run1-statistics.json`:
 
 | Endpoint | Muestras | Throughput (req/s) | Media (ms) | Mediana (ms) | P95 (ms) | Máximo (ms) | Errores (%) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -90,11 +90,11 @@ Datos consolidados extraídos de `docs/evidence/QA-18/run1-statistics.json`:
    - El escalón final (Tier 5 con 800 hilos) no se ejecutó para proteger la estabilidad de la pila local.
 
 2. **Causa Probable y Análisis de Errores Observados:**
-   - En `docs/evidence/QA-18/run1-server-errors.txt` se constata que **no se produjeron errores 5xx del servidor** en los registros de Uvicorn. Todas las peticiones atendidas respondieron 200 OK, 202 Accepted o 429 Too Many Requests (control de negocio `TOO_MANY_ACTIVE_REQUESTS`).
+   - En `docs/evidence/estres-y-disponibilidad/QA-18/run1-server-errors.txt` se constata que **no se produjeron errores 5xx del servidor** en los registros de Uvicorn. Todas las peticiones atendidas respondieron 200 OK, 202 Accepted o 429 Too Many Requests (control de negocio `TOO_MANY_ACTIVE_REQUESTS`).
    - Los 9 fallos registrados en JMeter (5 en Tier 2 y 4 en Tier 3, tasa global de 0.06 %) corresponden a excepciones a nivel de socket de red del cliente (`NoHttpResponseException` y `SocketException: Connection reset`). La causa probable observada es la saturación transitoria del backlog de sockets TCP del sistema operativo Windows durante la rampa de conexiones concurrentes hacia el puerto 8000.
 
 3. **Uso de Recursos en Contenedores Docker:**
-   - Durante la ejecución máxima (Tier 3 y Tier 4), el contenedor `backend-db-1` registró un pico de CPU de **204.75 %** (a las `08:30:28`) aprovechando múltiples núcleos lógicos para la persistencia concurrente, y un consumo de memoria máximo de **89.23 MiB** (a las `08:31:02`), operando de manera estable sin desbordes de memoria ni reinicios de contenedor (`docs/evidence/QA-18/run1-docker-stats.txt`).
+   - Durante la ejecución máxima (Tier 3 y Tier 4), el contenedor `backend-db-1` registró un pico de CPU de **204.75 %** (a las `08:30:28`) aprovechando múltiples núcleos lógicos para la persistencia concurrente, y un consumo de memoria máximo de **89.23 MiB** (a las `08:31:02`), operando de manera estable sin desbordes de memoria ni reinicios de contenedor (`docs/evidence/estres-y-disponibilidad/QA-18/run1-docker-stats.txt`).
 
 4. **Explicación de Diferencias con la Corrida Anterior:**
    - **Ventana mínima de observación:** En la corrida anterior, el Breaking Point Monitor evaluaba el corte con solo 40 muestras y sin ventana mínima de tiempo, lo que provocó una parada prematura en Tier 2 a los 9.2 segundos (con apenas 55 muestras). Al incorporar las propiedades `${__P(min_tier_seconds,30)}` y `${__P(min_tier_samples,300)}`, cada escalón dispone del tiempo y volumen de muestras necesarios para estabilizar la rampa antes de evaluar el quiebre.
@@ -106,7 +106,7 @@ Datos consolidados extraídos de `docs/evidence/QA-18/run1-statistics.json`:
 
 ## 6. Tiempo de Recuperación del Servicio (`RRe-1-G`)
 
-A partir de la finalización de la carga de JMeter, se ejecutó `measure_recovery.py` realizando 60 sondeos consecutivos a `/health` (uno cada segundo) durante un minuto completo. La evidencia íntegra se encuentra en `docs/evidence/QA-18/run1-recovery.txt`:
+A partir de la finalización de la carga de JMeter, se ejecutó `measure_recovery.py` realizando 60 sondeos consecutivos a `/health` (uno cada segundo) durante un minuto completo. La evidencia íntegra se encuentra en `docs/evidence/estres-y-disponibilidad/QA-18/run1-recovery.txt`:
 
 - **Sondeo 1 (+0.0 s tras fin de ráfaga):** Código `200 OK`, latencia = **227.4 ms** (< 1 000 ms).
 - **Sondeos 2 a 60 (+1.0 s a +59.0 s):** El 100 % de los sondeos respondieron `200 OK` con latencias estabilizadas entre **4.8 ms** y **152.2 ms**.
@@ -191,7 +191,7 @@ Copy-Item performance\jmeter\results\<run>-report\statistics.json ..\docs\eviden
 
 ### 8.3. Resultados por Escalón de `run2c` (Control sin QA-16)
 
-Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2c-tiers.csv` y `docs/evidence/QA-18/run2c-tiers.md`):
+Tabla generada por `summarize_jtl.py` (`docs/evidence/estres-y-disponibilidad/QA-18/run2c-tiers.csv` y `docs/evidence/estres-y-disponibilidad/QA-18/run2c-tiers.md`):
 
 | Escalón (Tier) | Hilos concurrentes | Peticiones totales | Duración (s) | Throughput (RPS) | Latencia Media (ms) | Latencia P50 (ms) | Latencia P95 (ms) | Latencia Máx (ms) | Errores 5xx/Timeout (%) | 429 Esperados (%) | 429 `RATE_LIMIT_EXCEEDED` | 429 `TOO_MANY_ACTIVE_REQUESTS` | 429 Sin clasificar | Estado SLA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -201,11 +201,11 @@ Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2c-tiers.csv` y `
 | **Tier 4** | 400 | 933 | 30.5 s | 30.60 req/s | 8 154.5 ms | 8 256 ms | **17 913 ms** | 19 444 ms | 0.00 % (0) | 1.29 % (12) | 0 | 12 | 0 | **Punto de quiebre alcanzado** (`p95 > 5 s`) |
 | **Tier 5** | 800 | — | — | — | — | — | — | — | — | — | — | — | — | No ejecutado (parada automática) |
 
-Desglose por endpoint (`docs/evidence/QA-18/run2c-endpoints.md`): `13 158` muestras totales (`POST /api/v1/generation-requests`: `1 147` muestras, `544` respuestas `429` todas `TOO_MANY_ACTIVE_REQUESTS`, `0` errores; `4` fallos de socket de red en `GET /health` [1], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [2]). En el registro del servidor (`run2c-server-errors.txt`) hubo `0` errores `5xx`.
+Desglose por endpoint (`docs/evidence/estres-y-disponibilidad/QA-18/run2c-endpoints.md`): `13 158` muestras totales (`POST /api/v1/generation-requests`: `1 147` muestras, `544` respuestas `429` todas `TOO_MANY_ACTIVE_REQUESTS`, `0` errores; `4` fallos de socket de red en `GET /health` [1], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [2]). En el registro del servidor (`run2c-server-errors.txt`) hubo `0` errores `5xx`.
 
 ### 8.4. Resultados por Escalón de `run2` (con QA-16 activo)
 
-Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2-tiers.csv` y `docs/evidence/QA-18/run2-tiers.md`):
+Tabla generada por `summarize_jtl.py` (`docs/evidence/estres-y-disponibilidad/QA-18/run2-tiers.csv` y `docs/evidence/estres-y-disponibilidad/QA-18/run2-tiers.md`):
 
 | Escalón (Tier) | Hilos concurrentes | Peticiones totales | Duración (s) | Throughput (RPS) | Latencia Media (ms) | Latencia P50 (ms) | Latencia P95 (ms) | Latencia Máx (ms) | Errores 5xx/Timeout (%) | 429 Esperados (%) | 429 `RATE_LIMIT_EXCEEDED` | 429 `TOO_MANY_ACTIVE_REQUESTS` | 429 Sin clasificar | Estado SLA |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -215,7 +215,7 @@ Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2-tiers.csv` y `d
 | **Tier 4** | 400 | 929 | 30.7 s | 30.21 req/s | 7 569.1 ms | 7 747 ms | **15 469 ms** | 18 126 ms | 0.00 % (0) | 0.43 % (4) | 4 | 0 | 0 | **Punto de quiebre alcanzado** (`p95 > 5 s`) |
 | **Tier 5** | 800 | — | — | — | — | — | — | — | — | — | — | — | — | No ejecutado (parada automática) |
 
-Desglose por endpoint (`docs/evidence/QA-18/run2-endpoints.md`): `15 515` muestras totales (`POST /api/v1/generation-requests`: `1 399` muestras, `1 059` respuestas `429` [`1 018` `RATE_LIMIT_EXCEEDED` y `41` `TOO_MANY_ACTIVE_REQUESTS`], `0` errores; `9` fallos de socket de red en `GET /health` [3], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [5]). En el registro del servidor (`run2-server-errors.txt`) hubo `0` errores `5xx`.
+Desglose por endpoint (`docs/evidence/estres-y-disponibilidad/QA-18/run2-endpoints.md`): `15 515` muestras totales (`POST /api/v1/generation-requests`: `1 399` muestras, `1 059` respuestas `429` [`1 018` `RATE_LIMIT_EXCEEDED` y `41` `TOO_MANY_ACTIVE_REQUESTS`], `0` errores; `9` fallos de socket de red en `GET /health` [3], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [5]). En el registro del servidor (`run2-server-errors.txt`) hubo `0` errores `5xx`.
 
 ### 8.5. Comparativa `run1` / `run2c` / `run2`
 

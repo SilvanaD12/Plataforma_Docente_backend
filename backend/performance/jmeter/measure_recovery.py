@@ -109,7 +109,7 @@ def main() -> None:
     parser.add_argument("--url", default="http://127.0.0.1:8000/health", help="Target URL to probe")
     parser.add_argument("--duration", type=int, default=60, help="Duration in seconds (default: 60)")
     parser.add_argument("--interval", type=float, default=1.0, help="Interval in seconds (default: 1.0)")
-    parser.add_argument("--out", required=True, help="Output file path (e.g. docs/evidence/QA-18/run1-recovery.txt)")
+    parser.add_argument("--out", required=True, help="Output file path (e.g. docs/evidence/estres-y-disponibilidad/QA-18/run1-recovery.txt)")
     args = parser.parse_args()
 
     out_path = Path(args.out)

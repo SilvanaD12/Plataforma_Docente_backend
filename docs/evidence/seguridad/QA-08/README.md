@@ -14,7 +14,7 @@
 Desde la raíz del repositorio con el entorno virtual activo:a
 
 ```bash
-    python -m pytest backend/tests/e2e/test_auth_security.py backend/tests/e2e/test_rate_limit_and_body_size.py -v 2>&1 | Out-File -Encoding utf8 docs/evidence/QA-08/pytest_security_output.log
+    python -m pytest backend/tests/e2e/test_auth_security.py backend/tests/e2e/test_rate_limit_and_body_size.py -v 2>&1 | Out-File -Encoding utf8 docs/evidence/seguridad/QA-08/pytest_security_output.log
 ```
 
 ## 3. Entorno
@@ -25,7 +25,7 @@ Desde la raíz del repositorio con el entorno virtual activo:a
 ## 4. Resultado
 
 - **Pruebas aprobadas:** `8/8` aprobadas (`8 passed`).
-- **Salida de pruebas:** Registrada en UTF-8 en `docs/evidence/QA-08/pytest_security_output.log` tras ejecutar `test_auth_security.py` y `test_rate_limit_and_body_size.py`.
+- **Salida de pruebas:** Registrada en UTF-8 en `docs/evidence/seguridad/QA-08/pytest_security_output.log` tras ejecutar `test_auth_security.py` y `test_rate_limit_and_body_size.py`.
 - **Comportamiento verificado:** Respuesta HTTP `429` con cabecera `Retry-After`, control atómico de intentos sin revelar existencia de correo y presencia de cabeceras de seguridad en las respuestas.
 
 ## 5. Archivos

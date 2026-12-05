@@ -7,11 +7,11 @@ misma: la que creó los pedidos de los informes que después se recalculan o se 
     export EVAL_EMAIL=... EVAL_PASSWORD=...
     # backend con GENERATION_IMPLICIT_PLAN=false (solo para medir)
     python evaluation/measure_duplication.py --mode baseline --corpus evaluation/corpus_t067 --runs 5 --quantity 2 \\
-        --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v4-gemini-baseline.json
+        --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-baseline.json
     # el mismo backend y la misma base, reiniciado con GENERATION_IMPLICIT_PLAN=true (por defecto)
     python evaluation/measure_duplication.py --mode plan --corpus evaluation/corpus_t067 --runs 5 --quantity 2 \\
-        --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/GEN-P4/v4-gemini-plan.json \\
-        --compare ../docs/evidence/GEN-P4/v4-gemini-baseline.json
+        --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-plan.json \\
+        --compare ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-baseline.json
 
 Modos (specs/006-plan-de-generacion, research R7):
 - `plan`: por cada corrida crea el plan (POST /api/v1/generation-plans), lo aprueba sin cambios y genera desde él.

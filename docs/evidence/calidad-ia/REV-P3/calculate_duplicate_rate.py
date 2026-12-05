@@ -2,7 +2,7 @@
 Script para calcular y verificar la tasa de duplicidad por unidad curricular.
 
 Uso:
-    python docs/evidence/REV-P3/calculate_duplicate_rate.py
+    python docs/evidence/calidad-ia/REV-P3/calculate_duplicate_rate.py
 """
 
 from __future__ import annotations
@@ -11,13 +11,13 @@ import json
 from pathlib import Path
 import sys
 
-BACKEND_DIR = Path(__file__).resolve().parents[3] / "backend" / "src"
+BACKEND_DIR = Path(__file__).resolve().parents[4] / "backend" / "src"
 sys.path.insert(0, str(BACKEND_DIR))
 
 from platform5e.domain.review.duplication import DEFAULT_DUPLICATE_THRESHOLD, find_duplicates, similarity  # noqa: E402
 
 DATA_PATH = (
-    Path(__file__).resolve().parents[3]
+    Path(__file__).resolve().parents[4]
     / "backend"
     / "src"
     / "platform5e"

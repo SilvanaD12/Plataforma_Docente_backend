@@ -331,7 +331,7 @@ Acordado con Silvana en la revisión de los PR (2026-11-09). Ninguna bloquea la 
 - [x] T069 [BE] [REV-P3] Agregar configuración `REVIEW_DUPLICATE_THRESHOLD` (por defecto 0.75, rango 0 a 1) en `backend/src/platform5e/infrastructure/settings.py`.
 - [x] T070 [BE] [REV-P3] Implementar servicio y endpoint `GET /api/v1/units/{unit_id}/duplication-report` en `resource_review_service.py` y `resources.py` con schemas Pydantic y respuestas camelCase con verificación de acceso docente.
 - [x] T071 [BE] [REV-P3] Crear pruebas unitarias en `backend/tests/unit/test_duplication.py` y e2e en `backend/tests/e2e/test_duplication_api.py` (probar similitud, normalización, pares de red >= umbral, 5 paráfrasis, 5 distintos, textos vacíos, aislamiento 404/401).
-- [x] T072 [BE] [REV-P3] Ejecutar cálculo de tasa de duplicidad sobre `demo_generation.json` y registrar evidencia en `docs/evidence/REV-P3/duplicate-rate.md`.
+- [x] T072 [BE] [REV-P3] Ejecutar cálculo de tasa de duplicidad sobre `demo_generation.json` y registrar evidencia en `docs/evidence/calidad-ia/REV-P3/duplicate-rate.md`.
 
 ### Vista previa y validación SCORM (REV-P2)
 - [x] T073 [BE] [REV-P2] Extraer función pública `build_scorm_pages` y agregar respaldo para tipos no reconocidos en `backend/src/platform5e/infrastructure/exporters/scorm_package_exporter.py`.
@@ -393,9 +393,9 @@ Acordado con Silvana en la revisión de los PR (2026-11-09). Ninguna bloquea la 
 
 ## Historias del Sprint 1 (Cierre de evidencias)
 
-- [x] HU-043 [E2E] **Exportación a Moodle XML.** Comprobada en Moodle 5.3.1 (`sandbox.moodledemo.net`): formulario con XML, «Importing 1 questions from file», categoría y vista previa respondida (UDP incorrecta con retroalimentación y capa de transporte correcta). Evidencia: `docs/evidence/HU-043/`.
-- [x] HU-009 [BE] [E2E] **Orden de la secuencia SCORM.** En `imsmanifest.xml`, los elementos siguen el orden de las 5 etapas: Enganchar → Explorar → Explicar → Elaborar → Evaluar, y cada recurso tiene su archivo SCO en el paquete ZIP. Fijado por la prueba automática `test_manifest_orders_all_five_5e_stages_correctly` en `tests/unit/test_scorm_package_exporter.py`. Evidencia: `docs/evidence/HU-009/hu009-scorm-5e-sequence.zip`.
-- [x] HU-008 [E2E] **Compatibilidad con LMS Chamilo (SCORM 1.2).** Paquete SCORM con las 5 etapas en orden e importado en Chamilo (`campus.chamilo.net`, Open Campus v2), con avance registrado en la API SCORM (elementos 1 y 3 abiertos con contenido y estilos). Evidencia: `docs/evidence/HU-008/`.
+- [x] HU-043 [E2E] **Exportación a Moodle XML.** Comprobada en Moodle 5.3.1 (`sandbox.moodledemo.net`): formulario con XML, «Importing 1 questions from file», categoría y vista previa respondida (UDP incorrecta con retroalimentación y capa de transporte correcta). Evidencia: `docs/evidence/interoperabilidad-lms/HU-043/`.
+- [x] HU-009 [BE] [E2E] **Orden de la secuencia SCORM.** En `imsmanifest.xml`, los elementos siguen el orden de las 5 etapas: Enganchar → Explorar → Explicar → Elaborar → Evaluar, y cada recurso tiene su archivo SCO en el paquete ZIP. Fijado por la prueba automática `test_manifest_orders_all_five_5e_stages_correctly` en `tests/unit/test_scorm_package_exporter.py`. Evidencia: `docs/evidence/interoperabilidad-lms/HU-009/hu009-scorm-5e-sequence.zip`.
+- [x] HU-008 [E2E] **Compatibilidad con LMS Chamilo (SCORM 1.2).** Paquete SCORM con las 5 etapas en orden e importado en Chamilo (`campus.chamilo.net`, Open Campus v2), con avance registrado en la API SCORM (elementos 1 y 3 abiertos con contenido y estilos). Evidencia: `docs/evidence/interoperabilidad-lms/HU-008/`.
 - [x] TA-006 [BE] **Matriz de compatibilidad de exportaciones.** Matriz por LMS (Moodle, Chamilo, Canvas) y formato en [docs/compatibility/TA-006-matriz.md](../../docs/compatibility/TA-006-matriz.md).
 
 ## Dependencias y orden

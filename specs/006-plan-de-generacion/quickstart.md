@@ -45,7 +45,7 @@ export EVAL_EMAIL=latencia.plan@correo.pe EVAL_PASSWORD=clave-segura-9
 .venv/bin/python scripts/measure_plan_latency.py --api http://127.0.0.1:8000   # --plans 20 por defecto
 ```
 
-**Resultado con reglas (T020, 25/11/2026):** 20 de 20 planes creados, sin fallos ni problemas de validación; p50 34,4 ms, p95 40,8 ms y máximo 49,1 ms, todos del planificador por reglas. Cumple la meta (p95 < 1 s). Evidencia en [`docs/evidence/GEN-P1/`](../../docs/evidence/GEN-P1/README.md).
+**Resultado con reglas (T020, 25/11/2026):** 20 de 20 planes creados, sin fallos ni problemas de validación; p50 34,4 ms, p95 40,8 ms y máximo 49,1 ms, todos del planificador por reglas. Cumple la meta (p95 < 1 s). Evidencia en [`docs/evidence/calidad-ia/GEN-P1/`](../../docs/evidence/calidad-ia/GEN-P1/README.md).
 
 Prepara la unidad con `corpus_t067`, crea 20 planes seguidos (sin aprobarlos ni generar), imprime p50, p95 y máximo, cuántos fallaron y qué planificador armó cada plan (`generator.usesAi`, `fallback` y `attempts`), y guarda el informe en `evaluation/results/plan-latency-<planificador>-<fecha>.json`. Solo corre contra un backend local (`localhost`, `127.0.0.1` o `::1`). **Con Gemini (opcional, sin medir para no gastar créditos del proveedor):** el mismo comando con el backend en `LLM_PROVIDER=gemini` y `LLM_MODEL=gemini-3.5-flash-lite`, con la clave local y nunca en Render.
 
@@ -57,7 +57,7 @@ Prepara la unidad con `corpus_t067`, crea 20 planes seguidos (sin aprobarlos ni 
 - **Métricas:** oraciones casi repetidas y conceptos explicados otra vez (evidencia principal), y la tasa de pares con τ calibrado ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
 - **Comparación:** sin plan (línea base con `GENERATION_IMPLICIT_PLAN=false`, el mismo servidor y la misma base) frente a plan aprobado sin cambios; comandos en [plan](plan.md#medición-de-p4).
 
-Registrar en `docs/evidence/GEN-P4/` la tasa de pares duplicados (similitud propia de `measure_duplication.py`, no REV-P3: con embeddings de Gemini, τ = 0,885 para pares y 0,865 para oraciones, calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4)), la similitud máxima media, los recursos entregados y la `faithfulness` media.
+Registrar en `docs/evidence/calidad-ia/GEN-P4/` la tasa de pares duplicados (similitud propia de `measure_duplication.py`, no REV-P3: con embeddings de Gemini, τ = 0,885 para pares y 0,865 para oraciones, calibrados en [research R7](research.md#r7-medición-de-la-duplicación-p4)), la similitud máxima media, los recursos entregados y la `faithfulness` media.
 
 **Meta.** Duplicación ≤ 5 % y al menos 50 % menos que la línea base, sin perder recursos ni bajar la `faithfulness` de 0,90.
 
