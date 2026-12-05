@@ -1,0 +1,23 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 12 items
+
+tests/unit/test_audio_sentence_verification.py::test_audio_script_with_all_sentences_supported_is_current[audio_detonante] PASSED [  8%]
+tests/unit/test_audio_sentence_verification.py::test_audio_script_with_all_sentences_supported_is_current[podcast_resumen] PASSED [ 16%]
+tests/unit/test_audio_sentence_verification.py::test_audio_script_with_unsupported_sentence_is_insufficient_with_reason[audio_detonante] PASSED [ 25%]
+tests/unit/test_audio_sentence_verification.py::test_audio_script_with_unsupported_sentence_is_insufficient_with_reason[podcast_resumen] PASSED [ 33%]
+tests/unit/test_audio_sentence_verification.py::test_audio_without_script_is_insufficient PASSED [ 41%]
+tests/unit/test_audio_sentence_verification.py::test_short_intro_or_transition_sentences_do_not_cause_failure PASSED [ 50%]
+tests/unit/test_audio_sentence_verification.py::test_audio_with_only_empty_or_trivial_sentences_is_insufficient PASSED [ 58%]
+tests/unit/test_audio_sentence_verification.py::test_audio_sentence_supported_only_by_uncited_fragment_is_insufficient PASSED [ 66%]
+tests/unit/test_audio_sentence_verification.py::test_reading_approved_audio_with_older_rule_version_and_unsupported_sentence_drops_to_pending PASSED [ 75%]
+tests/unit/test_audio_sentence_verification.py::test_reading_approved_audio_with_older_rule_version_and_supported_sentences_stays_approved PASSED [ 83%]
+tests/unit/test_audio_sentence_verification.py::test_reading_already_upgraded_audio_does_not_save_again PASSED [ 91%]
+tests/unit/test_audio_sentence_verification.py::test_reading_non_audio_resource_with_older_rule_version_retains_its_result PASSED [100%]
+
+============================= 12 passed in 0.83s ==============================

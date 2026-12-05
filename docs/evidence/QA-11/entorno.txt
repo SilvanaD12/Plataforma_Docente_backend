@@ -1,0 +1,5 @@
+﻿Fecha: 2026-12-05 17:00:53 -05:00
+Commit: 0623a28
+Sistema: Microsoft Windows 10 Pro
+Python 3.12.16
+LLM_PROVIDER=rules (sin llamadas a Gemini); solo pruebas unitarias, sin base de datos ni red
