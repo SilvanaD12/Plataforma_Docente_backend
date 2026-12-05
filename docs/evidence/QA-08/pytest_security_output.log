@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.8, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\USER\Proyectos_5E\Plataforma_Docente_backend\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\USER\Proyectos_5E\Plataforma_Docente_backend\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.14.17, locust-2.47.0, platformdirs-4.14.5, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 8 items
+
+backend\tests\e2e\test_auth_security.py::test_security_headers_present_on_responses PASSED [ 12%]
+backend\tests\e2e\test_auth_security.py::test_login_rate_limit_blocks_sixth_attempt_without_enumerating_email PASSED [ 25%]
+backend\tests\e2e\test_auth_security.py::test_login_ignores_spoofed_x_forwarded_for_from_untrusted_client PASSED [ 37%]
+backend\tests\e2e\test_auth_security.py::test_login_concurrent_requests_enforce_atomic_rate_limit PASSED [ 50%]
+backend\tests\e2e\test_auth_security.py::test_successful_login_preserves_in_flight_failed_attempt_reservations PASSED [ 62%]
+backend\tests\e2e\test_rate_limit_and_body_size.py::test_rate_limit_on_expensive_routes_returns_429_with_retry_after PASSED [ 75%]
+backend\tests\e2e\test_rate_limit_and_body_size.py::test_creating_a_generation_plan_is_a_costly_route PASSED [ 87%]
+backend\tests\e2e\test_rate_limit_and_body_size.py::test_payload_size_limit_rejects_oversized_json_and_upload_with_413 PASSED [100%]
+
+============================== warnings summary ===============================
+backend\src\platform5e\infrastructure\http\routers\documents.py:29
+  C:\Users\USER\Proyectos_5E\Plataforma_Docente_backend\backend\src\platform5e\infrastructure\http\routers\documents.py:29: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EvidenceSearchResponse(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 8 passed, 1 warning in 14.27s ========================
+C:\Users\USER\Proyectos_5E\Plataforma_Docente_backend\venv\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
