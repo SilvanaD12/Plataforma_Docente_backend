@@ -57,7 +57,7 @@ Curso «QA Recorrido (prueba)», unidad 1 «Matemática», en `https://plataform
 | Revisar y aprobar | 8 recursos aprobados con «Respaldo: Vigente» | [`flujo-03-revision-aprobados.png`](flujo-03-revision-aprobados.png) |
 | Descargar Moodle XML | `qa-101-unidad-1-moodle.xml` | [`flujo-04-qa-101-unidad-1-moodle.xml`](flujo-04-qa-101-unidad-1-moodle.xml) |
 
-**Estructura del XML.** Se leyó con un analizador XML (`xml.etree` de Python). Es XML bien formado, con raíz `quiz`, una pregunta `category` (`$course$/top/QA-101 · Unidad 1/Nivel 2 · Intermedio`) y dos preguntas `multichoice` de 20 puntos, cada una con 4 respuestas y una sola correcta (`fraction="100"`). La misma comprobación en PowerShell queda en `flujo-05-validacion-xml.txt`.
+**Estructura del XML.** Se leyó con un analizador XML (`xml.etree` de Python). Es XML bien formado, con raíz `quiz`, una pregunta `category` (`$course$/top/QA-101 · Unidad 1/Nivel 2 · Intermedio`) y dos preguntas `multichoice` de 20 puntos, cada una con 4 respuestas y una sola correcta (`fraction="100"`).
 
 Las dos preguntas tienen el mismo nombre en el banco de Moodle («Concepto clave 1: Matemática»).
 
