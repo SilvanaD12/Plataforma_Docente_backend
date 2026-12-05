@@ -1,0 +1,45 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/unit/test_check_dependencies.py::test_all_dependencies_up PASSED   [  4%]
+tests/unit/test_check_dependencies.py::test_gemini_down_marks_degraded PASSED [  8%]
+tests/unit/test_check_dependencies.py::test_wikipedia_slow_marks_degraded PASSED [ 12%]
+tests/unit/test_check_dependencies.py::test_gemini_not_configured_does_not_count_as_failure PASSED [ 16%]
+tests/unit/test_check_dependencies.py::test_database_down_marks_database_down_and_degraded PASSED [ 20%]
+tests/unit/test_check_dependencies.py::test_cache_prevents_repeated_calls_within_ttl PASSED [ 25%]
+tests/unit/test_check_dependencies.py::test_probe_exception_captured_as_down PASSED [ 29%]
+tests/unit/test_check_dependencies.py::test_database_probe_adapter_sqlite PASSED [ 33%]
+tests/unit/test_check_dependencies.py::test_database_probe_adapter_error PASSED [ 37%]
+tests/unit/test_check_dependencies.py::test_gemini_probe_adapter_not_configured PASSED [ 41%]
+tests/unit/test_check_dependencies.py::test_gemini_probe_adapter_mocked_success PASSED [ 45%]
+tests/unit/test_check_dependencies.py::test_gemini_probe_adapter_mocked_down PASSED [ 50%]
+tests/unit/test_check_dependencies.py::test_gemini_probe_adapter_mocked_timeout PASSED [ 54%]
+tests/unit/test_check_dependencies.py::test_wikipedia_probe_adapter_mocked_success PASSED [ 58%]
+tests/unit/test_check_dependencies.py::test_wikipedia_probe_adapter_mocked_down PASSED [ 62%]
+tests/unit/test_check_dependencies.py::test_wikipedia_probe_adapter_mocked_timeout PASSED [ 66%]
+tests/e2e/test_dependency_health_api.py::test_standard_health_endpoints_remain_unchanged PASSED [ 70%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_all_up PASSED [ 75%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_gemini_down_responds_200_degraded PASSED [ 79%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_wikipedia_slow_responds_200_degraded PASSED [ 83%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_gemini_not_configured_responds_200_ok PASSED [ 87%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_database_down_responds_503 PASSED [ 91%]
+tests/e2e/test_dependency_health_api.py::test_dependency_health_caches_result_for_30_seconds PASSED [ 95%]
+tests/e2e/test_dependency_health_api.py::test_no_secrets_in_detail PASSED [100%]
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+src\platform5e\infrastructure\http\routers\documents.py:29
+  E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\src\platform5e\infrastructure\http\routers\documents.py:29: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.14/migration/
+    class EvidenceSearchResponse(BaseModel):
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 24 passed, 2 warnings in 9.39s ========================

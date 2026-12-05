@@ -1,0 +1,2 @@
+﻿{"status":"ok","checkedAt":"2026-12-05T22:03:27.085652+00:00","checks":[{"name":"database","status":"up","latencyMs":189.2,"detail":"conexión activa"},{"name":"gemini","status":"up","latencyMs":472.3,"detail":"metadatos del modelo obtenidos"},{"name":"wikipedia","status":"up","latencyMs":515.1,"detail":"consulta de información del sitio exitosa"}]}
+HTTP 200 en 53.150422 s
