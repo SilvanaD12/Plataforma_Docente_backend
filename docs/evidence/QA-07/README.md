@@ -1,7 +1,7 @@
 # Evidencia de Ejecución — QA-07 (Evaluación RAG con `pgvector` y Ragas)
 
 - **Fecha de corrida:** `2026-11-15`
-- **Commit:** `<COMMIT_QA07>`
+- **Commit:** `c507e47`
 
 ## 1. Script
 
@@ -13,8 +13,8 @@
 Desde `backend/` con el entorno de evaluación y `GEMINI_API_KEY` configurados:
 
 ```bash
-    python evaluation/collect_samples.py --cases evaluation/cases_t067.json --corpus evaluation/corpus_t067
-    python evaluation/run_ragas.py --samples evaluation/results/samples.jsonl --contexts retrieved --out evaluation/results --delay 4
+python evaluation/collect_samples.py --cases evaluation/cases_t067.json --corpus evaluation/corpus_t067
+python evaluation/run_ragas.py --samples evaluation/results/samples.jsonl --contexts retrieved --out evaluation/results --delay 4
 ```
 
 ## 3. Entorno
