@@ -1,0 +1,19 @@
+# Errores del Servidor Registrados durante Corrida 2c — Control sin QA-16 (QA-18)
+# Fecha: 2026-12-04 19:51:00
+# Fuente: registro de Uvicorn (backend/performance/jmeter/results/run2c-uvicorn.log, excluido del repositorio)
+# Nota: Credenciales y datos personales han sido omitidos/redactados.
+----------------------------------------------------------------------------
+
+No se registraron errores 5xx, Traceback ni mensajes ERROR en el registro de Uvicorn durante la Corrida 2c (13 219 líneas revisadas).
+
+Resumen de estados HTTP emitidos por el servidor (Uvicorn):
+- 200 OK: 12 068
+- 202 Accepted: 603 (pedidos de generación aceptados para procesamiento)
+- 429 Too Many Requests: 544 (todos clasificados en JMeter como TOO_MANY_ACTIVE_REQUESTS; EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0)
+
+Fallos de transporte registrados del lado cliente en JMeter (run2c.jtl, 4 de 13 158 muestras = 0.03 %):
+- 3 muestras con 'org.apache.http.NoHttpResponseException: localhost:8000 failed to respond' (1 en Tier 2 GET /health; 2 en Tier 3: GET /api/v1/documents/search y GET /api/v1/courses)
+- 1 muestra con 'java.net.SocketException: Connection reset' (Tier 3 GET /api/v1/documents/search)
+
+Observación técnica:
+Los 4 fallos corresponden a saturación transitoria de conexiones TCP en el host local de Windows durante los escalones de 100 y 200 hilos concurrentes. Ninguna petición produjo respuestas HTTP 5xx ni excepciones no controladas en los registros del servidor.

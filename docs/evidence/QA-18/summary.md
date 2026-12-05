@@ -124,14 +124,140 @@ El tiempo de recuperación medido es de **0.00 segundos** (`RRe-1-G = 0.00 s`), 
 
 ---
 
-## 8. Corrida 2 (con QA-16)
+## 8. Corrida 2 (con QA-16) y Corrida Control (`run2c`)
 
-- **Estado:** Pendiente.
-- **Motivo:** En espera de la integración de la tarea QA-16 (Sergio), la cual implementa el middleware de protección contra denegación de servicio (rate limiting por IP y límite de tamaño de cuerpo). Una vez integrado dicho PR a `main`, se reejecutará esta misma batería para comparar el comportamiento de rechazo controlado (HTTP 429) y la preservación de CPU en la base de datos.
+Para aislar el efecto del límite de peticiones por IP de QA-16 frente a los cambios acumulados en el código desde la Corrida 1 (18/11/2026), se ejecutaron dos corridas completas sobre el **mismo commit** y con la misma preparación de 800 docentes:
+
+1. **`run2c` (control en el mismo commit sin límite por IP):** `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0` (en `IpRateLimiter.check_and_record`, cualquier valor `<= 0` desactiva el limitador deslizante).
+2. **`run2` (con QA-16 activo):** sin definir `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS` ni `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS` (aplica el valor por defecto: `60` peticiones cada `60 s` por IP cliente en las rutas `POST` costosas).
+
+### 8.1. Fecha, Commit Medido, Entorno y Variables del Servidor
+
+| Parámetro | Detalle |
+| :--- | :--- |
+| **Fecha y ventanas de ejecución** | 4 de diciembre de 2026 (`run2c`: 19:42:26 a 19:49:26 GMT-05:00, recuperación hasta 19:50:29; `run2`: 19:56:38 a 20:03:36 GMT-05:00, recuperación hasta 20:04:36) |
+| **Commit medido** | `2ccafad68d5738b655887a14885b3a61999856d6` (rama `test/qa-18-run2-rate-limit`) |
+| **Sistema Operativo** | Microsoft Windows 10 Pro (versión 10.0.19045, compilación 19045, 64-bit) |
+| **CPU y Memoria RAM** | Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz (2 núcleos físicos, 4 procesadores lógicos), 7.79 GiB (8 361 132 032 bytes) |
+| **Python y Herramientas** | Python 3.12.16 (`.venv`), Docker Engine 28.0.4 / Docker Compose v2.34.0-desktop.1, Java 25.0.1 LTS, Apache JMeter 5.6.3 |
+| **Base de Datos** | PostgreSQL 17.8 con extensión `pgvector 0.8.1` — PostgreSQL local en Docker (contenedor `backend-db-1`, base aislada `platform5e_qa18` con las 11 migraciones aplicadas vía `dbmate`; puente TCP local en `127.0.0.1:55432` hacia `backend-db-1:5432` por ocupación del puerto `5432` del host por un PostgreSQL 18 nativo del equipo) |
+| **Servidor API** | Uvicorn (`platform5e.main:app --app-dir src`, 1 worker en `127.0.0.1:8000`) |
+
+**Variables de entorno del proceso del servidor:**
+
+- **Comunes a preparación, `run2c` y `run2`:** `LLM_PROVIDER=rules`, `EMBEDDINGS_ENABLED=false`, `MEDIA_GENERATION_ENABLED=false`, `TOPIC_SEARCH_ENABLED=false`, sin `LLM_API_KEY` en el entorno, `GENERATION_REQUIRE_PLAN=false`, `GENERATION_IMPLICIT_PLAN=false` y `DATABASE_URL` apuntando a la base aislada `platform5e_qa18` en PostgreSQL local en Docker.
+- **Preparación de datos (`prepare_users.py`) y corrida `run2c`:** `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0` (necesario en la preparación porque `POST /api/v1/documents` y `POST /api/v1/documents/{document_id}/process` forman parte de las rutas costosas sujetas a límite por IP, y en `run2c` para mantener el control sin límite).
+- **Corrida `run2` (con QA-16):** sin definir `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS`, `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS` ni `TRUSTED_PROXIES` (aplica el límite por defecto de `60` peticiones cada `60 s` por IP).
+
+**Notas técnicas de medición:**
+
+- **Plan de generación (`GENERATION_REQUIRE_PLAN=false` y `GENERATION_IMPLICIT_PLAN=false`):** Desde T021, `GENERATION_REQUIRE_PLAN=true` es el valor por defecto; con él, el cuerpo `{"mode":"sequence",...}` que envía `stress.jmx` recibe `422 PLAN_REQUIRED`, que la aserción de JMeter (solo acepta `200`, `202` y `429`) contabilizaría como error y produciría un punto de quiebre falso. Estas dos banderas se usan únicamente como interruptor de medición local (nunca en Render) para reproducir la carga de la Corrida 1 sin exigir ni crear planes implícitos.
+- **Límite por IP compartida (`127.0.0.1`) y clasificación de 429:** `IpRateLimitMiddleware` aplica el cupo por IP cliente sin `TRUSTED_PROXIES`. Dado que todos los hilos de JMeter se originan en `127.0.0.1`, los `60` envíos por cada `60 s` a `POST /api/v1/generation-requests` actúan como un cupo compartido por los 50–400 hilos concurrentes. Para separar los `429` de QA-16 (`RATE_LIMIT_EXCEEDED`) del límite de negocio de 2 pedidos activos por docente (`TOO_MANY_ACTIVE_REQUESTS`), `stress.jmx` incorpora un `JSR223PostProcessor` (`Classify 429 Response Message`) que registra el código en `responseMessage` y `summarize_jtl.py` los contabiliza por separado.
+
+### 8.2. Comandos Exactos Ejecutados
+
+Desde `backend/` (aplicado primero para `<run> = run2c` y luego para `<run> = run2`, tras reiniciar servidor y base `platform5e_qa18`):
+
+```powershell
+# 1. Base aislada limpia en PostgreSQL local en Docker (credenciales tomadas de .env)
+docker compose exec -T db dropdb --if-exists -U $pgUser platform5e_qa18
+docker compose exec -T db createdb -U $pgUser platform5e_qa18
+docker compose --profile tools run --rm -e DATABASE_URL="<PostgreSQL local en Docker: base platform5e_qa18>" dbmate up
+
+# 2. Servidor de preparación (EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0) y alta de 800 docentes
+.\.venv\Scripts\python.exe -m uvicorn platform5e.main:app --app-dir src --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe performance\jmeter\prepare_users.py --users 800 --workers 16
+
+# 3. Reinicio del servidor con las variables de la corrida (<run> = run2c o run2)
+#    run2c: EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0
+#    run2:  sin EXPENSIVE_RATE_LIMIT_MAX_REQUESTS (límite por defecto 60/60s)
+.\.venv\Scripts\python.exe -m uvicorn platform5e.main:app --app-dir src --host 127.0.0.1 --port 8000
+
+# 4. Monitoreo de PostgreSQL local en Docker cada 2 s en segundo plano
+docker stats --no-stream backend-db-1   # bucle cada 2 s hacia ..\docs\evidence\QA-18\<run>-docker-stats.txt
+
+# 5. Corrida de JMeter y sondeo inmediato de recuperación (60 s)
+& "$env:USERPROFILE\tools\apache-jmeter-5.6.3\bin\jmeter.bat" -n `
+  -t performance\jmeter\stress.jmx -Jhost=localhost -Jport=8000 `
+  -l performance\jmeter\results\<run>.jtl -e -o performance\jmeter\results\<run>-report
+.\.venv\Scripts\python.exe performance\jmeter\measure_recovery.py `
+  --url http://127.0.0.1:8000/health --duration 60 --out ..\docs\evidence\QA-18\<run>-recovery.txt
+
+# 6. Resumen por escalón, desglose por endpoint y copia de statistics.json
+.\.venv\Scripts\python.exe performance\jmeter\summarize_jtl.py `
+  --jtl performance\jmeter\results\<run>.jtl --out ..\docs\evidence\QA-18 --prefix <run>
+Copy-Item performance\jmeter\results\<run>-report\statistics.json ..\docs\evidence\QA-18\<run>-statistics.json -Force
+```
+
+### 8.3. Resultados por Escalón de `run2c` (Control sin QA-16)
+
+Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2c-tiers.csv` y `docs/evidence/QA-18/run2c-tiers.md`):
+
+| Escalón (Tier) | Hilos concurrentes | Peticiones totales | Duración (s) | Throughput (RPS) | Latencia Media (ms) | Latencia P50 (ms) | Latencia P95 (ms) | Latencia Máx (ms) | Errores 5xx/Timeout (%) | 429 Esperados (%) | 429 `RATE_LIMIT_EXCEEDED` | 429 `TOO_MANY_ACTIVE_REQUESTS` | 429 Sin clasificar | Estado SLA |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Tier 1** | 50 | 2 286 | 114.6 s | 19.95 req/s | 288.3 ms | 120 ms | 1 249 ms | 9 349 ms | 0.00 % (0) | 3.89 % (89) | 0 | 89 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 2** | 100 | 4 287 | 117.4 s | 36.52 req/s | 458.5 ms | 276 ms | 1 669 ms | 4 900 ms | 0.02 % (1) | 4.95 % (212) | 0 | 212 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 3** | 200 | 5 652 | 117.4 s | 48.15 req/s | 1 730.4 ms | 1 668 ms | 3 398 ms | 6 399 ms | 0.05 % (3) | 4.09 % (231) | 0 | 231 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 4** | 400 | 933 | 30.5 s | 30.60 req/s | 8 154.5 ms | 8 256 ms | **17 913 ms** | 19 444 ms | 0.00 % (0) | 1.29 % (12) | 0 | 12 | 0 | **Punto de quiebre alcanzado** (`p95 > 5 s`) |
+| **Tier 5** | 800 | — | — | — | — | — | — | — | — | — | — | — | — | No ejecutado (parada automática) |
+
+Desglose por endpoint (`docs/evidence/QA-18/run2c-endpoints.md`): `13 158` muestras totales (`POST /api/v1/generation-requests`: `1 147` muestras, `544` respuestas `429` todas `TOO_MANY_ACTIVE_REQUESTS`, `0` errores; `4` fallos de socket de red en `GET /health` [1], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [2]). En el registro del servidor (`run2c-server-errors.txt`) hubo `0` errores `5xx`.
+
+### 8.4. Resultados por Escalón de `run2` (con QA-16 activo)
+
+Tabla generada por `summarize_jtl.py` (`docs/evidence/QA-18/run2-tiers.csv` y `docs/evidence/QA-18/run2-tiers.md`):
+
+| Escalón (Tier) | Hilos concurrentes | Peticiones totales | Duración (s) | Throughput (RPS) | Latencia Media (ms) | Latencia P50 (ms) | Latencia P95 (ms) | Latencia Máx (ms) | Errores 5xx/Timeout (%) | 429 Esperados (%) | 429 `RATE_LIMIT_EXCEEDED` | 429 `TOO_MANY_ACTIVE_REQUESTS` | 429 Sin clasificar | Estado SLA |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Tier 1** | 50 | 2 414 | 115.8 s | 20.85 req/s | 193.8 ms | 100 ms | 693 ms | 2 310 ms | 0.00 % (0) | 4.60 % (111) | 103 | 8 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 2** | 100 | 4 692 | 116.9 s | 40.12 req/s | 237.0 ms | 161 ms | 744 ms | 4 013 ms | 0.06 % (3) | 7.35 % (345) | 325 | 20 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 3** | 200 | 7 480 | 117.3 s | 63.75 req/s | 791.8 ms | 736 ms | 1 739 ms | 3 890 ms | 0.08 % (6) | 8.01 % (599) | 586 | 13 | 0 | **Cumple SLA** (`p95 ≤ 5 s`, err `≤ 5 %`) |
+| **Tier 4** | 400 | 929 | 30.7 s | 30.21 req/s | 7 569.1 ms | 7 747 ms | **15 469 ms** | 18 126 ms | 0.00 % (0) | 0.43 % (4) | 4 | 0 | 0 | **Punto de quiebre alcanzado** (`p95 > 5 s`) |
+| **Tier 5** | 800 | — | — | — | — | — | — | — | — | — | — | — | — | No ejecutado (parada automática) |
+
+Desglose por endpoint (`docs/evidence/QA-18/run2-endpoints.md`): `15 515` muestras totales (`POST /api/v1/generation-requests`: `1 399` muestras, `1 059` respuestas `429` [`1 018` `RATE_LIMIT_EXCEEDED` y `41` `TOO_MANY_ACTIVE_REQUESTS`], `0` errores; `9` fallos de socket de red en `GET /health` [3], `GET /api/v1/courses` [1] y `GET /api/v1/documents/search` [5]). En el registro del servidor (`run2-server-errors.txt`) hubo `0` errores `5xx`.
+
+### 8.5. Comparativa `run1` / `run2c` / `run2`
+
+| Indicador | `run1` (18/11, base sin QA-16) | `run2c` (04/12, control mismo commit sin límite) | `run2` (04/12, mismo commit con QA-16 60/60s) |
+| :--- | :---: | :---: | :---: |
+| **Último escalón que cumple SLA** | Tier 3 (200 hilos) | Tier 3 (200 hilos) | Tier 3 (200 hilos) |
+| **Throughput de ese escalón (`PCa-1-G`)** | **50.12 req/s** | **48.15 req/s** | **63.75 req/s** |
+| **Latencia `p95` en Tier 3** | 3 236 ms | 3 398 ms | 1 739 ms |
+| **Escalón de quiebre y su `p95`** | Tier 4 (400 hilos): **12 525 ms** | Tier 4 (400 hilos): **17 913 ms** | Tier 4 (400 hilos): **15 469 ms** |
+| **Errores 5xx en servidor** | 0 | 0 | 0 |
+| **Errores de red en JMeter (total)** | 0.06 % (9 / 14 129) | 0.03 % (4 / 13 158) | 0.06 % (9 / 15 515) |
+| **429 `RATE_LIMIT_EXCEEDED`** | 0 (no aplicable) | 0 | **1 018** |
+| **429 `TOO_MANY_ACTIVE_REQUESTS`** | 0 clasificados | **544** | **41** |
+| **429 Sin clasificar** | **529** (regla de negocio en Corrida 1) | 0 | 0 |
+| **Pico de CPU de `backend-db-1`** | 204.75 % (muestreo cada 30 s) | 120.50 % durante JMeter (muestreo cada 2 s) | 132.20 % durante JMeter (muestreo cada 2 s) |
+| **Pico de memoria de `backend-db-1`** | 89.23 MiB | 147.3 MiB | 150.6 MiB |
+| **Tiempo de recuperación (`RRe-1-G`)** | **0.00 s** (sondeo 1: 227.4 ms) | **0.00 s** (sondeo 1: 286.6 ms) | **0.00 s** (sondeo 1: 354.2 ms) |
+
+### 8.6. Análisis: Qué Cambió y Por Qué
+
+1. **Efecto de QA-16 (`run2` frente a `run2c`, mismo commit):**
+   - **El límite por IP no desplazó el punto de quiebre:** tanto `run2c` como `run2` cumplen en Tier 1, Tier 2 y Tier 3 y alcanzan el punto de quiebre en **Tier 4 (400 hilos)** por `p95 > 5 s` (`17 913 ms` en `run2c` y `15 469 ms` en `run2`). La razón observable es que las rutas no sujetas al límite por IP de QA-16 —el inicio de sesión en rampa (`POST /api/v1/sessions`, `p95 = 10 548 ms` en `run2`), `GET /api/v1/courses` (30 % del tráfico) y `GET /api/v1/documents/search` (20 %)— siguen saturando el único proceso de Uvicorn en 2 núcleos físicos al llegar a 400 hilos concurrentes.
+   - **Mejora de capacidad y latencia bajo carga (Tiers 1–3):** En `run2`, `IpRateLimitMiddleware` rechazó con `429 RATE_LIMIT_EXCEEDED` **1 018** de las `1 399` peticiones `POST /api/v1/generation-requests` (además de `41` `TOO_MANY_ACTIVE_REQUESTS`), aceptando `340` pedidos (`202 Accepted`) frente a `603` aceptados en `run2c` (`544` `TOO_MANY_ACTIVE_REQUESTS` de `1 147` peticiones). Al cortar antes el exceso de generación en segundo plano, en Tier 3 el throughput conforme (`PCa-1-G`) subió de **48.15 req/s** a **63.75 req/s** (+32.4 %) y la latencia `p95` bajó de **3 398 ms** a **1 739 ms** (-48.8 %). En Tier 2, el `p95` bajó de `1 669 ms` a `744 ms`.
+   - **Comportamiento de `backend-db-1`:** El pico de memoria fue similar entre ambas corridas (`150.6 MiB` en `run2` frente a `147.3 MiB` en `run2c`). El pico puntual de CPU de la BD (`132.20 %` frente a `120.50 %`) y la media durante la carga (`31.41 %` en 172 muestras de `run2` frente a `30.68 %` en 165 muestras de `run2c`) se mantuvieron en el mismo orden porque, al no quedar hilos bloqueados esperando generaciones, JMeter completó un **17.9 %** más de peticiones totales (`15 515` frente a `13 158`), aumentando las consultas de lectura a `GET /api/v1/courses` (`4 289` vs `3 504`) y `GET /api/v1/documents/search` (`2 916` vs `2 392`).
+   - **Estabilidad y recuperación:** Cero errores `5xx` del servidor y recuperación inmediata (`RRe-1-G = 0.00 s`) en ambas corridas.
+
+2. **Efecto de cambios acumulados entre el 18/11 y el 04/12 (`run2c` frente a `run1`, sin QA-16):**
+   - Con el limitador por IP desactivado (`EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0`), el punto de quiebre permaneció en **Tier 4 (400 hilos)** y el throughput de Tier 3 fue cercano (`48.15 req/s` en `run2c` frente a `50.12 req/s` en `run1`, -3.9 %), con latencias mayores en `run2c` (`p95` en Tier 3 de `3 398 ms` frente a `3 236 ms`; en Tier 4 de `17 913 ms` frente a `12 525 ms`).
+   - La huella máxima de memoria de `backend-db-1` aumentó de `89.23 MiB` (`run1`) a `147.3 MiB` (`run2c`) tras las migraciones posteriores al 18/11 (esquema de planes de generación, huella de documentos y referentes) y la mayor frecuencia de muestreo (`2 s` frente a `30 s`). Las diferencias de pico de CPU (`204.75 %` en `run1` vs `120.50 %` en `run2c`) también reflejan el cambio de ventana de muestreo y la ejecución en la máquina local.
+
+### 8.7. Limitaciones
+
+- **Pila estrictamente local:** las mediciones se ejecutaron en un equipo local con 1 worker de Uvicorn y PostgreSQL en Docker; no miden la capacidad ni las latencias de Render ni de Neon en producción.
+- **Una sola IP de origen:** todos los hilos de JMeter salen de `127.0.0.1` sin `TRUSTED_PROXIES`, por lo que en `run2` los `60` envíos por minuto de QA-16 se comparten entre todos los docentes simulados en lugar de aislarse por usuario/IP real.
+- **Una corrida por configuración:** se ejecutó una sola corrida completa por configuración (`run2c` y `run2`), sujeta a la variabilidad puntual del planificador de hilos y de la pila TCP local en Windows.
+- **Puente TCP local para PostgreSQL en Docker:** por conflicto con una instancia nativa de PostgreSQL 18 en el puerto `5432` del equipo, la conexión hacia `backend-db-1:5432` pasó por un reenviador TCP local en `127.0.0.1:55432` en el mismo host.
 
 ---
 
 ## 9. Archivos de Evidencia Adjuntos
+
+### Corrida 1 (18/11/2026)
 
 - **Resumen por escalón (CSV):** [run1-tiers.csv](run1-tiers.csv)
 - **Resumen por escalón (Markdown):** [run1-tiers.md](run1-tiers.md)
@@ -140,3 +266,25 @@ El tiempo de recuperación medido es de **0.00 segundos** (`RRe-1-G = 0.00 s`), 
 - **Evidencia del sondeo de recuperación (60 s):** [run1-recovery.txt](run1-recovery.txt)
 - **Registro de errores del servidor:** [run1-server-errors.txt](run1-server-errors.txt)
 - **Reporte interactivo HTML de JMeter:** Generado en `backend/performance/jmeter/results/run1-report/`.
+
+### Corrida 2c — Control sin QA-16 (04/12/2026)
+
+- **Resumen por escalón (CSV):** [run2c-tiers.csv](run2c-tiers.csv)
+- **Resumen por escalón (Markdown):** [run2c-tiers.md](run2c-tiers.md)
+- **Desglose por endpoint y clasificación de 429:** [run2c-endpoints.md](run2c-endpoints.md)
+- **Estadísticas completas de JMeter:** [run2c-statistics.json](run2c-statistics.json)
+- **Monitoreo de PostgreSQL en Docker (cada 2 s):** [run2c-docker-stats.txt](run2c-docker-stats.txt)
+- **Evidencia del sondeo de recuperación (60 s):** [run2c-recovery.txt](run2c-recovery.txt)
+- **Registro de errores del servidor:** [run2c-server-errors.txt](run2c-server-errors.txt)
+- **Reporte interactivo HTML de JMeter:** Generado localmente en `backend/performance/jmeter/results/run2c-report/` (excluido por `.gitignore`).
+
+### Corrida 2 — Con QA-16 activo (04/12/2026)
+
+- **Resumen por escalón (CSV):** [run2-tiers.csv](run2-tiers.csv)
+- **Resumen por escalón (Markdown):** [run2-tiers.md](run2-tiers.md)
+- **Desglose por endpoint y clasificación de 429:** [run2-endpoints.md](run2-endpoints.md)
+- **Estadísticas completas de JMeter:** [run2-statistics.json](run2-statistics.json)
+- **Monitoreo de PostgreSQL en Docker (cada 2 s):** [run2-docker-stats.txt](run2-docker-stats.txt)
+- **Evidencia del sondeo de recuperación (60 s):** [run2-recovery.txt](run2-recovery.txt)
+- **Registro de errores del servidor:** [run2-server-errors.txt](run2-server-errors.txt)
+- **Reporte interactivo HTML de JMeter:** Generado localmente en `backend/performance/jmeter/results/run2-report/` (excluido por `.gitignore`).

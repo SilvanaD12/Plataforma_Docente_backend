@@ -1,0 +1,844 @@
+﻿# Docker stats muestreados cada 2 s durante Corrida 2 (con QA-16) JMeter
+# Inicio: 2026-12-04 19:56:33
+
+--- Muestreo: 2026-12-04 19:56:34 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   0.00%     112.6MiB / 3.718GiB   2.96%     101MB / 103MB   80MB / 280MB   7
+
+--- Muestreo: 2026-12-04 19:56:38 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   0.00%     112.5MiB / 3.718GiB   2.96%     101MB / 103MB   80MB / 280MB   7
+
+--- Muestreo: 2026-12-04 19:56:40 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   7.82%     112.6MiB / 3.718GiB   2.96%     101MB / 103MB   80MB / 280MB   7
+
+--- Muestreo: 2026-12-04 19:56:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   0.33%     112.8MiB / 3.718GiB   2.96%     101MB / 103MB   80MB / 280MB   7
+
+--- Muestreo: 2026-12-04 19:56:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   0.16%     112.6MiB / 3.718GiB   2.96%     101MB / 103MB   80MB / 280MB   7
+
+--- Muestreo: 2026-12-04 19:56:50 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   0.74%     114.4MiB / 3.718GiB   3.01%     101MB / 103MB   80MB / 281MB   8
+
+--- Muestreo: 2026-12-04 19:56:53 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   1.14%     114.7MiB / 3.718GiB   3.01%     101MB / 103MB   80MB / 281MB   8
+
+--- Muestreo: 2026-12-04 19:56:55 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   5.68%     118.1MiB / 3.718GiB   3.10%     101MB / 103MB   80MB / 281MB   10
+
+--- Muestreo: 2026-12-04 19:56:57 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.23%    125.1MiB / 3.718GiB   3.29%     101MB / 103MB   80MB / 282MB   12
+
+--- Muestreo: 2026-12-04 19:56:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   7.92%     123.1MiB / 3.718GiB   3.23%     101MB / 104MB   80MB / 282MB   11
+
+--- Muestreo: 2026-12-04 19:57:01 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   11.50%    123.5MiB / 3.718GiB   3.24%     102MB / 104MB   80MB / 283MB   11
+
+--- Muestreo: 2026-12-04 19:57:03 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.86%    126.3MiB / 3.718GiB   3.32%     102MB / 105MB   80MB / 284MB   12
+
+--- Muestreo: 2026-12-04 19:57:06 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.33%    126.2MiB / 3.718GiB   3.31%     103MB / 105MB   80MB / 284MB   12
+
+--- Muestreo: 2026-12-04 19:57:08 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   29.37%    130.3MiB / 3.718GiB   3.42%     103MB / 105MB   80MB / 285MB   15
+
+--- Muestreo: 2026-12-04 19:57:10 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   30.82%    126.7MiB / 3.718GiB   3.33%     103MB / 105MB   80MB / 285MB   13
+
+--- Muestreo: 2026-12-04 19:57:12 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   33.18%    125.3MiB / 3.718GiB   3.29%     104MB / 106MB   80MB / 286MB   12
+
+--- Muestreo: 2026-12-04 19:57:15 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.74%    125.3MiB / 3.718GiB   3.29%     104MB / 106MB   80MB / 286MB   12
+
+--- Muestreo: 2026-12-04 19:57:17 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   8.89%     128.2MiB / 3.718GiB   3.37%     104MB / 106MB   80MB / 287MB   13
+
+--- Muestreo: 2026-12-04 19:57:20 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   31.17%    123.1MiB / 3.718GiB   3.23%     104MB / 107MB   80MB / 288MB   11
+
+--- Muestreo: 2026-12-04 19:57:22 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.74%    123.6MiB / 3.718GiB   3.25%     105MB / 107MB   80MB / 288MB   11
+
+--- Muestreo: 2026-12-04 19:57:24 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   26.13%    123.5MiB / 3.718GiB   3.24%     105MB / 107MB   80MB / 289MB   11
+
+--- Muestreo: 2026-12-04 19:57:26 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   21.27%    122.1MiB / 3.718GiB   3.21%     106MB / 108MB   80MB / 290MB   11
+
+--- Muestreo: 2026-12-04 19:57:28 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   16.34%    126.2MiB / 3.718GiB   3.31%     106MB / 108MB   80MB / 292MB   13
+
+--- Muestreo: 2026-12-04 19:57:30 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.17%    125MiB / 3.718GiB   3.28%     106MB / 108MB   80MB / 293MB   12
+
+--- Muestreo: 2026-12-04 19:57:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.80%    123.2MiB / 3.718GiB   3.24%     107MB / 109MB   80MB / 294MB   11
+
+--- Muestreo: 2026-12-04 19:57:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   47.78%    123.7MiB / 3.718GiB   3.25%     107MB / 109MB   80MB / 294MB   11
+
+--- Muestreo: 2026-12-04 19:57:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.06%    123.4MiB / 3.718GiB   3.24%     107MB / 109MB   80MB / 295MB   11
+
+--- Muestreo: 2026-12-04 19:57:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   34.26%    125.8MiB / 3.718GiB   3.30%     108MB / 109MB   80MB / 296MB   12
+
+--- Muestreo: 2026-12-04 19:57:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.70%    126.4MiB / 3.718GiB   3.32%     108MB / 110MB   80MB / 296MB   12
+
+--- Muestreo: 2026-12-04 19:57:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.81%    123.8MiB / 3.718GiB   3.25%     108MB / 110MB   80MB / 297MB   11
+
+--- Muestreo: 2026-12-04 19:57:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.74%    125.9MiB / 3.718GiB   3.31%     109MB / 110MB   80MB / 297MB   12
+
+--- Muestreo: 2026-12-04 19:57:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   21.37%    128.6MiB / 3.718GiB   3.38%     109MB / 111MB   80MB / 298MB   13
+
+--- Muestreo: 2026-12-04 19:57:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.50%    126.2MiB / 3.718GiB   3.31%     109MB / 111MB   80MB / 299MB   12
+
+--- Muestreo: 2026-12-04 19:57:51 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   27.15%    122.7MiB / 3.718GiB   3.22%     110MB / 111MB   80MB / 299MB   11
+
+--- Muestreo: 2026-12-04 19:57:53 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   91.14%    124MiB / 3.718GiB   3.26%     110MB / 112MB   80MB / 300MB   11
+
+--- Muestreo: 2026-12-04 19:57:57 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.39%    126.3MiB / 3.718GiB   3.32%     110MB / 112MB   80MB / 302MB   12
+
+--- Muestreo: 2026-12-04 19:57:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   75.68%    130.9MiB / 3.718GiB   3.44%     111MB / 112MB   80MB / 302MB   15
+
+--- Muestreo: 2026-12-04 19:58:01 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   28.59%    123.9MiB / 3.718GiB   3.25%     111MB / 113MB   80MB / 303MB   11
+
+--- Muestreo: 2026-12-04 19:58:03 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.38%    123.6MiB / 3.718GiB   3.25%     111MB / 113MB   80MB / 304MB   11
+
+--- Muestreo: 2026-12-04 19:58:05 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   22.12%    123.2MiB / 3.718GiB   3.24%     112MB / 113MB   80MB / 304MB   11
+
+--- Muestreo: 2026-12-04 19:58:07 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.70%    123.6MiB / 3.718GiB   3.25%     112MB / 114MB   80MB / 305MB   11
+
+--- Muestreo: 2026-12-04 19:58:09 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.59%    126.4MiB / 3.718GiB   3.32%     112MB / 114MB   80MB / 305MB   12
+
+--- Muestreo: 2026-12-04 19:58:11 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   33.84%    129MiB / 3.718GiB   3.39%     113MB / 114MB   80MB / 307MB   13
+
+--- Muestreo: 2026-12-04 19:58:14 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   22.96%    123.2MiB / 3.718GiB   3.23%     113MB / 115MB   80MB / 308MB   11
+
+--- Muestreo: 2026-12-04 19:58:16 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   44.64%    122.9MiB / 3.718GiB   3.23%     114MB / 115MB   80MB / 309MB   11
+
+--- Muestreo: 2026-12-04 19:58:18 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.81%    127.6MiB / 3.718GiB   3.35%     114MB / 115MB   80MB / 309MB   13
+
+--- Muestreo: 2026-12-04 19:58:20 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   24.45%    123.8MiB / 3.718GiB   3.25%     114MB / 116MB   80MB / 310MB   11
+
+--- Muestreo: 2026-12-04 19:58:23 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.57%    123.8MiB / 3.718GiB   3.25%     115MB / 116MB   80MB / 311MB   11
+
+--- Muestreo: 2026-12-04 19:58:25 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.89%    126.3MiB / 3.718GiB   3.32%     115MB / 116MB   80MB / 311MB   12
+
+--- Muestreo: 2026-12-04 19:58:27 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   30.46%    126.5MiB / 3.718GiB   3.32%     116MB / 117MB   80MB / 313MB   13
+
+--- Muestreo: 2026-12-04 19:58:29 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.53%    129.6MiB / 3.718GiB   3.41%     116MB / 117MB   80MB / 314MB   14
+
+--- Muestreo: 2026-12-04 19:58:31 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   29.07%    127.1MiB / 3.718GiB   3.34%     116MB / 117MB   80MB / 315MB   13
+
+--- Muestreo: 2026-12-04 19:58:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.73%    132.6MiB / 3.718GiB   3.48%     116MB / 118MB   80MB / 315MB   15
+
+--- Muestreo: 2026-12-04 19:58:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   11.39%    124MiB / 3.718GiB   3.26%     117MB / 118MB   80MB / 316MB   11
+
+--- Muestreo: 2026-12-04 19:58:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.07%    128.5MiB / 3.718GiB   3.38%     117MB / 118MB   80MB / 316MB   13
+
+--- Muestreo: 2026-12-04 19:58:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.41%    124MiB / 3.718GiB   3.26%     117MB / 118MB   80MB / 317MB   11
+
+--- Muestreo: 2026-12-04 19:58:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.51%    123.7MiB / 3.718GiB   3.25%     118MB / 119MB   80MB / 317MB   11
+
+--- Muestreo: 2026-12-04 19:58:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.21%    123.6MiB / 3.718GiB   3.25%     118MB / 119MB   80MB / 318MB   11
+
+--- Muestreo: 2026-12-04 19:58:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.52%    124.3MiB / 3.718GiB   3.26%     118MB / 119MB   80MB / 319MB   11
+
+--- Muestreo: 2026-12-04 19:58:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   5.23%     123.4MiB / 3.718GiB   3.24%     119MB / 120MB   80MB / 319MB   11
+
+--- Muestreo: 2026-12-04 19:58:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   6.01%     124.2MiB / 3.718GiB   3.26%     119MB / 120MB   80MB / 320MB   11
+
+--- Muestreo: 2026-12-04 19:58:51 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.85%    128MiB / 3.718GiB   3.36%     119MB / 120MB   80MB / 320MB   13
+
+--- Muestreo: 2026-12-04 19:58:54 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.55%    126.8MiB / 3.718GiB   3.33%     119MB / 120MB   80MB / 321MB   12
+
+--- Muestreo: 2026-12-04 19:58:57 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.67%    126.1MiB / 3.718GiB   3.31%     120MB / 120MB   80MB / 322MB   12
+
+--- Muestreo: 2026-12-04 19:58:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   26.45%    128.8MiB / 3.718GiB   3.38%     120MB / 121MB   80MB / 323MB   13
+
+--- Muestreo: 2026-12-04 19:59:01 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   111.26%   136.8MiB / 3.718GiB   3.59%     120MB / 121MB   80MB / 323MB   17
+
+--- Muestreo: 2026-12-04 19:59:06 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   16.46%    136.7MiB / 3.718GiB   3.59%     120MB / 121MB   80MB / 324MB   19
+
+--- Muestreo: 2026-12-04 19:59:08 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   22.51%    133.9MiB / 3.718GiB   3.52%     121MB / 121MB   80MB / 325MB   18
+
+--- Muestreo: 2026-12-04 19:59:11 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   43.77%    142.4MiB / 3.718GiB   3.74%     121MB / 122MB   80MB / 325MB   21
+
+--- Muestreo: 2026-12-04 19:59:13 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.48%    143.3MiB / 3.718GiB   3.76%     121MB / 122MB   80MB / 327MB   21
+
+--- Muestreo: 2026-12-04 19:59:16 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   37.55%    130MiB / 3.718GiB   3.42%     122MB / 122MB   80MB / 328MB   14
+
+--- Muestreo: 2026-12-04 19:59:18 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   27.07%    127.7MiB / 3.718GiB   3.35%     122MB / 123MB   80MB / 328MB   13
+
+--- Muestreo: 2026-12-04 19:59:20 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   37.58%    123.1MiB / 3.718GiB   3.23%     122MB / 123MB   80MB / 329MB   11
+
+--- Muestreo: 2026-12-04 19:59:23 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   46.61%    139.9MiB / 3.718GiB   3.68%     123MB / 123MB   80MB / 330MB   19
+
+--- Muestreo: 2026-12-04 19:59:26 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   47.51%    135.8MiB / 3.718GiB   3.57%     123MB / 124MB   80MB / 330MB   18
+
+--- Muestreo: 2026-12-04 19:59:28 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.79%    138.9MiB / 3.718GiB   3.65%     123MB / 124MB   80MB / 331MB   18
+
+--- Muestreo: 2026-12-04 19:59:30 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   53.16%    131.9MiB / 3.718GiB   3.46%     124MB / 124MB   80MB / 332MB   16
+
+--- Muestreo: 2026-12-04 19:59:32 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.53%    139.7MiB / 3.718GiB   3.67%     124MB / 125MB   80MB / 332MB   21
+
+--- Muestreo: 2026-12-04 19:59:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.45%    128.1MiB / 3.718GiB   3.36%     124MB / 125MB   80MB / 333MB   15
+
+--- Muestreo: 2026-12-04 19:59:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   30.68%    125.8MiB / 3.718GiB   3.30%     125MB / 125MB   80MB / 333MB   12
+
+--- Muestreo: 2026-12-04 19:59:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   29.54%    130MiB / 3.718GiB   3.41%     125MB / 126MB   80MB / 334MB   14
+
+--- Muestreo: 2026-12-04 19:59:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   35.25%    127.5MiB / 3.718GiB   3.35%     125MB / 126MB   80MB / 334MB   13
+
+--- Muestreo: 2026-12-04 19:59:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.99%    141.2MiB / 3.718GiB   3.71%     125MB / 126MB   80MB / 335MB   21
+
+--- Muestreo: 2026-12-04 19:59:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.26%    122.2MiB / 3.718GiB   3.21%     126MB / 126MB   80MB / 335MB   11
+
+--- Muestreo: 2026-12-04 19:59:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   43.82%    128.6MiB / 3.718GiB   3.38%     126MB / 127MB   80MB / 336MB   13
+
+--- Muestreo: 2026-12-04 19:59:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   27.96%    128.6MiB / 3.718GiB   3.38%     126MB / 127MB   80MB / 337MB   14
+
+--- Muestreo: 2026-12-04 19:59:52 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   50.02%    144.7MiB / 3.718GiB   3.80%     127MB / 127MB   80MB / 337MB   23
+
+--- Muestreo: 2026-12-04 19:59:54 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.61%    123.4MiB / 3.718GiB   3.24%     127MB / 128MB   80MB / 338MB   11
+
+--- Muestreo: 2026-12-04 19:59:56 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   23.11%    128.4MiB / 3.718GiB   3.37%     127MB / 128MB   80MB / 338MB   15
+
+--- Muestreo: 2026-12-04 19:59:58 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   33.09%    123.3MiB / 3.718GiB   3.24%     128MB / 128MB   80MB / 340MB   11
+
+--- Muestreo: 2026-12-04 20:00:00 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   35.75%    129.5MiB / 3.718GiB   3.40%     128MB / 129MB   80MB / 341MB   14
+
+--- Muestreo: 2026-12-04 20:00:02 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.59%    142.3MiB / 3.718GiB   3.74%     128MB / 129MB   80MB / 341MB   21
+
+--- Muestreo: 2026-12-04 20:00:04 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   32.98%    130.1MiB / 3.718GiB   3.42%     129MB / 129MB   80MB / 342MB   14
+
+--- Muestreo: 2026-12-04 20:00:07 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   28.23%    127.6MiB / 3.718GiB   3.35%     129MB / 130MB   80MB / 343MB   15
+
+--- Muestreo: 2026-12-04 20:00:09 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   24.40%    136.8MiB / 3.718GiB   3.59%     129MB / 130MB   80MB / 343MB   20
+
+--- Muestreo: 2026-12-04 20:00:11 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   47.55%    133.6MiB / 3.718GiB   3.51%     130MB / 130MB   80MB / 344MB   16
+
+--- Muestreo: 2026-12-04 20:00:14 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   53.59%    129.2MiB / 3.718GiB   3.39%     130MB / 131MB   80MB / 344MB   14
+
+--- Muestreo: 2026-12-04 20:00:16 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   23.06%    125.6MiB / 3.718GiB   3.30%     130MB / 131MB   80MB / 344MB   16
+
+--- Muestreo: 2026-12-04 20:00:18 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   40.97%    142.6MiB / 3.718GiB   3.75%     131MB / 131MB   80MB / 345MB   21
+
+--- Muestreo: 2026-12-04 20:00:20 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   35.31%    140.1MiB / 3.718GiB   3.68%     131MB / 132MB   80MB / 346MB   21
+
+--- Muestreo: 2026-12-04 20:00:22 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   47.54%    138.7MiB / 3.718GiB   3.64%     131MB / 132MB   80MB / 346MB   18
+
+--- Muestreo: 2026-12-04 20:00:25 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   38.23%    128.3MiB / 3.718GiB   3.37%     132MB / 132MB   80MB / 347MB   13
+
+--- Muestreo: 2026-12-04 20:00:27 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   37.58%    132.2MiB / 3.718GiB   3.47%     132MB / 133MB   80MB / 347MB   16
+
+--- Muestreo: 2026-12-04 20:00:29 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   25.46%    145.3MiB / 3.718GiB   3.82%     132MB / 133MB   80MB / 348MB   21
+
+--- Muestreo: 2026-12-04 20:00:31 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   31.41%    128.4MiB / 3.718GiB   3.37%     133MB / 133MB   80MB / 349MB   13
+
+--- Muestreo: 2026-12-04 20:00:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   53.90%    129.4MiB / 3.718GiB   3.40%     133MB / 134MB   80MB / 349MB   14
+
+--- Muestreo: 2026-12-04 20:00:36 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   26.12%    125.5MiB / 3.718GiB   3.30%     133MB / 134MB   80MB / 349MB   13
+
+--- Muestreo: 2026-12-04 20:00:38 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   30.03%    126MiB / 3.718GiB   3.31%     134MB / 135MB   80MB / 350MB   12
+
+--- Muestreo: 2026-12-04 20:00:40 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   27.55%    128.4MiB / 3.718GiB   3.37%     134MB / 135MB   80MB / 350MB   15
+
+--- Muestreo: 2026-12-04 20:00:42 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   23.25%    130.7MiB / 3.718GiB   3.43%     135MB / 135MB   80MB / 352MB   14
+
+--- Muestreo: 2026-12-04 20:00:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   54.25%    128.9MiB / 3.718GiB   3.39%     135MB / 136MB   80MB / 352MB   14
+
+--- Muestreo: 2026-12-04 20:00:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.63%    126.7MiB / 3.718GiB   3.33%     135MB / 136MB   80MB / 353MB   12
+
+--- Muestreo: 2026-12-04 20:00:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.82%    124.5MiB / 3.718GiB   3.27%     136MB / 136MB   80MB / 354MB   11
+
+--- Muestreo: 2026-12-04 20:00:51 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.04%    128.4MiB / 3.718GiB   3.37%     136MB / 136MB   80MB / 354MB   13
+
+--- Muestreo: 2026-12-04 20:00:55 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.54%    140MiB / 3.718GiB   3.68%     136MB / 136MB   80MB / 355MB   19
+
+--- Muestreo: 2026-12-04 20:00:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   21.00%    131.4MiB / 3.718GiB   3.45%     136MB / 137MB   80MB / 355MB   15
+
+--- Muestreo: 2026-12-04 20:01:01 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   17.53%    128.1MiB / 3.718GiB   3.36%     137MB / 137MB   80MB / 356MB   13
+
+--- Muestreo: 2026-12-04 20:01:04 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   20.95%    137.1MiB / 3.718GiB   3.60%     137MB / 137MB   80MB / 356MB   17
+
+--- Muestreo: 2026-12-04 20:01:06 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   46.04%    142.5MiB / 3.718GiB   3.74%     137MB / 138MB   80MB / 357MB   21
+
+--- Muestreo: 2026-12-04 20:01:09 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   26.08%    147.3MiB / 3.718GiB   3.87%     137MB / 138MB   80MB / 357MB   21
+
+--- Muestreo: 2026-12-04 20:01:12 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.59%    148.8MiB / 3.718GiB   3.91%     138MB / 138MB   80MB / 358MB   21
+
+--- Muestreo: 2026-12-04 20:01:15 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.68%    150.4MiB / 3.718GiB   3.95%     138MB / 139MB   80MB / 358MB   21
+
+--- Muestreo: 2026-12-04 20:01:18 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   42.38%    150.6MiB / 3.718GiB   3.96%     138MB / 139MB   80MB / 359MB   21
+
+--- Muestreo: 2026-12-04 20:01:21 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   28.86%    144MiB / 3.718GiB   3.78%     139MB / 139MB   80MB / 359MB   21
+
+--- Muestreo: 2026-12-04 20:01:24 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   31.42%    130.2MiB / 3.718GiB   3.42%     139MB / 140MB   80MB / 360MB   14
+
+--- Muestreo: 2026-12-04 20:01:26 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   52.27%    138.2MiB / 3.718GiB   3.63%     140MB / 140MB   80MB / 360MB   20
+
+--- Muestreo: 2026-12-04 20:01:28 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   28.80%    146.1MiB / 3.718GiB   3.84%     140MB / 141MB   80MB / 362MB   21
+
+--- Muestreo: 2026-12-04 20:01:31 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   49.42%    139.1MiB / 3.718GiB   3.65%     140MB / 141MB   80MB / 362MB   19
+
+--- Muestreo: 2026-12-04 20:01:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   38.65%    144.8MiB / 3.718GiB   3.80%     141MB / 142MB   80MB / 362MB   21
+
+--- Muestreo: 2026-12-04 20:01:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   52.40%    131.3MiB / 3.718GiB   3.45%     141MB / 142MB   80MB / 363MB   15
+
+--- Muestreo: 2026-12-04 20:01:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.08%    132.2MiB / 3.718GiB   3.47%     142MB / 142MB   80MB / 364MB   18
+
+--- Muestreo: 2026-12-04 20:01:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   44.11%    134.8MiB / 3.718GiB   3.54%     142MB / 143MB   80MB / 364MB   21
+
+--- Muestreo: 2026-12-04 20:01:42 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   43.87%    140.5MiB / 3.718GiB   3.69%     142MB / 143MB   80MB / 365MB   21
+
+--- Muestreo: 2026-12-04 20:01:44 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.89%    133.9MiB / 3.718GiB   3.52%     143MB / 143MB   80MB / 365MB   20
+
+--- Muestreo: 2026-12-04 20:01:46 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   62.99%    141.2MiB / 3.718GiB   3.71%     143MB / 144MB   80MB / 366MB   21
+
+--- Muestreo: 2026-12-04 20:01:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   47.95%    123.4MiB / 3.718GiB   3.24%     143MB / 144MB   80MB / 366MB   12
+
+--- Muestreo: 2026-12-04 20:01:51 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   38.14%    140.3MiB / 3.718GiB   3.68%     143MB / 145MB   80MB / 367MB   21
+
+--- Muestreo: 2026-12-04 20:01:54 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   56.35%    142.7MiB / 3.718GiB   3.75%     144MB / 145MB   80MB / 367MB   21
+
+--- Muestreo: 2026-12-04 20:01:56 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   53.80%    142.8MiB / 3.718GiB   3.75%     144MB / 145MB   80MB / 368MB   21
+
+--- Muestreo: 2026-12-04 20:01:58 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   48.18%    131.5MiB / 3.718GiB   3.45%     144MB / 146MB   80MB / 368MB   15
+
+--- Muestreo: 2026-12-04 20:02:00 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   46.07%    142.7MiB / 3.718GiB   3.75%     145MB / 146MB   80MB / 369MB   21
+
+--- Muestreo: 2026-12-04 20:02:02 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   21.85%    141MiB / 3.718GiB   3.70%     145MB / 146MB   80MB / 370MB   21
+
+--- Muestreo: 2026-12-04 20:02:04 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   65.99%    140.4MiB / 3.718GiB   3.69%     145MB / 147MB   80MB / 371MB   20
+
+--- Muestreo: 2026-12-04 20:02:06 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   42.29%    134.5MiB / 3.718GiB   3.53%     146MB / 147MB   80MB / 371MB   16
+
+--- Muestreo: 2026-12-04 20:02:08 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   52.00%    144.2MiB / 3.718GiB   3.79%     146MB / 147MB   80MB / 372MB   21
+
+--- Muestreo: 2026-12-04 20:02:11 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   60.15%    140.7MiB / 3.718GiB   3.70%     146MB / 148MB   80MB / 373MB   21
+
+--- Muestreo: 2026-12-04 20:02:13 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   40.65%    144.6MiB / 3.718GiB   3.80%     147MB / 148MB   80MB / 373MB   21
+
+--- Muestreo: 2026-12-04 20:02:15 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   58.02%    141MiB / 3.718GiB   3.70%     147MB / 148MB   80MB / 374MB   21
+
+--- Muestreo: 2026-12-04 20:02:17 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   48.14%    127.5MiB / 3.718GiB   3.35%     147MB / 149MB   80MB / 374MB   13
+
+--- Muestreo: 2026-12-04 20:02:19 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   50.56%    137.6MiB / 3.718GiB   3.61%     148MB / 149MB   80MB / 376MB   18
+
+--- Muestreo: 2026-12-04 20:02:22 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.18%    135.5MiB / 3.718GiB   3.56%     148MB / 150MB   80MB / 377MB   17
+
+--- Muestreo: 2026-12-04 20:02:25 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   52.67%    146.5MiB / 3.718GiB   3.85%     149MB / 150MB   80MB / 377MB   21
+
+--- Muestreo: 2026-12-04 20:02:27 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   45.82%    139.1MiB / 3.718GiB   3.65%     149MB / 151MB   80MB / 378MB   18
+
+--- Muestreo: 2026-12-04 20:02:30 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   44.05%    131.7MiB / 3.718GiB   3.46%     149MB / 151MB   80MB / 380MB   17
+
+--- Muestreo: 2026-12-04 20:02:32 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   28.27%    146.3MiB / 3.718GiB   3.84%     150MB / 151MB   80MB / 380MB   21
+
+--- Muestreo: 2026-12-04 20:02:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   35.05%    146.8MiB / 3.718GiB   3.85%     150MB / 152MB   80MB / 381MB   21
+
+--- Muestreo: 2026-12-04 20:02:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   37.13%    138.2MiB / 3.718GiB   3.63%     150MB / 152MB   80MB / 382MB   18
+
+--- Muestreo: 2026-12-04 20:02:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   44.93%    138.2MiB / 3.718GiB   3.63%     151MB / 152MB   80MB / 382MB   21
+
+--- Muestreo: 2026-12-04 20:02:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   50.49%    142.5MiB / 3.718GiB   3.74%     151MB / 153MB   80MB / 383MB   21
+
+--- Muestreo: 2026-12-04 20:02:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   39.79%    138.3MiB / 3.718GiB   3.63%     151MB / 153MB   80MB / 383MB   18
+
+--- Muestreo: 2026-12-04 20:02:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   48.67%    140.3MiB / 3.718GiB   3.69%     152MB / 153MB   80MB / 384MB   21
+
+--- Muestreo: 2026-12-04 20:02:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   64.10%    124.2MiB / 3.718GiB   3.26%     152MB / 154MB   80MB / 384MB   11
+
+--- Muestreo: 2026-12-04 20:02:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   132.20%   124.9MiB / 3.718GiB   3.28%     152MB / 154MB   80MB / 385MB   11
+
+--- Muestreo: 2026-12-04 20:02:52 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   33.33%    143MiB / 3.718GiB   3.76%     152MB / 154MB   80MB / 385MB   21
+
+--- Muestreo: 2026-12-04 20:02:55 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   76.17%    146.7MiB / 3.718GiB   3.85%     152MB / 154MB   80MB / 386MB   21
+
+--- Muestreo: 2026-12-04 20:02:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.22%    149.1MiB / 3.718GiB   3.92%     153MB / 154MB   80MB / 388MB   21
+
+--- Muestreo: 2026-12-04 20:03:05 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.63%    149.1MiB / 3.718GiB   3.92%     153MB / 155MB   80MB / 388MB   21
+
+--- Muestreo: 2026-12-04 20:03:09 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   7.63%     149.7MiB / 3.718GiB   3.93%     153MB / 155MB   80MB / 389MB   21
+
+--- Muestreo: 2026-12-04 20:03:13 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   43.57%    148.2MiB / 3.718GiB   3.89%     153MB / 155MB   80MB / 390MB   21
+
+--- Muestreo: 2026-12-04 20:03:17 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.87%    148.8MiB / 3.718GiB   3.91%     154MB / 155MB   80MB / 391MB   21
+
+--- Muestreo: 2026-12-04 20:03:21 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   5.89%     149.4MiB / 3.718GiB   3.92%     154MB / 155MB   80MB / 392MB   21
+
+--- Muestreo: 2026-12-04 20:03:25 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   48.06%    149.9MiB / 3.718GiB   3.94%     154MB / 156MB   80MB / 393MB   21
+
+--- Muestreo: 2026-12-04 20:03:28 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   30.36%    128MiB / 3.718GiB   3.36%     154MB / 156MB   80MB / 394MB   12
+
+--- Muestreo: 2026-12-04 20:03:30 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   22.11%    129.5MiB / 3.718GiB   3.40%     155MB / 156MB   80MB / 395MB   13
+
+--- Muestreo: 2026-12-04 20:03:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.80%    125.6MiB / 3.718GiB   3.30%     155MB / 157MB   80MB / 396MB   11
+
+--- Muestreo: 2026-12-04 20:03:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   11.16%    125.6MiB / 3.718GiB   3.30%     156MB / 157MB   80MB / 397MB   11
+
+--- Muestreo: 2026-12-04 20:03:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   18.45%    125.9MiB / 3.718GiB   3.31%     156MB / 157MB   80MB / 397MB   11
+
+--- Muestreo: 2026-12-04 20:03:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   8.50%     125.7MiB / 3.718GiB   3.30%     156MB / 157MB   80MB / 398MB   11
+
+--- Muestreo: 2026-12-04 20:03:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   9.92%     126MiB / 3.718GiB   3.31%     157MB / 158MB   80MB / 399MB   11
+
+--- Muestreo: 2026-12-04 20:03:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.39%    125.8MiB / 3.718GiB   3.30%     157MB / 158MB   80MB / 399MB   11
+
+--- Muestreo: 2026-12-04 20:03:45 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.09%    126MiB / 3.718GiB   3.31%     157MB / 158MB   80MB / 400MB   11
+
+--- Muestreo: 2026-12-04 20:03:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   18.65%    125.8MiB / 3.718GiB   3.30%     158MB / 159MB   80MB / 401MB   11
+
+--- Muestreo: 2026-12-04 20:03:49 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.71%    125.9MiB / 3.718GiB   3.31%     158MB / 159MB   80MB / 402MB   11
+
+--- Muestreo: 2026-12-04 20:03:51 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.42%    125.9MiB / 3.718GiB   3.31%     158MB / 159MB   80MB / 404MB   11
+
+--- Muestreo: 2026-12-04 20:03:53 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   6.99%     125.9MiB / 3.718GiB   3.31%     159MB / 159MB   80MB / 404MB   11
+
+--- Muestreo: 2026-12-04 20:03:55 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   10.82%    125.9MiB / 3.718GiB   3.31%     159MB / 160MB   80MB / 405MB   11
+
+--- Muestreo: 2026-12-04 20:03:57 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   19.76%    125.9MiB / 3.718GiB   3.31%     160MB / 160MB   80MB / 406MB   11
+
+--- Muestreo: 2026-12-04 20:03:59 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.35%    126.1MiB / 3.718GiB   3.31%     160MB / 160MB   80MB / 408MB   11
+
+--- Muestreo: 2026-12-04 20:04:01 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.37%    126.5MiB / 3.718GiB   3.32%     160MB / 161MB   80MB / 409MB   11
+
+--- Muestreo: 2026-12-04 20:04:03 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.08%    126.7MiB / 3.718GiB   3.33%     161MB / 161MB   80MB / 410MB   11
+
+--- Muestreo: 2026-12-04 20:04:05 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.57%    126.6MiB / 3.718GiB   3.33%     161MB / 161MB   80MB / 411MB   11
+
+--- Muestreo: 2026-12-04 20:04:07 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   26.37%    126.8MiB / 3.718GiB   3.33%     162MB / 162MB   80MB / 412MB   11
+
+--- Muestreo: 2026-12-04 20:04:09 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.84%    126.9MiB / 3.718GiB   3.33%     162MB / 162MB   80MB / 413MB   11
+
+--- Muestreo: 2026-12-04 20:04:11 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.26%    127.2MiB / 3.718GiB   3.34%     162MB / 162MB   80MB / 414MB   11
+
+--- Muestreo: 2026-12-04 20:04:14 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.72%    127.2MiB / 3.718GiB   3.34%     163MB / 163MB   80MB / 415MB   11
+
+--- Muestreo: 2026-12-04 20:04:16 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   13.93%    127.3MiB / 3.718GiB   3.34%     163MB / 163MB   80MB / 415MB   11
+
+--- Muestreo: 2026-12-04 20:04:18 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   22.95%    127.7MiB / 3.718GiB   3.35%     163MB / 163MB   80MB / 416MB   11
+
+--- Muestreo: 2026-12-04 20:04:20 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   43.21%    127.6MiB / 3.718GiB   3.35%     164MB / 163MB   80MB / 417MB   11
+
+--- Muestreo: 2026-12-04 20:04:22 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   14.35%    128MiB / 3.718GiB   3.36%     164MB / 164MB   80MB / 418MB   11
+
+--- Muestreo: 2026-12-04 20:04:25 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   8.33%     128.4MiB / 3.718GiB   3.37%     164MB / 164MB   80MB / 419MB   11
+
+--- Muestreo: 2026-12-04 20:04:27 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   5.16%     128.5MiB / 3.718GiB   3.38%     165MB / 164MB   80MB / 419MB   11
+
+--- Muestreo: 2026-12-04 20:04:29 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   18.54%    128.4MiB / 3.718GiB   3.37%     165MB / 165MB   80MB / 420MB   11
+
+--- Muestreo: 2026-12-04 20:04:31 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   15.24%    128.5MiB / 3.718GiB   3.38%     165MB / 165MB   80MB / 423MB   11
+
+--- Muestreo: 2026-12-04 20:04:33 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   11.11%    130MiB / 3.718GiB   3.41%     166MB / 165MB   80MB / 424MB   13
+
+--- Muestreo: 2026-12-04 20:04:35 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   6.42%     128.8MiB / 3.718GiB   3.38%     166MB / 165MB   80MB / 425MB   11
+
+--- Muestreo: 2026-12-04 20:04:37 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   7.32%     129MiB / 3.718GiB   3.39%     166MB / 166MB   80MB / 426MB   11
+
+--- Muestreo: 2026-12-04 20:04:39 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   6.15%     129MiB / 3.718GiB   3.39%     167MB / 166MB   80MB / 427MB   11
+
+--- Muestreo: 2026-12-04 20:04:41 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   12.30%    129.1MiB / 3.718GiB   3.39%     167MB / 166MB   80MB / 427MB   11
+
+--- Muestreo: 2026-12-04 20:04:43 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   17.66%    129.4MiB / 3.718GiB   3.40%     167MB / 166MB   80MB / 427MB   11
+
+--- Muestreo: 2026-12-04 20:04:47 ---
+CONTAINER ID   NAME           CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O      PIDS
+bcc6538edee2   backend-db-1   3.12%     129.2MiB / 3.718GiB   3.39%     167MB / 166MB   80MB / 428MB   11
+
+--- Muestreo: 2026-12-04 20:04:49 ---
