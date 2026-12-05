@@ -1,16 +1,20 @@
 # Evidencia de Ejecución — QA-07 (Evaluación RAG con `pgvector` y Ragas)
 
+- **Fecha de corrida:** `2026-11-15`
+- **Commit:** `<COMMIT_QA07>`
+
 ## 1. Script
 
 - **Recolección de muestras:** `backend/evaluation/collect_samples.py` sobre `backend/evaluation/cases_t067.json` y el corpus `backend/evaluation/corpus_t067/` (`C-01` a `C-05`).
 - **Calificación con Ragas:** `backend/evaluation/run_ragas.py` (`qa07-gemini38`), evaluando `faithfulness`, `answer_relevancy` (`strictness=1`), `context_precision` y `context_recall` en modo `retrieved` (hasta 8 fragmentos recuperados por caso).
 
-## 2. Comando	
+## 2. Comando
 
 Desde `backend/` con el entorno de evaluación y `GEMINI_API_KEY` configurados:
 
 ```bash
-python evaluation/run_ragas.py --delay 4
+    python evaluation/collect_samples.py --cases evaluation/cases_t067.json --corpus evaluation/corpus_t067
+    python evaluation/run_ragas.py --samples evaluation/results/samples.jsonl --contexts retrieved --out evaluation/results --delay 4
 ```
 
 ## 3. Entorno
@@ -30,4 +34,5 @@ python evaluation/run_ragas.py --delay 4
 - `README.md`: Documentación de ejecución (script, comando, entorno, resultado y archivos).
 - `summary.md`: Resumen analítico de resultados globales y por caso (`C-01` a `C-05`).
 - `summary.json`: Salida JSON generada por `run_ragas.py` para la corrida `qa07-gemini38`.
+- `scores.csv`: Puntajes por muestra y métrica generados por `run_ragas.py`.
 - `ragas_output.log`: Salida cruda de consola/resumen de la ejecución de `run_ragas.py`.
