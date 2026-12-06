@@ -1,6 +1,6 @@
 # QA-04 · Comprobaciones en producción
 
-Evidencia de la lista de verificación para el despliegue ([report.md, sección 4](../../../specs/005-atributos-calidad/report.md#4-lista-de-verificación-para-el-despliegue-checklist-de-producción)).
+Evidencia de la lista de verificación para el despliegue ([report.md, sección 4](../../../../specs/005-atributos-calidad/report.md#4-lista-de-verificación-para-el-despliegue-checklist-de-producción)).
 
 ## Corrida del 04/12/2026
 

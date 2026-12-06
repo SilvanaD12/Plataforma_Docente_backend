@@ -52,7 +52,7 @@ Respuesta siempre 200 (503 solo si la base de datos está caída). Caché de 30 
 - `emparejamiento` → `<question type="matching">`: un `<subquestion>` por par (mínimo 3), `shuffleanswers` activo, retroalimentación general.
 - Actualizar la elegibilidad de exportación para los tres tipos.
 - Actualizar mensajes del frontend si mencionan que Moodle solo exporta opción múltiple.
-- Importación real en Moodle 5.3.1, con capturas en `docs/evidence/QA-03/`.
+- Importación real en Moodle 5.3.1, con capturas en `docs/evidence/interoperabilidad-lms/QA-03/`.
 - Matriz TA-006 en `docs/compatibility/TA-006-matriz.md`.
 
 ---
@@ -227,7 +227,7 @@ git fetch origin --prune
 git branch -r
 ```
 
-Evidencia: `docs/evidence/QA-13/` (rama `docs/qa-13-branch-cleanup`).
+Evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-13/` (rama `docs/qa-13-branch-cleanup`).
 
 **Criterio de aceptación:** 0 ramas remotas ya integradas en `main`, sin contar `main` ni la referencia simbólica `origin/HEAD` (comprobado con `git branch -r --merged origin/main`); «Automatically delete head branches» activado en ambos repositorios; PR #39 del backend cerrado sin fusionar; PR #19 del frontend cerrado, con sus cambios incorporados en `main` mediante el PR #20.
 
@@ -257,8 +257,8 @@ npx lhci autorun
 
 Comandos:
 ```bash
-sqlmap -u "http://localhost:8000/api/v1/documents/search?query=redes&unitId=<id>" --headers="Authorization: Bearer <token>" --level=3 --risk=2 --batch --output-dir=docs/evidence/QA-15/sqlmap
-sqlmap -r docs/evidence/QA-15/sessions-request.txt --level=3 --risk=2 --batch   # POST /api/v1/sessions con cuerpo JSON
+sqlmap -u "http://localhost:8000/api/v1/documents/search?query=redes&unitId=<id>" --headers="Authorization: Bearer <token>" --level=3 --risk=2 --batch --output-dir=docs/evidence/seguridad/QA-15/sqlmap
+sqlmap -r docs/evidence/seguridad/QA-15/sessions-request.txt --level=3 --risk=2 --batch   # POST /api/v1/sessions con cuerpo JSON
 bandit -r backend/src -ll
 semgrep scan --config p/python backend/src
 ```
@@ -276,7 +276,7 @@ semgrep scan --config p/python backend/src
 Comandos:
 ```bash
 pytest tests/e2e -k "rate_limit or payload_size"
-locust -f backend/performance/locust/locustfile.py --host http://localhost:8000 --headless -u 200 -r 50 -t 2m --html docs/evidence/QA-16/burst.html
+locust -f backend/performance/locust/locustfile.py --host http://localhost:8000 --headless -u 200 -r 50 -t 2m --html docs/evidence/estres-y-disponibilidad/QA-16/burst.html
 ```
 
 **Criterio de aceptación:** 429 con `Retry-After` en ráfagas (límite configurable por variable de entorno); 413 cuando `Content-Length` supera 25 MB en la subida de archivos y 1 MB en las rutas JSON; pruebas e2e del 429 y del 413 en verde; durante una ráfaga de 200 usuarios por 2 minutos con el locustfile de QA-17, disponibilidad X = A/B = 1 (A = respuestas 200 de `/health`, B = consultas a `/health`) y el proceso no se reinicia.
@@ -326,13 +326,13 @@ unset LLM_API_KEY
 **Escalones de QA-17** (terminal 2, desde la raíz del repositorio). Un escalón por corrida, con `docker stats` cada 30 s mientras corre:
 
 ```bash
-mkdir -p docs/evidence/QA-17
+mkdir -p docs/evidence/carga-y-concurrencia/QA-17
 for users in 10 25 50 100; do
-  ( while true; do date -u +%FT%TZ; docker stats --no-stream; sleep 30; done ) > docs/evidence/QA-17/docker-stats-${users}u.txt &
+  ( while true; do date -u +%FT%TZ; docker stats --no-stream; sleep 30; done ) > docs/evidence/carga-y-concurrencia/QA-17/docker-stats-${users}u.txt &
   STATS=$!
   backend/.venv/bin/locust -f backend/performance/locust/locustfile.py --host http://127.0.0.1:8000 \
     --headless -u ${users} -r 5 -t 3m \
-    --html docs/evidence/QA-17/${users}u.html --csv docs/evidence/QA-17/${users}u
+    --html docs/evidence/carga-y-concurrencia/QA-17/${users}u.html --csv docs/evidence/carga-y-concurrencia/QA-17/${users}u
   kill $STATS
 done
 ```
@@ -343,7 +343,7 @@ done
 
 ```bash
 LOCUST_PROFILE=burst backend/.venv/bin/locust -f backend/performance/locust/locustfile.py --host http://127.0.0.1:8000 \
-  --headless -u 200 -r 50 -t 2m --html docs/evidence/QA-16/burst.html --csv docs/evidence/QA-16/burst
+  --headless -u 200 -r 50 -t 2m --html docs/evidence/estres-y-disponibilidad/QA-16/burst.html --csv docs/evidence/estres-y-disponibilidad/QA-16/burst
 ```
 
 **Relación con QA-16.** Locust envía todo desde una sola IP. Cuando QA-16 agregue el límite por IP en las rutas costosas, una corrida de QA-17 recibirá 429 de ese límite, y el locustfile los cuenta como fallos. Hay dos maneras válidas de medir QA-17, y la que se use se registra junto con los resultados:

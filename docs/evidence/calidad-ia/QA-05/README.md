@@ -1,6 +1,6 @@
 # QA-05 · Rechazo sin material del tema (C-06)
 
-Evidencia de QA-05 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-05--rechazo-sin-material-del-tema-c-06), [tareas](../../../specs/005-atributos-calidad/tasks.md)).
+Evidencia de QA-05 ([plan](../../../../specs/005-atributos-calidad/plan.md#qa-05--rechazo-sin-material-del-tema-c-06), [tareas](../../../../specs/005-atributos-calidad/tasks.md)).
 
 ## Qué mide
 
@@ -15,7 +15,7 @@ Evidencia de QA-05 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-05--r
 - **Términos.** Se toman de las indicaciones del docente, sin palabras vacías ni de estilo. La cobertura es qué parte de esos términos aparece en los fragmentos recuperados, sin tildes y con singular y plural.
 - **Rechazo.** Se rechaza si la cobertura queda bajo el umbral **y** no aparece ninguna frase del tema. El umbral es `TOPIC_COVERAGE_THRESHOLD`, 0,5 por defecto; 0 apaga la comprobación.
 - **Por qué 0,5.** En la medición, C-06 tiene 0,40 y el caso más bajo de los que deben generar sin ninguna frase presente (c07) tiene 0,60.
-- **Detalle.** La tabla de cobertura de los 16 casos está en el [plan](../../../specs/005-atributos-calidad/plan.md#qa-05--rechazo-sin-material-del-tema-c-06).
+- **Detalle.** La tabla de cobertura de los 16 casos está en el [plan](../../../../specs/005-atributos-calidad/plan.md#qa-05--rechazo-sin-material-del-tema-c-06).
 
 ## Cómo se corrió
 

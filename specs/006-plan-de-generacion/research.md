@@ -200,7 +200,7 @@ Un plan de la IA con conceptos repetidos entre ítems no se corrige a mano: cuen
 
 ## R7. Medición de la duplicación (P4)
 
-**Lo que aprendimos de las dos primeras corridas con Gemini** (`docs/evidence/GEN-P4/v1-*` y `v2-*`):
+**Lo que aprendimos de las dos primeras corridas con Gemini** (`docs/evidence/calidad-ia/GEN-P4/v1-*` y `v2-*`):
 - **v1:** −62,8 % en la tasa de pares, pero 14 de 24 pasos con plan los redactó el respaldo por reglas. La baja venía sobre todo de eso.
 - **v2:** con la corrección del respaldo, la IA redactó 21 de 24 pasos sin plan y 20 de 24 con plan, y la tasa de pares quedó en 30,1 % frente a 29,7 % (−1,4 %).
 - **Planes de reglas:** en 2 de 3 corridas con plan, el plan de Gemini no fue válido y se usó el de reglas (de ahí el reintento de R4).
@@ -236,7 +236,7 @@ Un plan de la IA con conceptos repetidos entre ítems no se corrige a mano: cuen
 - **Pares repetidos:** el mismo recurso con sus oraciones en otro orden, y medio recurso copiado. En oraciones: la misma oración sin su primera palabra y con sus mitades cambiadas.
 - **Umbral sugerido:** el punto medio entre el p95 de los pares sin repetición y el p5 de los repetidos.
 - **Si se mezclan** (`overlap`), se informa el p95 de los pares sin repetición, y esa métrica no sirve para separar «mismo tema» de «repetido». Es lo que se espera de los pares completos.
-- **Registro:** el umbral elegido y el informe de calibración van en `docs/evidence/GEN-P4/`.
+- **Registro:** el umbral elegido y el informe de calibración van en `docs/evidence/calidad-ia/GEN-P4/`.
   - **Umbrales calibrados** (`calibration-v2.json`): τ = 0,885 para pares y 0,865 para oraciones. Se pasan con `--threshold` y `--sentence-threshold`.
   - **Sin esos parámetros,** el script usa τ = 0,85, y 0,92 en oraciones con embeddings.
   - **No son los umbrales de REV-P3.** El 0,70 de REV-P3 es de otra similitud, la léxica del aviso de Revisión.
@@ -247,7 +247,7 @@ Un plan de la IA con conceptos repetidos entre ítems no se corrige a mano: cuen
 - **Línea base:** sin plan, en el mismo servidor y la misma base, con `GENERATION_IMPLICIT_PLAN=false` (interruptor solo de medición: redacta el cuerpo anterior como antes de GEN-P1; [plan](plan.md#medición-de-p4)).
 - **Con plan:** aprobado sin cambios.
 
-Se registran en `docs/evidence/GEN-P4/` los dos informes (con su fidelidad) y la calibración.
+Se registran en `docs/evidence/calidad-ia/GEN-P4/` los dos informes (con su fidelidad) y la calibración.
 
 **Fidelidad (T027 c).** La meta de P4 pide que el plan no baje la `faithfulness` de 0,90. `measure_duplication.py --faithfulness` la calcula en el mismo informe, en una corrida nueva o con `--recompute` sobre un informe guardado:
 - **Métrica y juez:** la `Faithfulness` de Ragas con el juez de `evaluation/run_ragas.py`: el mismo modelo (`RAGAS_JUDGE_MODEL`, `gemini-3.8-flash` por defecto), temperatura 0 y la misma configuración (180 s por llamada, 5 reintentos). `ResponseRelevancy` no se usa.
@@ -275,7 +275,7 @@ Se registran en `docs/evidence/GEN-P4/` los dos informes (con su fidelidad) y la
    - lo mismo en `aiOnly`, sin los recursos del respaldo: si la baja no se sostiene ahí, viene del respaldo.
 3. **Al final, la tasa de pares,** con su umbral calibrado y sabiendo que mezcla tema y repetición.
 
-**Resultado (v3 recalculada y v4, con Gemini).** Evidencia en `docs/evidence/GEN-P4/`: `v3r-gemini-baseline.json`, `v3r-gemini-plan.json` (la v3 recalculada con las métricas corregidas) y `v4-gemini-plan.json`, comparado con la línea base v3r. Umbrales de `calibration-v2.json`: τ = 0,885 y 0,865 en oraciones. Cinco corridas por modo.
+**Resultado (v3 recalculada y v4, con Gemini).** Evidencia en `docs/evidence/calidad-ia/GEN-P4/`: `v3r-gemini-baseline.json`, `v3r-gemini-plan.json` (la v3 recalculada con las métricas corregidas) y `v4-gemini-plan.json`, comparado con la línea base v3r. Umbrales de `calibration-v2.json`: τ = 0,885 y 0,865 en oraciones. Cinco corridas por modo.
 
 | Métrica | Línea base | Plan v3 | Plan v4 |
 | --- | --- | --- | --- |
@@ -300,7 +300,7 @@ Se registran en `docs/evidence/GEN-P4/` los dos informes (con su fidelidad) y la
 - **Otro modelo:** el backend arrancó con el `LLM_MODEL` por defecto (`gemini-3.8-flash`), no con `gemini-3.5-flash-lite`, el de Render y el de la v1 a la v4.
 - **Mucho respaldo:** con ese modelo, 16 de 40 pasos de la línea base fueron al respaldo por reglas (10 por el límite de 60 s y 6 por lecturas sin respuesta) y, según la salida de la corrida con plan, 19 de 40. Con tanto respaldo, ninguno de los dos modos mide a la IA.
 - **Sin informe con plan:** la corrida con plan terminó, pero no escribió su informe. Se cayó al leer el `--compare`, que todavía no existía. Ya está corregido: los archivos de `--compare` y `--from` se comprueban antes de generar, y el informe se escribe antes de comparar. Ver [plan](plan.md#medición-de-p4), «Sin perder corridas».
-- **Lo que se conserva:** `docs/evidence/GEN-P4/v5-gemini-baseline.json`, solo como evidencia de la fidelidad por tipo sin plan (75 recursos calificados, juez `gemini-3.8-flash`):
+- **Lo que se conserva:** `docs/evidence/calidad-ia/GEN-P4/v5-gemini-baseline.json`, solo como evidencia de la fidelidad por tipo sin plan (75 recursos calificados, juez `gemini-3.8-flash`):
 
 | Tipo | `faithfulness` | Quién redactó |
 | --- | --- | --- |

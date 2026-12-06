@@ -1,6 +1,6 @@
 # QA-17 · Concurrencia y capacidad con Locust
 
-Evidencia de la medición de QA-17 ([spec](../../../specs/005-atributos-calidad/spec.md), [plan](../../../specs/005-atributos-calidad/plan.md#qa-17--concurrencia-y-capacidad-con-locust)): escalones de 10, 25, 50 y 100 docentes simultáneos, 3 minutos cada uno, con `backend/performance/locust/locustfile.py`.
+Evidencia de la medición de QA-17 ([spec](../../../../specs/005-atributos-calidad/spec.md), [plan](../../../../specs/005-atributos-calidad/plan.md#qa-17--concurrencia-y-capacidad-con-locust)): escalones de 10, 25, 50 y 100 docentes simultáneos, 3 minutos cada uno, con `backend/performance/locust/locustfile.py`.
 
 ## Entorno
 
@@ -29,13 +29,13 @@ unset LLM_API_KEY
 Terminal 2, desde la raíz del repositorio:
 
 ```bash
-mkdir -p docs/evidence/QA-17
+mkdir -p docs/evidence/carga-y-concurrencia/QA-17
 for users in 10 25 50 100; do
-  ( while true; do date -u +%FT%TZ; docker stats --no-stream; sleep 30; done ) > docs/evidence/QA-17/docker-stats-${users}u.txt &
+  ( while true; do date -u +%FT%TZ; docker stats --no-stream; sleep 30; done ) > docs/evidence/carga-y-concurrencia/QA-17/docker-stats-${users}u.txt &
   STATS=$!
   backend/.venv/bin/locust -f backend/performance/locust/locustfile.py --host http://127.0.0.1:8000 \
     --headless -u ${users} -r 5 -t 3m \
-    --html docs/evidence/QA-17/${users}u.html --csv docs/evidence/QA-17/${users}u
+    --html docs/evidence/carga-y-concurrencia/QA-17/${users}u.html --csv docs/evidence/carga-y-concurrencia/QA-17/${users}u
   kill $STATS
 done
 ```

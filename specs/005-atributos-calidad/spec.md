@@ -203,7 +203,7 @@ Hallazgos del Sprint 1 que motivan cada meta:
 | Entorno | GitHub (Plataforma_Docente_backend y Plataforma_Docente_frontend) |
 | Artefacto | Ramas remotas y la opción «Automatically delete head branches» de cada repositorio |
 | Respuesta | Solo quedan `main` y las ramas con PR abierto; las ramas de los PR fusionados se borran solas desde ahora |
-| Medida | 0 ramas remotas ya integradas en `main`, sin contar `main` ni la referencia simbólica `origin/HEAD` (comprobado con `git branch -r --merged origin/main`); «Automatically delete head branches» activado en ambos repositorios; PR #39 del backend cerrado sin fusionar; PR #19 del frontend cerrado, con sus cambios incorporados en `main` mediante el PR #20. Evidencia en `docs/evidence/QA-13/`. |
+| Medida | 0 ramas remotas ya integradas en `main`, sin contar `main` ni la referencia simbólica `origin/HEAD` (comprobado con `git branch -r --merged origin/main`); «Automatically delete head branches» activado en ambos repositorios; PR #39 del backend cerrado sin fusionar; PR #19 del frontend cerrado, con sus cambios incorporados en `main` mediante el PR #20. Evidencia en `docs/evidence/despliegue-y-mantenibilidad/QA-13/`. |
 
 ---
 

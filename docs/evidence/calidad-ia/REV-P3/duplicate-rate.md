@@ -79,5 +79,5 @@ El cálculo se ejecuta estrictamente por unidad curricular (tal como opera el en
 Para ejecutar y reproducir las cifras reales reportadas en este documento, ejecute en PowerShell:
 
 ```powershell
-python docs/evidence/REV-P3/calculate_duplicate_rate.py
+python docs/evidence/calidad-ia/REV-P3/calculate_duplicate_rate.py
 ```

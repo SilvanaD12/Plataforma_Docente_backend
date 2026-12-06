@@ -1,6 +1,6 @@
 # QA-06 · Tiempos de respuesta y límite de Gemini
 
-Evidencia de QA-06 ([plan](../../../specs/005-atributos-calidad/plan.md#qa-06--tiempos-de-respuesta-y-límite-de-gemini), [tareas](../../../specs/005-atributos-calidad/tasks.md)): tiempo de respuesta al crear pedidos de generación en paralelo y tiempo límite de cada llamada a Gemini.
+Evidencia de QA-06 ([plan](../../../../specs/005-atributos-calidad/plan.md#qa-06--tiempos-de-respuesta-y-límite-de-gemini), [tareas](../../../../specs/005-atributos-calidad/tasks.md)): tiempo de respuesta al crear pedidos de generación en paralelo y tiempo límite de cada llamada a Gemini.
 
 ## Qué mide
 
@@ -32,7 +32,7 @@ unset LLM_API_KEY
 export DATABASE_URL='postgres://platform5e:cambiar-en-local@localhost:5433/platform5e?sslmode=disable'
 export LLM_PROVIDER=rules EMBEDDINGS_ENABLED=false MEDIA_GENERATION_ENABLED=false TOPIC_SEARCH_ENABLED=false
 .venv/bin/python -m uvicorn platform5e.main:create_application --factory --app-dir src --host 127.0.0.1 --port 8000 \
-  > ../docs/evidence/QA-06/server.log 2>&1
+  > ../docs/evidence/carga-y-concurrencia/QA-06/server.log 2>&1
 ```
 
 **Terminal 2: medición y pruebas del tiempo límite**, con el servidor de la terminal 1 en marcha. La contraseña de las cuentas de prueba se pide al pegar el bloque: no se muestra ni queda en el historial.
@@ -48,11 +48,11 @@ echo
 export EVAL_PASSWORD
 
 .venv/bin/python scripts/measure_generation_load.py --api http://127.0.0.1:8000 --teachers 5 \
-  | tee "../docs/evidence/QA-06/run-${FECHA}.log"
+  | tee "../docs/evidence/carga-y-concurrencia/QA-06/run-${FECHA}.log"
 
 # El script nombra el JSON con su propia hora (evaluation/results/load-rules-AAAAMMDDTHHMMSSZ.json):
 # se copia el más reciente.
-cp "$(ls -t evaluation/results/load-rules-*.json | head -n 1)" ../docs/evidence/QA-06/
+cp "$(ls -t evaluation/results/load-rules-*.json | head -n 1)" ../docs/evidence/carga-y-concurrencia/QA-06/
 
 # Pruebas del tiempo límite (parte A)
 .venv/bin/python -m pytest tests/unit/test_llm_call_deadline.py \

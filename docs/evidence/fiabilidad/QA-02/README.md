@@ -1,6 +1,6 @@
 # QA-02 · Diagnóstico de dependencias (`GET /health/dependencies`)
 
-Evidencia de ejecución de QA-02 ([escenario](../../../specs/005-atributos-calidad/spec.md#qa-02--fiabilidad--diagnóstico-de-dependencias-en-028), [plan](../../../specs/005-atributos-calidad/plan.md#qa-02--diagnóstico-de-dependencias-get-healthdependencies), [tareas](../../../specs/005-atributos-calidad/tasks.md)). Responsable: Juan.
+Evidencia de ejecución de QA-02 ([escenario](../../../../specs/005-atributos-calidad/spec.md#qa-02--fiabilidad--diagnóstico-de-dependencias-en-028), [plan](../../../../specs/005-atributos-calidad/plan.md#qa-02--diagnóstico-de-dependencias-get-healthdependencies), [tareas](../../../../specs/005-atributos-calidad/tasks.md)). Responsable: Juan.
 
 ## Qué mide
 
@@ -74,7 +74,7 @@ Salida: [`produccion-health-dependencies.txt`](produccion-health-dependencies.tx
 | `gemini` | `up` | 472,3 ms | metadatos del modelo obtenidos |
 | `wikipedia` | `up` | 515,1 ms | consulta de información del sitio exitosa |
 
-Estado general `ok`, HTTP 200, `checkedAt` 2026-12-05T22:03:27 UTC. La petición completa tardó 53,15 s, aunque cada sonda tardó menos de 0,6 s. La diferencia coincide con el arranque del plan gratuito de Render, que apaga el servicio tras un período sin uso. El 04/12/2026 la misma consulta también salió `ok` con las tres en `up` ([`../QA-04/README.md`](../QA-04/README.md)).
+Estado general `ok`, HTTP 200, `checkedAt` 2026-12-05T22:03:27 UTC. La petición completa tardó 53,15 s, aunque cada sonda tardó menos de 0,6 s. La diferencia coincide con el arranque del plan gratuito de Render, que apaga el servicio tras un período sin uso. El 04/12/2026 la misma consulta también salió `ok` con las tres en `up` ([`../../despliegue-y-mantenibilidad/QA-04/README.md`](../../despliegue-y-mantenibilidad/QA-04/README.md)).
 
 ## Conclusión
 

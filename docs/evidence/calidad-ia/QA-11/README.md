@@ -1,6 +1,6 @@
 # QA-11 · Verificación frase por frase de guiones de audio
 
-Evidencia de ejecución de QA-11 ([escenario](../../../specs/005-atributos-calidad/spec.md#qa-11-opcional--adecuación-funcional--verificación-frase-por-frase-de-guiones-de-audio), [plan](../../../specs/005-atributos-calidad/plan.md#qa-11-opcional--verificación-frase-por-frase-de-guiones-de-audio)). Responsable: Juan. Integrado con el PR #55 del backend.
+Evidencia de ejecución de QA-11 ([escenario](../../../../specs/005-atributos-calidad/spec.md#qa-11-opcional--adecuación-funcional--verificación-frase-por-frase-de-guiones-de-audio), [plan](../../../../specs/005-atributos-calidad/plan.md#qa-11-opcional--verificación-frase-por-frase-de-guiones-de-audio)). Responsable: Juan. Integrado con el PR #55 del backend.
 
 ## Qué mide
 

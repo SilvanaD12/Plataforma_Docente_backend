@@ -82,7 +82,7 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 | 7. Gemini (opcional) | `collect_samples.py` y `run_ragas.py` con C-01 a C-06, `LLM_TEMPERATURE=0`. Ver [Estados de la celda 7](#estados-de-la-celda-7) | **Sí** | 15–25 min |
 | 8. Resultados | `resumen.md` y el ZIP de la carpeta de esta ejecución | No | < 5 s |
 
-**Resultado esperado de las celdas 2 a 6** (verificación local del 03/12/2026, en [`docs/evidence/GEN-P4/colab-validacion-local.txt`](../docs/evidence/GEN-P4/colab-validacion-local.txt)):
+**Resultado esperado de las celdas 2 a 6** (verificación local del 03/12/2026, en [`docs/evidence/calidad-ia/GEN-P4/colab-validacion-local.txt`](../docs/evidence/calidad-ia/GEN-P4/colab-validacion-local.txt)):
 
 - **Celda 2:** todas las pruebas pasan.
 - **Celda 3:** pasan las 24 pruebas de QA-05.
