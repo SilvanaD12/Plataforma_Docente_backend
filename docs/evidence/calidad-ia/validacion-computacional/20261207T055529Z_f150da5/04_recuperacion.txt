@@ -1,0 +1,16 @@
+Modelo OSI.txt: 28 fragmentos
+Protocolo de datagramas de usuario.txt: 8 fragmentos
+bases_datos_relacionales.txt: 8 fragmentos
+direccionamiento_ip_enrutamiento.pptx: 7 fragmentos
+guia_laboratorio_wireshark.docx.pdf: 6 fragmentos
+protocolos_tcp_udp.pdf: 8 fragmentos
+
+caso | fragmentos_en_unidad | recuperados | del_distractor | del_documento_fuente | documento_fuente                      
+-----+----------------------+-------------+----------------+----------------------+---------------------------------------
+C-01 | 65                   | 8           | 0              | 6                    | Modelo OSI.txt                        
+C-02 | 65                   | 8           | 0              | 2                    | Protocolo de datagramas de usuario.txt
+C-03 | 65                   | 8           | 0              | 1                    | protocolos_tcp_udp.pdf                
+C-04 | 65                   | 8           | 0              | 1                    | direccionamiento_ip_enrutamiento.pptx 
+C-05 | 65                   | 8           | 0              | 1                    | guia_laboratorio_wireshark.docx.pdf   
+
+ {'estado': 'cumple', 'detalle': '0 fragmentos del distractor en 40 recuperados; documento fuente presente en 5 de 5 casos'}

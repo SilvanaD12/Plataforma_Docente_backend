@@ -1,0 +1,20 @@
+No hay GITHUB_TOKEN en los Secrets de Colab: sube un ZIP del repositorio.
+Saving Plataforma_Docente_backend-f150da526d46461ad5e131b0566923cfeb99d602.zip to Plataforma_Docente_backend-f150da526d46461ad5e131b0566923cfeb99d602.zip
+Origen: ZIP subido
+Commit: f150da526d46461ad5e131b0566923cfeb99d602 (verificado)
+Carpeta de evidencia: /content/evidencia/20261207T055529Z_f150da5
+
+[código de salida 0 · 10.4 s · salida completa en 01_pip_install.txt]
+python       3.13.16
+sistema      Linux-6.6.159+-x86_64-with-glibc2.39
+platform5e   0.2.0
+fastapi      0.141.1
+pydantic     2.14.4
+sqlalchemy   2.1.9
+httpx        0.28.1
+uvicorn      0.54.0
+pytest       8.4.2
+numpy        2.4.6
+scipy        1.16.3
+pypdf        7.3.0
+python-pptx  1.0.2

@@ -1,0 +1,20 @@
+........................................................................ [ 51%]
+.................................................F.................      [100%]
+=================================== FAILURES ===================================
+_____________________ test_versioned_openapi_is_up_to_date _____________________
+
+    def test_versioned_openapi_is_up_to_date():
+        """Si falla: desde backend/, `python scripts/export_openapi.py` y subir docs/api/openapi.json."""
+>       assert json.loads(VERSIONED_SPEC.read_text(encoding="utf-8")) == json.loads(json.dumps(SPEC))
+E       AssertionError: assert {'components'...}}, ...}, ...} == {'components'...}}, ...}, ...}
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'components': {'schemas': {'ApproveGenerationPlan': {'additionalProperties': False, 'properties': {'expectedVersion':...api/v1/sessions (or POST /api/v1/accounts). In Authorize paste only the token.', 'scheme': 'bearer', 'type': 'http'}}}} != {'components': {'schemas': {'ApproveGenerationPlan': {'additionalProperties': False, 'properties': {'expectedVersion':...api/v1/sessions (or POST /api/v1/accounts). In Authorize paste only the token.', 'scheme': 'bearer', 'type': 'http'}}}}
+E         Use -v to get more diff
+
+tests/integration/test_openapi_documentation.py:81: AssertionError
+- generated xml file: /content/evidencia/20261207T055529Z_f150da5/02_junit_integration.xml -
+=========================== short test summary info ============================
+FAILED tests/integration/test_openapi_documentation.py::test_versioned_openapi_is_up_to_date
+1 failed, 138 passed in 15.47s

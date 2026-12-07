@@ -1,0 +1,32 @@
+grupo    | informe                  | pedido | oraciones | casi_repetidas_entre_tipos | porcentaje | porcentaje_guardado
+---------+--------------------------+--------+-----------+----------------------------+------------+--------------------
+sin plan | v3r-gemini-baseline.json | 1      | 58        | 19                         | 32.76      | 32.76              
+sin plan | v3r-gemini-baseline.json | 2      | 57        | 21                         | 36.84      | 36.84              
+sin plan | v3r-gemini-baseline.json | 3      | 50        | 18                         | 36.0       | 36.0               
+sin plan | v3r-gemini-baseline.json | 4      | 50        | 13                         | 26.0       | 26.0               
+sin plan | v3r-gemini-baseline.json | 5      | 44        | 13                         | 29.55      | 29.55              
+con plan | v3r-gemini-plan.json     | 1      | 47        | 6                          | 12.77      | 12.77              
+con plan | v3r-gemini-plan.json     | 2      | 57        | 17                         | 29.82      | 29.82              
+con plan | v3r-gemini-plan.json     | 3      | 46        | 2                          | 4.35       | 4.35               
+con plan | v3r-gemini-plan.json     | 4      | 49        | 18                         | 36.73      | 36.73              
+con plan | v3r-gemini-plan.json     | 5      | 56        | 11                         | 19.64      | 19.64              
+con plan | v4-gemini-plan.json      | 1      | 51        | 16                         | 31.37      | 31.37              
+con plan | v4-gemini-plan.json      | 2      | 48        | 4                          | 8.33       | 8.33               
+con plan | v4-gemini-plan.json      | 3      | 63        | 14                         | 22.22      | 22.22              
+con plan | v4-gemini-plan.json      | 4      | 62        | 11                         | 17.74      | 17.74              
+con plan | v4-gemini-plan.json      | 5      | 51        | 13                         | 25.49      | 25.49              
+
+Recalculado frente a lo guardado en cada informe: coincide en todos los pedidos
+sin plan: 5 pedidos · agregado 32.4 % (84/259) · media por pedido 32.2 %
+con plan: 10 pedidos · agregado 21.1 % (112/530) · media por pedido 20.8 %
+
+n_sin_plan | n_con_plan | U    | p_unilateral | p_bilateral | r_biserial_por_rangos | z      | r_z_raiz_N
+-----------+------------+------+--------------+-------------+-----------------------+--------+-----------
+5          | 10         | 42.0 | 0.02         | 0.04        | 0.68                  | 2.0821 | 0.5376    
+
+Comparación con lo esperado (U = 42, p = 0,020, r = 0,68):
+  U = 42 → coincide
+  p unilateral = 0.0200 → coincide
+  r biserial por rangos = 0.6800 → coincide (con r = z/√N sería 0.5376)
+
+ {'estado': 'reproduce', 'detalle': 'U = 42, p unilateral = 0.020, p bilateral = 0.040, r biserial = 0.68 (z/√N = 0.54)'}

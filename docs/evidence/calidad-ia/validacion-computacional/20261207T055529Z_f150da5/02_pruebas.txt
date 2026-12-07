@@ -1,0 +1,33 @@
+
+### unitarias: pytest tests/unit
+......................                                                   [100%]
+- generated xml file: /content/evidencia/20261207T055529Z_f150da5/02_junit_unit.xml -
+1461 passed, 1 skipped in 46.32s
+[código de salida 0 · 51.2 s · salida completa en 02_pytest_unit.txt]
+
+### integración: pytest tests/integration
+=========================== short test summary info ============================
+FAILED tests/integration/test_openapi_documentation.py::test_versioned_openapi_is_up_to_date
+1 failed, 138 passed in 15.47s
+[código de salida 1 · 17.2 s · salida completa en 02_pytest_integration.txt]
+
+### arquitectura: pytest tests/architecture
+..........................................................               [100%]
+- generated xml file: /content/evidencia/20261207T055529Z_f150da5/02_junit_architecture.xml -
+346 passed in 2.56s
+[código de salida 0 · 4.0 s · salida completa en 02_pytest_architecture.txt]
+
+### e2e (SQLite): pytest tests/e2e
+................................................                         [100%]
+- generated xml file: /content/evidencia/20261207T055529Z_f150da5/02_junit_e2e.xml -
+120 passed in 313.88s (0:05:13)
+[código de salida 0 · 315.9 s · salida completa en 02_pytest_e2e.txt]
+
+suite        | pruebas | aprobadas | fallidas | omitidas | segundos | código
+-------------+---------+-----------+----------+----------+----------+-------
+unitarias    | 1462    | 1461      | 0        | 1        | 46.3     | 0     
+integración  | 139     | 138       | 1        | 0        | 15.5     | 1     
+arquitectura | 346     | 346       | 0        | 0        | 2.6      | 0     
+e2e (SQLite) | 120     | 120       | 0        | 0        | 313.9    | 0     
+
+ {'estado': 'NO cumple', 'detalle': '2065 aprobadas, 1 fallidas, 1 omitidas'}
