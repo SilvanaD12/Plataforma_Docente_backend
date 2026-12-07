@@ -90,6 +90,8 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 - **Celda 5:** p95 de creación del plan muy por debajo de 1 s.
 - **Celda 6:** U = 42, p unilateral = 0,020 y r = 0,68 (correlación biserial por rangos; con r = z/√N da 0,54).
 
+**Celda 2 y el paquete `tests`.** Colab trae instalada una librería con un paquete regular llamado `tests`. Si `backend/tests/` fuera un paquete de espacio de nombres (sin `__init__.py`), Python resolvería `tests` a esa librería y la recolección fallaría con «No module named 'tests.unit'» o «'tests.support'». Por eso el repositorio define `tests/` y `tests/support/` como paquetes regulares.
+
 ### Estados de la celda 7
 
 La celda 7 separa «la evaluación terminó» de «se alcanzó la meta».

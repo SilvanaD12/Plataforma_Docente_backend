@@ -7,6 +7,7 @@ dobles. El planificador es el de reglas: sin red.
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import count
 
 import pytest
 from sqlalchemy import create_engine
@@ -40,7 +41,8 @@ from platform5e.infrastructure.persistence.repositories.sqlalchemy_generation_pl
 from tests.support.generation_fakes import FakeEvidence, FakeMembership
 
 CATALOG = StaticResourceCatalogAdapter()
-TIMES = iter(f"2026-11-22T10:{minute:02d}:00.000000+00:00" for minute in range(60))
+# Un instante creciente por llamada y sin fin: los módulos que importan `clock` comparten este iterador.
+TIMES = (f"2026-11-22T{10 + n // 60:02d}:{n % 60:02d}:00.000000+00:00" for n in count())
 
 
 def clock() -> str:
