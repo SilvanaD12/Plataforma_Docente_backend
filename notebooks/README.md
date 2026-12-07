@@ -92,6 +92,10 @@ Tiempos medidos en local (Apple M1). En Colab suelen ser algo mayores.
 
 **Celda 2 y el paquete `tests`.** Colab trae instalada una librería con un paquete regular llamado `tests`. Si `backend/tests/` fuera un paquete de espacio de nombres (sin `__init__.py`), Python resolvería `tests` a esa librería y la recolección fallaría con «No module named 'tests.unit'» o «'tests.support'». Por eso el repositorio define `tests/` y `tests/support/` como paquetes regulares.
 
+**Versiones de Colab.** Colab trae paquetes preinstalados en versiones viejas (por ejemplo, FastAPI), y `pip install -e` no los actualiza si ya cumplen el mínimo de `pyproject.toml`. Por eso la celda 1 instala con `--upgrade --upgrade-strategy eager`, para tener las mismas versiones que el CI en un entorno nuevo; si no, `test_versioned_openapi_is_up_to_date` falla porque el `openapi.json` generado no coincide con el guardado.
+
+**Una prueba omitida es esperada.** Sin la celda 7 no está instalado `langchain_openai`, así que se omite `tests/unit/test_run_ragas.py::test_the_judge_embeddings_send_raw_text_to_the_gemini_endpoint`. Las omitidas no cuentan como fallidas: la celda 2 sigue en «cumple».
+
 ### Estados de la celda 7
 
 La celda 7 separa «la evaluación terminó» de «se alcanzó la meta».
