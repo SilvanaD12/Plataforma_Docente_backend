@@ -1,0 +1,5 @@
+suite,pruebas,aprobadas,fallidas,omitidas,segundos,código
+unitarias,1462,1461,0,1,46.3,0
+integración,139,138,1,0,15.5,1
+arquitectura,346,346,0,0,2.6,0
+e2e (SQLite),120,120,0,0,313.9,0

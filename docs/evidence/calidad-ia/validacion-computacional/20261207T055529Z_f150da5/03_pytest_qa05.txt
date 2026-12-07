@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /content/repo_zip/Plataforma_Docente_backend-f150da526d46461ad5e131b0566923cfeb99d602/backend
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, cov-7.1.0, langsmith-0.16.1, anyio-4.16.0, typeguard-4.6.1, platformdirs-4.14.8
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 24 items
+
+tests/unit/test_topic_coverage.py::test_topic_terms_drop_stopwords_style_and_framing_words_and_remove_accents PASSED [  4%]
+tests/unit/test_topic_coverage.py::test_style_only_instructions_have_no_topic PASSED [  8%]
+tests/unit/test_topic_coverage.py::test_topic_phrases_join_terms_side_by_side_or_with_de PASSED [ 12%]
+tests/unit/test_topic_coverage.py::test_coverage_counts_singular_and_plural_and_ignores_accents PASSED [ 16%]
+tests/unit/test_topic_coverage.py::test_a_phrase_found_in_the_evidence_accepts_low_coverage PASSED [ 20%]
+tests/unit/test_topic_coverage.py::test_low_coverage_without_any_phrase_is_rejected_and_names_what_is_missing PASSED [ 25%]
+tests/unit/test_topic_coverage.py::test_without_instructions_or_with_one_term_nothing_is_checked PASSED [ 29%]
+tests/unit/test_topic_coverage.py::test_a_threshold_of_zero_turns_the_check_off PASSED [ 33%]
+tests/unit/test_topic_coverage.py::test_the_missing_terms_keep_the_teacher_spelling PASSED [ 37%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[-0.5] PASSED [ 41%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[0.7-0.7] PASSED [ 45%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[0-0.0] PASSED [ 50%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[1-1.0] PASSED [ 54%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[-1-0.5] PASSED [ 58%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[1.5-0.5] PASSED [ 62%]
+tests/unit/test_topic_coverage.py::test_the_threshold_setting[mucho-0.5] PASSED [ 66%]
+tests/unit/test_topic_coverage.py::test_c06_is_rejected_before_drafting_with_the_reason PASSED [ 70%]
+tests/unit/test_topic_coverage.py::test_c01_still_generates_with_the_same_corpus PASSED [ 75%]
+tests/unit/test_topic_coverage.py::test_a_sequence_shares_one_retrieval_and_one_decision PASSED [ 79%]
+tests/unit/test_topic_coverage.py::test_without_a_topic_the_request_is_never_rejected_by_this_check[] PASSED [ 83%]
+tests/unit/test_topic_coverage.py::test_without_a_topic_the_request_is_never_rejected_by_this_check[Usa ejemplos breves y un lenguaje sencillo para los estudiantes.] PASSED [ 87%]
+tests/unit/test_topic_coverage.py::test_the_check_can_be_turned_off PASSED [ 91%]
+tests/unit/test_topic_coverage.py::test_regeneration_from_review_applies_the_same_check PASSED [ 95%]
+tests/e2e/test_collect_samples.py::test_t067_cases_with_the_topic_check_reject_c06_and_keep_c01_to_c05 PASSED [100%]
+
+- generated xml file: /content/evidencia/20261207T055529Z_f150da5/03_junit_qa05.xml -
+============================== 24 passed in 9.27s ==============================

@@ -1,0 +1,4 @@
+AVISO: esta celda consume créditos de la API de Gemini.
+No hay GEMINI_API_KEY en los Secrets de Colab: se omite la evaluación con Gemini.
+
+ {'estado': 'omitida', 'detalle': 'sin GEMINI_API_KEY'}

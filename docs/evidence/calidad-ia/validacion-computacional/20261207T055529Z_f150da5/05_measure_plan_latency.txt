@@ -1,0 +1,27 @@
+Generador: Generador por reglas (sin IA) · unidad unidad-57439074-ce90-4171-87a7-de72b96e1eef · 20 planes
+  plan 1/20: 201 · 225 ms · rules
+  plan 2/20: 201 · 206 ms · rules
+  plan 3/20: 201 · 205 ms · rules
+  plan 4/20: 201 · 201 ms · rules
+  plan 5/20: 201 · 200 ms · rules
+  plan 6/20: 201 · 201 ms · rules
+  plan 7/20: 201 · 212 ms · rules
+  plan 8/20: 201 · 202 ms · rules
+  plan 9/20: 201 · 204 ms · rules
+  plan 10/20: 201 · 202 ms · rules
+  plan 11/20: 201 · 199 ms · rules
+  plan 12/20: 201 · 216 ms · rules
+  plan 13/20: 201 · 201 ms · rules
+  plan 14/20: 201 · 202 ms · rules
+  plan 15/20: 201 · 204 ms · rules
+  plan 16/20: 201 · 198 ms · rules
+  plan 17/20: 201 · 214 ms · rules
+  plan 18/20: 201 · 201 ms · rules
+  plan 19/20: 201 · 198 ms · rules
+  plan 20/20: 201 · 418 ms · rules
+
+Planes: 20 de 20 creados (0 fallaron, 0 con problemas de validación).
+Tiempo de POST /generation-plans: p50 202.1 ms · p95 234.8 ms · máximo 418.0 ms.
+Planificador: reglas 20 · IA 0 (respaldo 0, intentos —).
+Meta de V9 con reglas (p95 < 1000 ms): cumple.
+Datos: /content/evidencia/20261207T055529Z_f150da5/05_plan_latency.json
