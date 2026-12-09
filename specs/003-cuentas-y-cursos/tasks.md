@@ -22,5 +22,5 @@
 
 ## Retiro de unidades y resultados
 
-- [ ] T013 [BE] Permitir retiros sin vínculos, comprobar las dependencias en el guardado y verificar el contrato HTTP 409. Caso CC-C12.
-- [ ] T014 [FE] Agregar «Quitar» a unidades y resultados guardados y mostrar los vínculos reportados por el backend. Caso CC-C12.
+- [x] T013 [BE] Permitir retiros sin vínculos, comprobar las dependencias en el guardado y verificar el contrato HTTP 409. Caso CC-C12. [PR #85 del backend](https://github.com/SilvanaD12/Plataforma_Docente_backend/pull/85).
+- [x] T014 [FE] Agregar «Quitar» a unidades y resultados guardados y mostrar los vínculos reportados por el backend. Caso CC-C12. [PR #39 del frontend](https://github.com/SilvanaD12/Plataforma_Docente_frontend/pull/39).
