@@ -40,10 +40,26 @@ for users in 10 25 50 100; do
 done
 ```
 
+## Qué hace el script
+
+`backend/performance/locust/locustfile.py` simula docentes que usan la plataforma al mismo tiempo. Cada usuario virtual de Locust es un docente:
+
+1. **Preparación (una vez, al entrar).** Crea su cuenta con un correo único (`POST /api/v1/accounts`), inicia sesión (`POST /api/v1/sessions`), crea un curso con una unidad (`POST /api/v1/courses`), sube el material `evaluation/corpus/protocols.txt` (`POST /api/v1/documents`) y lo procesa (`POST /api/v1/documents/[id]/process`). Sin material procesado no se puede generar.
+2. **Uso sostenido (se repite hasta el final del escalón).** Elige una de tres tareas con pesos 3, 3 y 1, y espera entre 1 y 3 s antes de la siguiente, como un docente real:
+   - listar sus cursos (`GET /api/v1/courses`);
+   - buscar evidencia en su material (`GET /api/v1/documents/search`);
+   - generar un recurso (`POST /api/v1/generation-requests`) y consultar el pedido cada 1 s (`GET /api/v1/generation-requests/[id]`) hasta que termine.
+3. **Límites del negocio.** Cada docente espera su pedido antes de crear otro, así que nunca tiene más de uno activo (el límite es 2). Un 429 por pedidos activos se cuenta aparte y no como error.
+
+Cada escalón (`-u 10`, `25`, `50` y `100`) sube 5 usuarios por segundo (`-r 5`) y dura 3 minutos (`-t 3m`). `--headless` corre sin interfaz web y `--html` y `--csv` guardan el informe y las estadísticas.
+
+Esta corrida es del 18/11/2026, antes de T021. Desde T021 el servidor exige un plan aprobado, y el script actual crea y aprueba el plan antes de cada pedido (`POST /api/v1/generation-plans` y `/approve`). Esas filas se informan aparte y no cambian las 4 rutas que se cuentan abajo.
+
 ## Archivos
 
 - `<N>u.html`: informe de Locust del escalón de N usuarios.
 - `<N>u_stats.csv`, `<N>u_stats_history.csv`, `<N>u_failures.csv` y `<N>u_exceptions.csv`: estadísticas de Locust. Los archivos de fallos y de excepciones están vacíos en los cuatro escalones.
+- `graficos/`: gráficos de abajo, generados con [`../graficos.py`](../graficos.py) a partir de los CSV y de `docker stats`.
 - `docker-stats-<N>u.txt`: `docker stats --no-stream` cada 30 s durante el escalón (6 muestras). La otra base que aparece, `plataforma-5e-taller-integrador-db-1`, es de otro proyecto del mismo equipo: no se usa.
 
 ## Qué se cuenta
@@ -78,6 +94,33 @@ El máximo de 796 ms con 100 usuarios es de un `POST /api/v1/generation-requests
 - **PCa-2-G, capacidad de acceso de usuarios.** Mayor número de usuarios con p95 < 1 s y errores < 1 % entre los escalones medidos: **≥ 100 usuarios** (no se alcanzó el límite; el punto de quiebre lo busca QA-18).
 - **PTb-1-G, tiempo medio de respuesta.** Media de las 4 rutas reales con 100 usuarios, ponderada por peticiones: **17,8 ms**. En los otros escalones: 21,2 ms (10), 18,2 ms (25) y 17,0 ms (50).
 - **PTb-5-G, rendimiento medio.** Peticiones por segundo de las rutas reales: **5,2 / 13,0 / 25,8 / 50,2** con 10, 25, 50 y 100 usuarios. Crece en proporción al número de usuarios, porque cada usuario espera entre 1 y 3 s entre tareas.
+
+## Gráficos
+
+**Resumen por escalón.** p95 más alto de las 4 rutas reales y peticiones por segundo.
+
+![Resumen de QA-17](graficos/qa17-resumen.png)
+
+**p95 de cada ruta.** El `POST` del pedido es la ruta más lenta en todos los escalones, y aun así queda bajo 80 ms.
+
+![p95 por ruta](graficos/qa17-p95-por-ruta.png)
+
+**Evolución de cada escalón.** Usuarios activos, peticiones por segundo de todas las filas (incluida la preparación) y fallos por segundo, a lo largo de los 3 minutos. El pico del inicio es la preparación de los usuarios (cuenta, curso y material).
+
+![Evolución por escalón](graficos/qa17-evolucion.png)
+
+**Base de datos.** CPU y memoria de `backend-db-1` cada 30 s, tomadas de `docker stats`.
+
+![CPU y memoria de la base](graficos/qa17-base-de-datos.png)
+
+## Qué significan los resultados
+
+- **El servidor no se saturó con 100 docentes.** El p95 de las 4 rutas se mantuvo entre 53 y 77 ms en los cuatro escalones: no crece con los usuarios. Si el servidor estuviera al límite, los tiempos subirían y aparecerían errores; no pasó ninguna de las dos cosas (0 errores en 16 909 peticiones).
+- **El rendimiento crece en proporción a los usuarios.** Las peticiones por segundo se duplican cuando se duplican los usuarios (5,2 → 13,0 → 25,8 → 50,2). Cada docente espera en promedio 2 s entre tareas, así que el rendimiento es cerca de la mitad del número de usuarios: lo limita el comportamiento simulado, no el servidor. Una curva que se aplana sería la señal de saturación.
+- **El `POST` del pedido es el más lento, pero es rápido.** Guarda el pedido y sus pasos en la base y lo encola; la generación ocurre después, en segundo plano. Por eso responde en menos de 80 ms aunque el pedido tarde alrededor de 1 s en terminar.
+- **La base de datos tiene margen.** Su CPU no pasó de 14,5 % y su memoria subió de 44 a 56 MiB con 100 usuarios.
+- **El valor de 796 ms es aislado.** Es un solo `POST` entre 1105 con 100 usuarios; el p99 de esa ruta fue 150 ms.
+- **Cumple la meta.** p95 < 1 s y errores < 1 % en todos los escalones, así que la capacidad medida es de al menos 100 docentes simultáneos. Dónde se rompe el sistema lo mide la prueba de estrés (QA-18).
 
 ## Límites
 
