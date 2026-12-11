@@ -1,0 +1,69 @@
+QA-12 - comprobaciones públicas sin autenticación
+UTC: 2026-12-11T20:43:55.873018+00:00
+Entorno: Linux, curl y Python 3, desde una conexión externa con proxy de salida.
+Se conservan los estados, Location y CORS de las respuestas, así como las respuestas DNS y el resultado de inspeccionar el bundle. No se imprimen cabeceras ni credenciales de sesión.
+Las líneas HTTP 200 OK previas a una respuesta HTTPS pueden corresponder a CONNECT del proxy; el resultado de la solicitud es la última línea HTTP.
+
+$ curl -fsS --max-time 12 'https://dns.google/resolve?name=plataformadocente.tech&type=A'
+{"Status": 0, "Answer": [{"name": "plataformadocente.tech.", "type": 1, "TTL": 14400, "data": "216.198.79.1"}]}
+
+$ curl -fsS --max-time 12 'https://dns.google/resolve?name=www.plataformadocente.tech&type=CNAME'
+{"Status": 0, "Answer": [{"name": "www.plataformadocente.tech.", "type": 5, "TTL": 14400, "data": "57ee545a411b118f.vercel-dns-017.com."}]}
+
+$ curl -fsS --max-time 12 'https://dns.google/resolve?name=api.plataformadocente.tech&type=CNAME'
+{"Status": 0, "Answer": [{"name": "api.plataformadocente.tech.", "type": 5, "TTL": 14400, "data": "plataforma-docente-api.onrender.com."}]}
+
+$ curl -sS --max-time 15 -D - -o /dev/null http://plataformadocente.tech
+HTTP/1.1 308 Permanent Redirect
+location: https://plataformadocente.tech/
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://plataformadocente.tech/login
+HTTP/1.1 200 OK
+HTTP/2 200
+access-control-allow-origin: *
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://www.plataformadocente.tech
+HTTP/1.1 200 OK
+HTTP/2 308
+location: https://plataformadocente.tech/
+
+$ curl -sS --max-time 15 -D - -o /dev/null http://api.plataformadocente.tech/health
+HTTP/1.1 301 Moved Permanently
+location: https://api.plataformadocente.tech/health
+
+$ curl -sS --max-time 15 -D - -o - https://api.plataformadocente.tech/health
+HTTP/1.1 200 OK
+HTTP/2 200
+{"status":"ok"}
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://plataforma-docente-frontend.vercel.app
+HTTP/1.1 200 OK
+HTTP/2 308
+location: https://plataformadocente.dev/
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://api.plataformadocente.tech/api/v1/courses -X OPTIONS -H 'Origin: https://plataformadocente.tech' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+HTTP/1.1 200 OK
+HTTP/2 200
+access-control-allow-origin: https://plataformadocente.tech
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://api.plataformadocente.tech/api/v1/courses -X OPTIONS -H 'Origin: https://www.plataformadocente.tech' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+HTTP/1.1 200 OK
+HTTP/2 200
+access-control-allow-origin: https://www.plataformadocente.tech
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://api.plataformadocente.tech/api/v1/courses -X OPTIONS -H 'Origin: https://plataformadocente.dev' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+HTTP/1.1 200 OK
+HTTP/2 200
+access-control-allow-origin: https://plataformadocente.dev
+
+$ curl -sS --max-time 15 -D - -o /dev/null https://api.plataformadocente.tech/api/v1/courses -X OPTIONS -H 'Origin: https://www.plataformadocente.dev' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+HTTP/1.1 200 OK
+HTTP/2 200
+access-control-allow-origin: https://www.plataformadocente.dev
+
+$ curl -fsS --max-time 15 https://plataformadocente.tech/login
+$ curl -fsS --max-time 15 https://plataformadocente.tech/assets/index-D88jjFSR.js
+bytes: 217506
+https://api.plataformadocente.tech: True
+https://api.plataformadocente.dev: False
+onrender.com: False
