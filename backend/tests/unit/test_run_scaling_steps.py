@@ -6,6 +6,8 @@ import csv
 import gzip
 import time
 
+import pytest
+
 from performance.run_scaling_steps import (
     RequestRow,
     SteadyWindow,
@@ -231,6 +233,7 @@ def test_cpu_between_uses_the_cpu_time_spent_in_the_interval() -> None:
 
 
 def test_host_process_sampler_writes_ranked_rows(tmp_path: Path) -> None:
+    pytest.importorskip("psutil")
     import csv as csv_module
 
     from performance.run_scaling_steps import HostProcessSampler

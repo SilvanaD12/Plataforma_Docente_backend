@@ -185,6 +185,7 @@ def test_monitoring_writes_the_raw_csv_and_keeps_it_apart(tmp_path: Path) -> Non
 
 
 def test_the_chart_threshold_follows_the_active_criteria(tmp_path: Path) -> None:
+    pytest.importorskip("matplotlib")
     samples, injections = three_injected_outages()
     report = evaluate_availability(samples, injection_times=injections)
     criteria = AvailabilityCriteria(recovery_latency_ms=750.0)
