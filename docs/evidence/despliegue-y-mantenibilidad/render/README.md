@@ -172,23 +172,26 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://api.plataformadocente.dev/docs
 
 ## 6. Cambio de dominio a `.tech` (en curso)
 
-**Estado al 10/12/2026: en curso.** Juan agregó `api.plataformadocente.tech` en Render → Custom Domains. Render pide un
-registro CNAME `api` → `plataforma-docente-api.onrender.com` y muestra el dominio en **«Verification Error»**, a la
-espera de que Sergio cree ese registro en el DNS. El plan admite 2 dominios propios y ya usa los 2 (`.dev` y `.tech`):
-`api.plataformadocente.dev` solo se retira cuando el `.tech` esté verificado y con certificado.
-`CORS_ALLOWED_ORIGINS` todavía no se cambió.
+**Estado: en curso.** Los dominios del frontend ya están en Vercel. El 10/12/2026 Juan agregó
+`api.plataformadocente.tech` en Render → Custom Domains. Render pide un registro CNAME `api` →
+`plataforma-docente-api.onrender.com` y muestra el dominio en **«Verification Error»**, a la espera de que Sergio cree
+ese registro en el DNS. El plan admite 2 dominios propios y ya usa los 2 (`.dev` y `.tech`):
+`api.plataformadocente.dev` solo se retira cuando el `.tech` funcione. `CORS_ALLOWED_ORIGINS` todavía no se cambió.
 
-- [x] **Render:** agregar `api.plataformadocente.tech` en Settings → Custom Domains (10/12/2026).
-- [ ] **DNS (Sergio):** CNAME `api` → `plataforma-docente-api.onrender.com`, y los registros del frontend hacia Vercel.
-- [ ] **Render:** esperar «Verified» y «Certificate Issued» para el `.tech`; después, retirar el `.dev` si se decide.
-- [ ] **Render → Environment:** `CORS_ALLOWED_ORIGINS` con los orígenes nuevos del frontend (y, mientras dure la
-      transición, también los actuales).
-- [ ] **Vercel:** el dominio nuevo del frontend y `VITE_API_URL` con la URL nueva de la API; volver a desplegar, porque
-      Vite fija la URL al compilar.
-- [ ] **Documentación:** [QA-12](../QA-12/README.md), [`backend/README.md`](../../../../backend/README.md),
-      [report.md 4.6](../../../../specs/005-atributos-calidad/report.md#46-dominio-propio-con-https-qa-12) y los enlaces
-      de la evidencia que apuntan a `plataformadocente.dev`.
-- [ ] **Comprobación:** repetir la sección 5 y las comprobaciones de QA-12 con el dominio nuevo.
+- [x] **Vercel:** dominios del frontend añadidos (`plataformadocente.tech` y `www.plataformadocente.tech`). Hecho por
+      Silvana.
+- [x] **Render:** `api.plataformadocente.tech` añadido en Settings → Custom Domains el 10/12/2026. Pendiente de
+      verificación por el CNAME que crea Sergio.
+- [ ] **DNS (Sergio):** CNAME `api` → `plataforma-docente-api.onrender.com` creado y verificado en Render, con
+      certificado («Verified» y «Certificate Issued»).
+- [ ] **Render → Environment (Juan):** `CORS_ALLOWED_ORIGINS` con los orígenes `.tech`, sin quitar los `.dev`, cuando
+      el dominio esté verificado.
+- [ ] **Vercel (Silvana):** cambiar `VITE_API_URL` a la URL `.tech` de la API y volver a desplegar (Vite fija la URL al
+      compilar), recién cuando HTTPS y CORS estén validados.
+- [ ] **Documentación (Silvana):** actualizar [QA-12](../QA-12/README.md) y los enlaces que apuntan a
+      `plataformadocente.dev` (por ejemplo [`backend/README.md`](../../../../backend/README.md) y
+      [report.md 4.6](../../../../specs/005-atributos-calidad/report.md#46-dominio-propio-con-https-qa-12)).
+- [ ] **Render:** retirar el dominio `.dev` solo cuando el `.tech` funcione (el plan permite 2 dominios propios).
 
 ## 7. Capturas
 
