@@ -1,0 +1,15 @@
+﻿migrate-1  | Applied: 20261110000001_generation_requests.sql in 45.387284ms
+migrate-1  | Applying: 20261111000001_regeneration_attempt.sql
+migrate-1  | Applied: 20261111000001_regeneration_attempt.sql in 4.968753ms
+migrate-1  | Applying: 20261112000001_regeneration_status.sql
+migrate-1  | Applied: 20261112000001_regeneration_status.sql in 6.997874ms
+migrate-1  | Applying: 20261122000001_generation_plans.sql
+migrate-1  | Applied: 20261122000001_generation_plans.sql in 8.751193ms
+migrate-1  | Applying: 20261123000001_generation_request_plan.sql
+migrate-1  | Applied: 20261123000001_generation_request_plan.sql in 29.261213ms
+migrate-1  | Applying: 20261123000002_generation_step_plan_warnings.sql
+migrate-1  | Applied: 20261123000002_generation_step_plan_warnings.sql in 5.895463ms
+migrate-1  | Applying: 20261125000001_document_content_hash.sql
+migrate-1  | Applied: 20261125000001_document_content_hash.sql in 9.056097ms
+migrate-1  | Applying: 20261202000001_referents.sql
+migrate-1  | Applied: 20261202000001_referents.sql in 7.982585ms

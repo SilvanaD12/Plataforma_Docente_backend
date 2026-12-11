@@ -1,0 +1,4 @@
+injection,container,pid,issued,died_at,restarted_at,healthy_at,kill_to_restart_s,kill_to_healthy_s,restart_count_before,restart_count_after,automatic_restart
+1,platform5e-scale-api-1,19015,2026-12-09T20:34:56.860-05:00,2026-12-09T20:35:01.536-05:00,2026-12-09T20:35:02.568-05:00,2026-12-09T20:35:15.914-05:00,1.03,14.38,0,1,True
+2,platform5e-scale-api-1,25220,2026-12-09T20:38:56.825-05:00,2026-12-09T20:39:00.734-05:00,2026-12-09T20:39:00.917-05:00,2026-12-09T20:39:08.982-05:00,0.18,8.25,1,2,True
+3,platform5e-scale-api-1,31699,2026-12-09T20:42:54.021-05:00,2026-12-09T20:42:58.725-05:00,2026-12-09T20:42:59.182-05:00,2026-12-09T20:43:03.132-05:00,0.46,4.41,2,3,True

@@ -1,0 +1,130 @@
+{
+  "mttr_valid_s": 9.42,
+  "mttr_all_s": 10.94,
+  "probe_check": [
+    {
+      "incident": 1,
+      "start": "2026-12-09T20:34:59.594-05:00",
+      "end": "2026-12-09T20:35:13.569-05:00",
+      "duration_s": 13.97,
+      "injected": true,
+      "probes": 21,
+      "max_probe_interval_s": 2.24,
+      "valid_for_mttr": false
+    },
+    {
+      "incident": 2,
+      "start": "2026-12-09T20:38:58.513-05:00",
+      "end": "2026-12-09T20:39:08.366-05:00",
+      "duration_s": 9.85,
+      "injected": true,
+      "probes": 16,
+      "max_probe_interval_s": 1.16,
+      "valid_for_mttr": true
+    },
+    {
+      "incident": 3,
+      "start": "2026-12-09T20:42:55.554-05:00",
+      "end": "2026-12-09T20:43:04.549-05:00",
+      "duration_s": 8.99,
+      "injected": true,
+      "probes": 15,
+      "max_probe_interval_s": 1.01,
+      "valid_for_mttr": true
+    }
+  ],
+  "users": 35,
+  "duration_s": 960.0,
+  "injections_at_s": [
+    180.0,
+    420.0,
+    660.0
+  ],
+  "recoveries": 3,
+  "valid": false,
+  "invalid_reasons": [
+    "5 hueco(s) de muestreo de más de 5 s (máx. 6.0 s)"
+  ],
+  "sampling_gaps": [
+    {
+      "start": "2026-12-09T20:34:56.500-05:00",
+      "seconds": 11.5,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T20:35:47.700-05:00",
+      "seconds": 6.0,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T20:36:03.000-05:00",
+      "seconds": 5.2,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T20:36:36.900-05:00",
+      "seconds": 5.3,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T20:37:23.100-05:00",
+      "seconds": 5.3,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T20:38:16.700-05:00",
+      "seconds": 5.6,
+      "during_injection": false
+    }
+  ],
+  "window": {
+    "start": "2026-12-09T20:31:56.750-05:00",
+    "end": "2026-12-09T20:47:53.955-05:00"
+  },
+  "load": {
+    "seconds": 957.2,
+    "requests": 20686,
+    "rps": 21.61,
+    "p50_ms": 33.6,
+    "p95_ms": 357.4,
+    "failures": 399,
+    "error_rate": 0.0192884076186793,
+    "status_502": 360
+  },
+  "resources": {
+    "host_min_available_mb": 456,
+    "vm_min_available_mb": 2664,
+    "vm_max_swap_used_mb": 0,
+    "container_peaks": {
+      "platform5e-scale-lb-1": {
+        "cpu_pct": 35.75,
+        "mem_mb": 10.54
+      },
+      "platform5e-scale-api-1": {
+        "cpu_pct": 265.33,
+        "mem_mb": 108.6
+      },
+      "platform5e-scale-db-1": {
+        "cpu_pct": 59.82,
+        "mem_mb": 82.55
+      },
+      "locust (host)": {
+        "cpu_pct": 21.4,
+        "mem_mb": 66.63671875
+      }
+    },
+    "cpu_mean_pct": {
+      "host (% del total)": 55.3,
+      "platform5e-scale-lb-1": 1.5,
+      "platform5e-scale-api-1": 59.7,
+      "platform5e-scale-db-1": 15.0,
+      "locust (host)": 4.6
+    },
+    "pg_connection_peaks": {
+      "172.30.0.3": 13,
+      "total": 13,
+      "local": 1
+    }
+  },
+  "monitor_exit_code": 0
+}

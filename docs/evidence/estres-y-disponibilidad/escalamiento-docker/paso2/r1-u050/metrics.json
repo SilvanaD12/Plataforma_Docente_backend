@@ -1,0 +1,68 @@
+{
+  "replicas": 1,
+  "users": 50,
+  "folder": "r1-u050",
+  "started": "2026-12-09T16:59:30",
+  "reset_seconds": 22,
+  "window_seconds": 180.0220000743866,
+  "ready_timeout": false,
+  "metrics": {
+    "requests": 5555,
+    "failures": 0,
+    "throughput_rps": 30.857339645735674,
+    "p50_ms": 39.8,
+    "p95_ms": 347.6,
+    "p99_ms": 1744.9,
+    "max_ms": 2731.1,
+    "error_rate": 0.0,
+    "business_429": 0,
+    "full_request_count": 545,
+    "full_request_failures": 0,
+    "full_request_p95_ms": 2338.0,
+    "preparation_requests": 250,
+    "preparation_failures": 0,
+    "failure_kinds": {}
+  },
+  "conforming": true,
+  "valid": true,
+  "invalid_reasons": [],
+  "upstreams": {
+    "172.30.0.3:8000": 6215
+  },
+  "resources": {
+    "host_min_available_mb": 1474,
+    "vm_min_available_mb": 2696,
+    "vm_max_swap_used_mb": 0,
+    "container_peaks": {
+      "platform5e-scale-lb-1": {
+        "cpu_pct": 18.92,
+        "mem_mb": 10.74
+      },
+      "platform5e-scale-api-1": {
+        "cpu_pct": 206.65,
+        "mem_mb": 99.46
+      },
+      "platform5e-scale-db-1": {
+        "cpu_pct": 81.13,
+        "mem_mb": 69.0
+      },
+      "locust (host)": {
+        "cpu_pct": 26.3,
+        "mem_mb": 66.43359375
+      }
+    },
+    "cpu_mean_pct": {
+      "host (% del total)": 54.8,
+      "platform5e-scale-lb-1": 1.9,
+      "platform5e-scale-api-1": 74.6,
+      "platform5e-scale-db-1": 19.4,
+      "locust (host)": 6.5
+    },
+    "pg_connection_peaks": {
+      "172.30.0.3": 15,
+      "total": 15,
+      "local": 1
+    }
+  },
+  "note": ""
+}

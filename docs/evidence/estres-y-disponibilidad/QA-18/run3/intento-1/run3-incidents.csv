@@ -1,0 +1,4 @@
+incident,start,end,duration_s,trigger,recovered,injected
+1,2026-12-09T19:50:13.041-05:00,2026-12-09T19:52:52.960-05:00,159.92,health_check_failed,true,true
+2,2026-12-09T19:54:07.732-05:00,2026-12-09T19:54:15.732-05:00,8.00,health_check_failed,true,true
+3,2026-12-09T19:58:06.737-05:00,2026-12-09T19:58:17.732-05:00,10.99,health_check_failed,true,true

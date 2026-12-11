@@ -1,0 +1,5 @@
+20:49:47 pila lista con 2 réplica(s) en 22 s
+20:49:47 monitor de /health por el balanceador arrancado (1 s, intervalo fijo)
+20:51:50 kill -9 a platform5e-scale-api-1 (PID 48474, RestartCount 0) a las 2026-12-09T20:51:47.298-05:00
+20:51:57 platform5e-scale-api-1: RestartCount 0 → 1, muerte → healthy 7.78 s
+20:55:03 Fin del paso 4.

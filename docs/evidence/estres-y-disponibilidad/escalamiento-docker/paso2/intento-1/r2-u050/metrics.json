@@ -1,0 +1,55 @@
+{
+  "replicas": 2,
+  "users": 50,
+  "folder": "r2-u050",
+  "started": "2026-12-09T15:00:54",
+  "reset_seconds": 30,
+  "window_seconds": 180.00200009346008,
+  "ready_timeout": false,
+  "metrics": {
+    "requests": 4315,
+    "failures": 0,
+    "throughput_rps": 23.971955854710387,
+    "p50_ms": 142.9,
+    "p95_ms": 2114.6,
+    "p99_ms": 3660.8,
+    "max_ms": 7920.2,
+    "error_rate": 0.0,
+    "business_429": 0,
+    "full_request_count": 428,
+    "full_request_failures": 0,
+    "full_request_p95_ms": 6398.3,
+    "preparation_requests": 250,
+    "preparation_failures": 0,
+    "failure_kinds": {}
+  },
+  "conforming": true,
+  "upstreams": {
+    "172.30.0.4:8000": 2488,
+    "172.30.0.3:8000": 2488
+  },
+  "resources": {
+    "host_min_available_mb": 1009,
+    "vm_min_available_mb": 2598,
+    "vm_max_swap_used_mb": 0,
+    "container_peaks": {
+      "platform5e-scale-lb-1": {
+        "cpu_pct": 9.18,
+        "mem_mb": 10.48
+      },
+      "platform5e-scale-api-2": {
+        "cpu_pct": 175.87,
+        "mem_mb": 99.05
+      },
+      "platform5e-scale-api-1": {
+        "cpu_pct": 196.02,
+        "mem_mb": 100.7
+      },
+      "platform5e-scale-db-1": {
+        "cpu_pct": 146.09,
+        "mem_mb": 109.9
+      }
+    }
+  },
+  "note": ""
+}
