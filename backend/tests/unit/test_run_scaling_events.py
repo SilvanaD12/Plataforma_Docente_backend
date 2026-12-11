@@ -7,9 +7,11 @@ from datetime import datetime, timezone
 import pytest
 
 from performance.run_scaling_events import (
+    invalid_label_offset,
     parse_docker_time,
     parse_nginx_line,
     phase_summary,
+    segment_linestyles,
     served_by,
     time_buckets,
     upstream_buckets,
@@ -172,3 +174,15 @@ def test_the_before_phase_does_not_repeat_failures_at_the_instant_of_death() -> 
             RequestRow(12.0, "POST", "/api/v1/generation-requests", 5.0, False, "502", "502")]
     assert phase_summary(rows, 10.0, 12.0, include_end=False)["failures"] == 0
     assert phase_summary(rows, 12.0, 20.0)["failures"] == 1
+
+
+def test_segments_touching_an_invalid_step_are_dashed() -> None:
+    assert segment_linestyles([False, True, False, False]) == ["--", "--", "--"]
+    assert segment_linestyles([True, True, True]) == ["-", "-"]
+    assert segment_linestyles([True]) == []
+
+
+def test_the_invalid_label_goes_outside_the_other_series() -> None:
+    assert invalid_label_offset(3277.0, 2451.0) > 0
+    assert invalid_label_offset(62.3, 84.8) < 0
+    assert invalid_label_offset(10.0, None) > 0

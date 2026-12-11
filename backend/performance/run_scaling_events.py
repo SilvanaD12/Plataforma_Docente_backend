@@ -927,27 +927,49 @@ def probe_check(args, log) -> int:
     return 0
 
 
+def segment_linestyles(valid: list[bool]) -> list[str]:
+    """Estilo de cada tramo entre escalones consecutivos: continuo solo si los dos escalones son válidos."""
+    return ["-" if left and right else "--" for left, right in zip(valid, valid[1:])]
+
+
+def invalid_label_offset(value: float, other: float | None) -> int:
+    """Desplazamiento vertical (puntos) de la etiqueta «inválido»: por fuera de la otra serie en la misma carga."""
+    return 10 if other is None or value >= other else -14
+
+
 def compare_chart(args, log) -> int:
-    """p95 y req/s por carga, 1 frente a 2 réplicas, en dos paneles. Los escalones inválidos van con marcador hueco."""
+    """p95 y req/s por carga, 1 frente a 2 réplicas, en dos paneles. Los escalones inválidos van con marcador hueco,
+    tramo discontinuo y la etiqueta «inválido»."""
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     results = json.loads(args.results.read_text(encoding="utf-8"))
+    handles: list = []
+    by_step = {(r["replicas"], r["users"]): r for r in results if r["metrics"]}
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.2))
     for index, replicas in enumerate(sorted({r["replicas"] for r in results})):
         items = sorted((r for r in results if r["replicas"] == replicas and r["metrics"]), key=lambda r: r["users"])
         users = [r["users"] for r in items]
+        valid = [item.get("valid", True) for item in items]
         color = SERIES_COLORS[index]
         label = f"{replicas} réplica" + ("s" if replicas > 1 else "")
+        handles.append(Line2D([], [], color=color, linewidth=2, marker="o", markersize=7, label=label))
         for axis, key in ((axes[0], "p95_ms"), (axes[1], "throughput_rps")):
             values = [r["metrics"][key] for r in items]
-            axis.plot(users, values, color=color, linewidth=2, label=label)
-            for user_count, value, item in zip(users, values, items):
-                valid = item.get("valid", True)
+            for start, style in enumerate(segment_linestyles(valid)):
+                axis.plot(users[start:start + 2], values[start:start + 2], color=color, linewidth=2, linestyle=style)
+            for user_count, value, is_valid in zip(users, values, valid):
                 axis.plot(user_count, value, marker="o", markersize=8, color=color,
-                          markerfacecolor=color if valid else "white", markeredgewidth=2)
+                          markerfacecolor=color if is_valid else "white", markeredgewidth=2)
+                if not is_valid:
+                    others = [by_step[(other, user_count)]["metrics"][key] for other in {r["replicas"] for r in results}
+                              if other != replicas and (other, user_count) in by_step]
+                    offset = invalid_label_offset(value, max(others, default=None))
+                    axis.annotate("inválido", (user_count, value), xytext=(0, offset), textcoords="offset points",
+                                  fontsize=7, color=TEXT_SECONDARY, ha="center", va="center")
             axis.annotate(label, (users[-1], values[-1]), xytext=(6, 0), textcoords="offset points", fontsize=8,
                           color=TEXT, va="center")
     axes[0].axhline(5000, color=CRITICAL, linestyle=":", linewidth=1)
@@ -955,14 +977,17 @@ def compare_chart(args, log) -> int:
                      textcoords="offset points", fontsize=8, color=TEXT_SECONDARY, ha="right")
     axes[0].set_ylim(0, 5600)
     _style(axes[0], "p95 (ms)")
+    axes[1].set_ylim(0, None)
     _style(axes[1], "peticiones/s")
-    for axis, location in ((axes[0], "center left"), (axes[1], "upper left")):
+    handles.append(Line2D([], [], color=TEXT_SECONDARY, linewidth=2, linestyle="--", marker="o", markersize=7,
+                          markerfacecolor="white", markeredgewidth=2, label="escalón inválido (exploratorio)"))
+    for axis in axes:
         axis.set_xlabel("usuarios virtuales", color=TEXT)
         axis.set_xticks(sorted({r["users"] for r in results}))
         axis.set_xlim(15, 235)
-        axis.legend(frameon=False, fontsize=8, loc=location)
-    fig.suptitle("Paso 2: 1 frente a 2 réplicas (marcador hueco = escalón inválido por huecos de muestreo)",
-                 color=TEXT, fontsize=10)
+    axes[1].legend(handles=handles, frameon=False, fontsize=8, loc="upper left")
+    fig.suptitle("Paso 2: 1 frente a 2 réplicas (marcador hueco y tramo discontinuo = escalón inválido por huecos de "
+                 "muestreo; solo exploratorio)", color=TEXT, fontsize=10)
     fig.tight_layout()
     fig.savefig(args.out, dpi=130)
     plt.close(fig)
