@@ -1,0 +1,11 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /api/v1/generation-plans,CatchResponseError('HTTP 502'),44,2026-12-10T01:35:00Z,2026-12-10T01:43:03Z
+GET,GET /api/v1/courses,HTTPError('502 Server Error: Bad Gateway for url: GET /api/v1/courses'),153,2026-12-10T01:34:57Z,2026-12-10T01:43:02Z
+GET,GET /api/v1/courses,HTTPError('504 Server Error: Gateway Time-out for url: GET /api/v1/courses'),13,2026-12-10T01:35:02Z,2026-12-10T01:42:57Z
+GET,GET /api/v1/documents/search,HTTPError('504 Server Error: Gateway Time-out for url: GET /api/v1/documents/search'),18,2026-12-10T01:35:02Z,2026-12-10T01:42:57Z
+GET,GET /api/v1/documents/search,"ChunkedEncodingError(ProtocolError('Connection broken: IncompleteRead(0 bytes read, 1125 more expected)', IncompleteRead(0 bytes read, 1125 more expected)))",1,2026-12-10T01:39:00Z,2026-12-10T01:39:00Z
+POST,POST /api/v1/generation-plans,CatchResponseError('HTTP 504'),5,2026-12-10T01:35:03Z,2026-12-10T01:35:04Z
+GET,GET /api/v1/documents/search,HTTPError('502 Server Error: Bad Gateway for url: GET /api/v1/documents/search'),135,2026-12-10T01:34:57Z,2026-12-10T01:43:03Z
+GET,GET /api/v1/generation-requests/[id],CatchResponseError('HTTP 504'),2,2026-12-10T01:35:03Z,2026-12-10T01:42:57Z
+GET,GET /api/v1/generation-requests/[id],CatchResponseError('HTTP 502'),26,2026-12-10T01:35:00Z,2026-12-10T01:43:02Z
+POST,POST /api/v1/generation-plans/[id]/approve,CatchResponseError('HTTP 502'),2,2026-12-10T01:39:00Z,2026-12-10T01:39:00Z

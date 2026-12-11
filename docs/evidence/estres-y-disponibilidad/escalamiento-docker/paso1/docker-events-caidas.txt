@@ -1,0 +1,5 @@
+19:28:28.095Z start exitCode=
+19:28:33.651Z health_status: healthy exitCode=
+19:28:51.653Z die exitCode=137
+19:28:52.374Z start exitCode=
+19:29:03.878Z health_status: healthy exitCode=

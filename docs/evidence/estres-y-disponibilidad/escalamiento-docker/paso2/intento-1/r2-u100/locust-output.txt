@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>
+2026-12-09T20:04:57Z <Greenlet at 0x2919d1e0d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000002919D1EDD90>>> failed with UnicodeEncodeError
+
+[2026-12-09 15:04:57,226] DESKTOP-UARS5B2/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x2919d1e0d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000002919D1EDD90>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+    ^^^^^^^^^^^^^^^^^
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+    ^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>

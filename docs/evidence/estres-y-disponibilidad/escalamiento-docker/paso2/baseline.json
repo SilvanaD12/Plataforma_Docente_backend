@@ -1,0 +1,8 @@
+{
+  "started": "2026-12-09T16:50:55",
+  "seconds": 60.0,
+  "host_cpu_mean_pct": 17.3,
+  "host_cpu_max_pct": 39.4,
+  "host_available_mean_mb": 765,
+  "host_available_min_mb": 543
+}

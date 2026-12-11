@@ -1,0 +1,19 @@
+# Contexto de la imagen de backend/Dockerfile: solo pyproject.toml, src/ y database/migrations.
+.venv/
+.env
+.env.*
+*.db
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+temp/
+tests/
+performance/
+evaluation/
+scripts/
+backend/
+docker/
+README.md

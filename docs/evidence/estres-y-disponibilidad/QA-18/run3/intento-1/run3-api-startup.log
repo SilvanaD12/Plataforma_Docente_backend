@@ -1,0 +1,17 @@
+# docker logs -t platform5e-scale-api-1 (solo líneas de arranque de Uvicorn), hora local -05:00
+2026-12-09T19:46:22.327-05:00 INFO:     Started server process [1]
+2026-12-09T19:46:22.327-05:00 INFO:     Waiting for application startup.
+2026-12-09T19:46:22.344-05:00 INFO:     Application startup complete.
+2026-12-09T19:46:22.345-05:00 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-09T19:50:47.664-05:00 INFO:     Started server process [1]
+2026-12-09T19:50:47.664-05:00 INFO:     Waiting for application startup.
+2026-12-09T19:50:47.956-05:00 INFO:     Application startup complete.
+2026-12-09T19:50:47.992-05:00 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-09T19:54:13.214-05:00 INFO:     Started server process [1]
+2026-12-09T19:54:13.214-05:00 INFO:     Waiting for application startup.
+2026-12-09T19:54:13.232-05:00 INFO:     Application startup complete.
+2026-12-09T19:54:13.233-05:00 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-09T19:58:16.175-05:00 INFO:     Started server process [1]
+2026-12-09T19:58:16.175-05:00 INFO:     Waiting for application startup.
+2026-12-09T19:58:16.192-05:00 INFO:     Application startup complete.
+2026-12-09T19:58:16.193-05:00 INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

@@ -1,0 +1,21 @@
+14:39:44 pila lista con 1 réplica(s) en 22 s
+14:39:44 1 réplica(s), 25 usuarios: Locust arranca (2026-12-09T14:39:44)
+14:43:00   → p95 114 ms, errores 0.00%, 16.1 req/s, cumple: True
+14:43:20 pila lista con 1 réplica(s) en 20 s
+14:43:20 1 réplica(s), 50 usuarios: Locust arranca (2026-12-09T14:43:20)
+14:46:50   → p95 221 ms, errores 0.00%, 31.7 req/s, cumple: True
+14:47:11 pila lista con 1 réplica(s) en 21 s
+14:47:11 1 réplica(s), 100 usuarios: Locust arranca (2026-12-09T14:47:11)
+14:51:10   → p95 2 191 ms, errores 0.01%, 50.7 req/s, cumple: True
+14:51:34 pila lista con 1 réplica(s) en 23 s
+14:51:34 1 réplica(s), 200 usuarios: Locust arranca (2026-12-09T14:51:34)
+14:56:40   → p95 6 650 ms, errores 0.00%, 42.2 req/s, cumple: False
+14:56:40 Punto de quiebre de 1 réplica(s): 200 usuarios. No se sube más.
+14:57:04 pila lista con 2 réplica(s) en 24 s
+14:57:04 2 réplica(s), 25 usuarios: Locust arranca (2026-12-09T14:57:04)
+15:00:24   → p95 740 ms, errores 0.00%, 14.9 req/s, cumple: True
+15:00:54 pila lista con 2 réplica(s) en 30 s
+15:00:54 2 réplica(s), 50 usuarios: Locust arranca (2026-12-09T15:00:54)
+15:04:22   → p95 2 115 ms, errores 0.00%, 24.0 req/s, cumple: True
+15:04:48 pila lista con 2 réplica(s) en 26 s
+15:04:48 2 réplica(s), 100 usuarios: Locust arranca (2026-12-09T15:04:48)

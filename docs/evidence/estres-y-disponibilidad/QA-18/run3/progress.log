@@ -1,0 +1,11 @@
+20:31:15 pila lista con 1 réplica(s) en 36 s
+20:31:15 monitor de /health arrancado por 1088 s
+20:35:02 kill -9 a platform5e-scale-api-1 (PID 19015, RestartCount 0) a las 2026-12-09T20:34:56.860-05:00
+20:35:15   RestartCount 0 → 1, muerte → healthy 14.38 s
+20:39:00 kill -9 a platform5e-scale-api-1 (PID 25220, RestartCount 1) a las 2026-12-09T20:38:56.825-05:00
+20:39:08   RestartCount 1 → 2, muerte → healthy 8.25 s
+20:42:55 kill -9 a platform5e-scale-api-1 (PID 31699, RestartCount 2) a las 2026-12-09T20:42:54.021-05:00
+20:43:03   RestartCount 2 → 3, muerte → healthy 4.41 s
+20:49:23 incidents=3 injected=3 MTTR=10.94 MTBF=None summary=<carpeta-temporal>\run2\events2\run3\run3-summary.md
+20:49:23 MTTR (caídas observadas sin huecos de sondeo): 9.42 s; con todas: 10.94 s
+20:49:23 Fin de run3.

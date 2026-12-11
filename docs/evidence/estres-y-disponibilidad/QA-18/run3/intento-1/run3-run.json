@@ -1,0 +1,186 @@
+{
+  "users": 35,
+  "duration_s": 960.0,
+  "injections_at_s": [
+    180.0,
+    420.0,
+    660.0
+  ],
+  "recoveries": 3,
+  "valid": false,
+  "invalid_reasons": [
+    "14 hueco(s) de muestreo de más de 5 s (máx. 33.6 s)"
+  ],
+  "sampling_gaps": [
+    {
+      "start": "2026-12-09T19:47:59.300-05:00",
+      "seconds": 5.8,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:48:05.100-05:00",
+      "seconds": 26.1,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:48:31.200-05:00",
+      "seconds": 7.1,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:48:43.000-05:00",
+      "seconds": 6.3,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:48:49.300-05:00",
+      "seconds": 7.1,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:48:56.400-05:00",
+      "seconds": 12.5,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:49:08.900-05:00",
+      "seconds": 33.6,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:49:42.500-05:00",
+      "seconds": 23.5,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:10.900-05:00",
+      "seconds": 10.2,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:21.100-05:00",
+      "seconds": 5.3,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:26.400-05:00",
+      "seconds": 5.6,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:32.000-05:00",
+      "seconds": 10.4,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:42.400-05:00",
+      "seconds": 7.0,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:49.400-05:00",
+      "seconds": 6.4,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:50:55.800-05:00",
+      "seconds": 14.7,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:51:10.500-05:00",
+      "seconds": 9.8,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T19:51:36.600-05:00",
+      "seconds": 5.8,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:51:50.800-05:00",
+      "seconds": 6.8,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:52:18.000-05:00",
+      "seconds": 8.0,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:53:27.400-05:00",
+      "seconds": 5.3,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:53:47.000-05:00",
+      "seconds": 5.2,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T19:58:09.200-05:00",
+      "seconds": 5.8,
+      "during_injection": true
+    },
+    {
+      "start": "2026-12-09T20:02:46.500-05:00",
+      "seconds": 6.7,
+      "during_injection": false
+    },
+    {
+      "start": "2026-12-09T20:02:53.200-05:00",
+      "seconds": 12.2,
+      "during_injection": false
+    }
+  ],
+  "window": {
+    "start": "2026-12-09T19:47:05.524-05:00",
+    "end": "2026-12-09T20:03:05.531-05:00"
+  },
+  "load": {
+    "seconds": 960.0,
+    "requests": 18758,
+    "rps": 19.54,
+    "p50_ms": 45.3,
+    "p95_ms": 1960.8,
+    "failures": 1129,
+    "error_rate": 0.06018765326793901,
+    "status_502": 1065
+  },
+  "resources": {
+    "host_min_available_mb": 319,
+    "vm_min_available_mb": 2672,
+    "vm_max_swap_used_mb": 0,
+    "container_peaks": {
+      "platform5e-scale-lb-1": {
+        "cpu_pct": 14.59,
+        "mem_mb": 11.09
+      },
+      "platform5e-scale-api-1": {
+        "cpu_pct": 328.42,
+        "mem_mb": 99.57
+      },
+      "platform5e-scale-db-1": {
+        "cpu_pct": 241.08,
+        "mem_mb": 92.11
+      },
+      "locust (host)": {
+        "cpu_pct": 21.5,
+        "mem_mb": 65.15625
+      }
+    },
+    "cpu_mean_pct": {
+      "host (% del total)": 60.9,
+      "platform5e-scale-lb-1": 1.5,
+      "platform5e-scale-api-1": 69.6,
+      "platform5e-scale-db-1": 21.6,
+      "locust (host)": 4.4
+    },
+    "pg_connection_peaks": {
+      "172.30.0.3": 15,
+      "total": 15,
+      "local": 1
+    }
+  },
+  "monitor_exit_code": 0
+}

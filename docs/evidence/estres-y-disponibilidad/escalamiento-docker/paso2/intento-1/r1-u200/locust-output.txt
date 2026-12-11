@@ -1,0 +1,67 @@
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>
+2026-12-09T19:51:43Z <Greenlet at 0x1393f340d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000001393F34E090>>> failed with UnicodeEncodeError
+
+[2026-12-09 14:51:43,575] DESKTOP-UARS5B2/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x1393f340d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x000001393F34E090>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+    ^^^^^^^^^^^^^^^^^
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+    ^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/v1/courses                                                             1579     0(0.00%) |   2605       8    7968   2300 |    5.34        0.00
+GET      GET /api/v1/documents/search                                                    1564     0(0.00%) |   2781      11    9319   2500 |    5.29        0.00
+GET      GET /api/v1/generation-requests/[id]                                            6116     0(0.00%) |   3339      12   11810   2800 |   20.69        0.00
+POST     POST /api/v1/generation-plans                                                    502     1(0.20%) |   3449      34   12314   3100 |    1.70        0.00
+POST     POST /api/v1/generation-plans/[id]/approve                                       496     0(0.00%) |   2799      14    8551   2500 |    1.68        0.00
+POST     POST /api/v1/generation-requests                                                 493     0(0.00%) |   3254      83   12504   2900 |    1.67        0.00
+PEDIDO   [pedido completo] creado→final                                                   371   91(24.53%) |  56371    1104  130661  31000 |    1.26        0.31
+POST     [preparación] POST /api/v1/accounts                                              200     0(0.00%) |   1494      70    5713   1300 |    0.68        0.00
+POST     [preparación] POST /api/v1/courses                                               200     0(0.00%) |   1840      19    6299   1300 |    0.68        0.00
+POST     [preparación] POST /api/v1/documents                                             200     0(0.00%) |   1169      18    3733   1000 |    0.68        0.00
+POST     [preparación] POST /api/v1/documents/[id]/process                                200     0(0.00%) |   1956      42    6138   1500 |    0.68        0.00
+POST     [preparación] POST /api/v1/sessions                                              200     0(0.00%) |   1344      64    4208   1000 |    0.68        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     12121    92(0.76%) |   4627       8  130661   2600 |   41.00        0.31
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/v1/courses                                                                  2300   3000   3600   4100   5200   6000   6600   6900   7900   8000   8000   1579
+GET      GET /api/v1/documents/search                                                         2500   3100   3900   4400   5400   6000   6700   7300   9000   9300   9300   1564
+GET      GET /api/v1/generation-requests/[id]                                                 2800   3600   4500   4900   5800   6500   7400   7900   9000  12000  12000   6116
+POST     POST /api/v1/generation-plans                                                        3100   3700   4300   4900   6500   7400   8900  10000  12000  12000  12000    502
+POST     POST /api/v1/generation-plans/[id]/approve                                           2500   3300   3900   4300   5300   5900   6400   7000   8600   8600   8600    496
+POST     POST /api/v1/generation-requests                                                     2900   3800   4300   4800   5700   6800   8000   8900  13000  13000  13000    493
+PEDIDO   [pedido completo] creado→final                                                      31000  83000 123000 125000 127000 128000 129000 130000 131000 131000 131000    371
+POST     [preparación] POST /api/v1/accounts                                                  1300   1800   2100   2300   3100   3600   3900   4000   5700   5700   5700    200
+POST     [preparación] POST /api/v1/courses                                                   1300   1900   2800   3700   4700   5000   5700   5900   6300   6300   6300    200
+POST     [preparación] POST /api/v1/documents                                                 1000   1400   1800   2100   2700   3000   3500   3700   3700   3700   3700    200
+POST     [preparación] POST /api/v1/documents/[id]/process                                    1500   2400   2900   3800   4500   5100   5600   6100   6100   6100   6100    200
+POST     [preparación] POST /api/v1/sessions                                                  1000   1700   2000   2300   3100   3600   4000   4200   4200   4200   4200    200
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                           2600   3500   4300   4800   5900   6900  17000  93000 128000 130000 131000  12121
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+1                  POST POST /api/v1/generation-plans: HTTP 502                                                        
+91                 PEDIDO [pedido completo] creado→final: RuntimeError('el pedido no terminó en 120 s')                
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
