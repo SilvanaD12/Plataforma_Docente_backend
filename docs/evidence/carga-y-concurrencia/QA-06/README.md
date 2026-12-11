@@ -96,7 +96,7 @@ Tiempo de respuesta del `POST` de cada docente y duración de cada pedido, de cr
 ## Qué significan los resultados
 
 - **El docente no espera a la IA.** Los 5 `POST` respondieron entre 62 y 68 ms con 202 Accepted en la corrida nueva, muy lejos de la meta de 500 ms. El `POST` solo valida, guarda y encola el pedido; la generación ocurre en segundo plano y la interfaz muestra el avance.
-- **Los 5 envíos simultáneos tardan casi lo mismo.** Que lleguen juntos no hace más lento a ninguno: el servidor no se bloquea mientras genera.
+- **Resultado observado con los 5 envíos simultáneos:** cada `POST` respondió entre 62 y 68 ms.
 - **La duración de punta a punta muestra la cola de trabajo.** Hay 2 trabajadores (`GENERATION_MAX_WORKERS=2`): los dos primeros pedidos empiezan de inmediato y terminan en unos 0,7 s, y los demás esperan su turno y terminan entre 1,3 y 1,7 s. Ningún pedido se perdió ni falló.
 - **Ninguna llamada puede colgarse.** El límite de 60 s por llamada a Gemini está probado en 18 pruebas: al vencer, el paso sigue con el respaldo y el pedido termina igual. Con el generador por reglas no hubo ningún paso con respaldo ni `DEADLINE_EXCEEDED`.
 

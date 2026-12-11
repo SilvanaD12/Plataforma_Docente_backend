@@ -105,7 +105,7 @@ El máximo de 796 ms con 100 usuarios es de un `POST /api/v1/generation-requests
 
 ![p95 por ruta](graficos/qa17-p95-por-ruta.png)
 
-**Evolución de cada escalón.** Usuarios activos, peticiones por segundo de todas las filas (incluida la preparación) y fallos por segundo, a lo largo de los 3 minutos. El pico del inicio es la preparación de los usuarios (cuenta, curso y material).
+**Evolución de cada escalón.** Usuarios activos, peticiones por segundo y fallos por segundo, a lo largo de los 3 minutos. Esta gráfica usa la fila agregada de Locust, así que incluye todos los eventos: las 4 rutas reales, la preparación y los eventos «[pedido completo] creado→final», que Locust registra como una petición más. El pico del inicio es la preparación de los usuarios (cuenta, curso y material).
 
 ![Evolución por escalón](graficos/qa17-evolucion.png)
 
@@ -115,7 +115,7 @@ El máximo de 796 ms con 100 usuarios es de un `POST /api/v1/generation-requests
 
 ## Qué significan los resultados
 
-- **El servidor no se saturó con 100 docentes.** El p95 de las 4 rutas se mantuvo entre 53 y 77 ms en los cuatro escalones: no crece con los usuarios. Si el servidor estuviera al límite, los tiempos subirían y aparecerían errores; no pasó ninguna de las dos cosas (0 errores en 16 909 peticiones).
+- **El servidor no se saturó con 100 docentes.** El p95 de las 4 rutas se mantuvo entre 53 y 77 ms en los cuatro escalones, por debajo de la meta de 1 s. Si el servidor estuviera al límite, los tiempos subirían y aparecerían errores; no pasó ninguna de las dos cosas (0 errores en 16 909 peticiones).
 - **El rendimiento crece en proporción a los usuarios.** Las peticiones por segundo se duplican cuando se duplican los usuarios (5,2 → 13,0 → 25,8 → 50,2). Cada docente espera en promedio 2 s entre tareas, así que el rendimiento es cerca de la mitad del número de usuarios: lo limita el comportamiento simulado, no el servidor. Una curva que se aplana sería la señal de saturación.
 - **El `POST` del pedido es el más lento, pero es rápido.** Guarda el pedido y sus pasos en la base y lo encola; la generación ocurre después, en segundo plano. Por eso responde en menos de 80 ms aunque el pedido tarde alrededor de 1 s en terminar.
 - **La base de datos tiene margen.** Su CPU no pasó de 14,5 % y su memoria subió de 44 a 56 MiB con 100 usuarios.
