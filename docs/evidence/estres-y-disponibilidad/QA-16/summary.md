@@ -12,32 +12,35 @@
 
 ## 2. Pruebas E2E (`pytest-qa16.txt`)
 
-### Entorno y comando ejecutado
-
-- **Entorno:** Windows (`win32`), Python `3.12.8`, `pytest 9.0.2`.
-- **Comando:**
+Comando ejecutado:
 
 ```bash
 python -m pytest backend/tests/e2e/test_rate_limit_and_body_size.py -v
 ```
 
-### Resultado
-
-- **`2 passed, 1 warning in 3.56s`** (`test_rate_limit_on_expensive_routes_returns_429_with_retry_after` y `test_payload_size_limit_rejects_oversized_json_and_upload_with_413`).
+Resultado: **`2 passed, 1 warning in 3.56s`** (`test_rate_limit_on_expensive_routes_returns_429_with_retry_after` y `test_payload_size_limit_rejects_oversized_json_and_upload_with_413`).
 
 ## 3. Prueba de ráfaga con Locust (`burst.html`, `burst_*.csv`)
 
 ### Entorno de ejecución
 
-- **Host objetivo:** `http://127.0.0.1:8001` (entorno local).
-- **Herramienta:** Locust (`locustfile.py`).
+- **Equipo de ejecución:** Estación local **Lenovo `83JC`** (`LAPTOP-B4O5L33J`), ejecutado en local contra `[http://127.0.0.1:8001](http://127.0.0.1:8001)` (el mismo entorno Windows utilizado para `pytest`).
+- **Hardware y SO:** Windows 11 Home Single Language 64 bits (compilación 26300), procesador **AMD Ryzen 5 7235HS** (8 CPUs, ~3,2 GHz), **12 GB RAM** (`12288 MB`), GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU.
+- **Runtime:** Python `3.12.8` (`venv`), Locust (`backend/performance/locust/locustfile.py`).
 - **Ventana de medición:** `2026-11-19T08:28:47Z` a `2026-11-19T08:30:46Z` (`1 min 59 s`).
-- **Perfil de carga:** `200` usuarios concurrentes (`HealthUser` ~64,3 % / `TeacherUser` ~35,7 %), tasa de aparición de `50 usuarios/s` (pico alcanzado a los 3 s).
+- **Variables y perfil de ráfaga (`burst`):**
+  - `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60`
+  - `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60`
+  - Usuarios concurrentes (`-u`): `200` (`HealthUser` ~64,3 % / `TeacherUser` ~35,7 %)
+  - Tasa de aparición (`-r`): `50 usuarios/s`
+  - Duración (`-t`): `2m`
 
 ### Comando ejecutado
 
 ```bash
-locust -f backend/performance/locustfile.py \
+EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60 \
+EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60 \
+locust -f backend/performance/locust/locustfile.py \
   --headless \
   --host http://127.0.0.1:8001 \
   -u 200 \
@@ -49,24 +52,29 @@ locust -f backend/performance/locustfile.py \
 
 ### Resumen de resultados
 
-| Endpoint / Flujo                                       |       Peticiones | 429 (`RATE_LIMIT_EXCEEDED`) |    Éxitos (2xx) | Mediana (ms) |      p95 (ms) |              RPS |
-| :----------------------------------------------------- | ---------------: | ----------------------------: | ---------------: | -----------: | ------------: | ---------------: |
-| `GET /health`                                        |           19 816 |                             0 |           19 816 |           84 |           160 |           167,48 |
-| `GET /api/v1/courses`                                |            2 746 |                             0 |            2 746 |          140 |           250 |            23,21 |
-| `GET /api/v1/documents/search`                       |            2 701 |                             0 |            2 701 |          160 |           280 |            22,83 |
-| `GET /api/v1/generation-requests/[id]`               |               60 |                             0 |               60 |          170 |           320 |             0,51 |
-| `POST /api/v1/generation-requests`                   |              897 |                           837 |               60 |           30 |           220 |             7,58 |
-| `[pedido completo] creado→final`                    |               60 |                             0 |               60 |        1 400 |         1 700 |             0,51 |
-| `[preparación] POST /api/v1/accounts`               |              182 |                             0 |              182 |        5 000 |         5 700 |             1,54 |
-| `[preparación] POST /api/v1/sessions`               |              182 |                             0 |              182 |        4 700 |         5 300 |             1,54 |
-| `[preparación] POST /api/v1/courses`                |              182 |                             0 |              182 |        5 200 |         7 700 |             1,54 |
-| `[preparación] POST /api/v1/documents`              |              182 |                           132 |               50 |          300 |         3 700 |             1,54 |
-| `[preparación] POST /api/v1/documents/[id]/process` |               50 |                            40 |               10 |          540 |         4 000 |             0,42 |
-| **Total (Aggregated)**                           | **27 058** |               **1 009** | **26 049** | **93** | **250** | **228,69** |
+| Endpoint / Evento Locust                                | Eventos / Peticiones | 429 (`RATE_LIMIT_EXCEEDED`) |    Éxitos (2xx) | Mediana (ms) |      p95 (ms) |              RPS |
+| :------------------------------------------------------ | -------------------: | ----------------------------: | ---------------: | -----------: | ------------: | ---------------: |
+| `GET /health`                                         |               19 816 |                             0 |           19 816 |           84 |           160 |           167,48 |
+| `GET /api/v1/courses`                                 |                2 746 |                             0 |            2 746 |          140 |           250 |            23,21 |
+| `GET /api/v1/documents/search`                        |                2 701 |                             0 |            2 701 |          160 |           280 |            22,83 |
+| `GET /api/v1/generation-requests/[id]`                |                   60 |                             0 |               60 |          170 |           320 |             0,51 |
+| `POST /api/v1/generation-requests`                    |                  897 |                           837 |               60 |           30 |           220 |             7,58 |
+| `[preparación] POST /api/v1/accounts`                |                  182 |                             0 |              182 |        5 000 |         5 700 |             1,54 |
+| `[preparación] POST /api/v1/sessions`                |                  182 |                             0 |              182 |        4 700 |         5 300 |             1,54 |
+| `[preparación] POST /api/v1/courses`                 |                  182 |                             0 |              182 |        5 200 |         7 700 |             1,54 |
+| `[preparación] POST /api/v1/documents`               |                  182 |                           132 |               50 |          300 |         3 700 |             1,54 |
+| `[preparación] POST /api/v1/documents/[id]/process`  |                   50 |                            40 |               10 |          540 |         4 000 |             0,42 |
+| `[pedido completo] creado→final` *(evento Locust)* |                   60 |                             0 |               60 |        1 400 |         1 700 |             0,51 |
+| **Total de eventos de Locust (Aggregated)**       |     **27 058** |               **1 009** | **26 049** | **93** | **250** | **228,69** |
+
+> **Nota sobre el total de eventos:** El agregado de **27 058** corresponde al total de eventos registrados por Locust (`26 998` peticiones HTTP reales + `60` eventos personalizados `[pedido completo] creado→final`).
 
 ### Hallazgos y cálculo ISO/IEC 25023
 
 - **Cero errores de servidor y cero excepciones (`burst_exceptions.csv` vacío):** No se registró ningún `5xx` ni fallo de conexión durante la ráfaga de 200 usuarios simultáneos.
 - **Contención efectiva de abuso:** Las `1 009` respuestas de fallo registradas en `burst_failures.csv` corresponden íntegramente al control `HTTP 429 RATE_LIMIT_EXCEEDED` sobre las rutas costosas (`89,37 %` de las `1 129` peticiones costosas fueron frenadas en ~30–540 ms, protegiendo el pipeline de generación).
-- **RAv-1-G (Disponibilidad):** $X = 27\,058 / 27\,058 = 1{,}00$ (**100 %**, considerando los `429` como respuestas válidas de protección y `0` caídas del servicio).
-- **RFt-1-G (Tolerancia a fallos / Mitigación de ráfaga):** El servicio mantuvo operativa la lectura y los 60 flujos completos (`creado→final` con p95 de `1,7 s`) bajo saturación de solicitudes de generación.
+- **RAv-1-G (Disponibilidad):**
+  $$
+  X = \frac{19\,816\text{ respuestas }200\text{ de }\texttt{/health}}{19\,816\text{ consultas}} = 1{,}00 \quad (100\,\%)
+  $$
+- **RFt-1-G (Tolerancia a fallos / Mitigación de ráfaga):** El servicio mantuvo operativa la lectura y los `60` flujos completos (`creado→final` con p95 de `1,7 s`) bajo saturación de solicitudes de generación.
