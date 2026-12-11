@@ -1,0 +1,32 @@
+E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\pytest_asyncio\plugin.py:300: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the "fixture" caching scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session"
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Scripts\python.exe
+rootdir: E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend
+configfile: pyproject.toml
+plugins: anyio-4.16.0, locust-2.47.0, asyncio-1.4.1.post1, cov-7.1.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 17 items
+
+tests/e2e/test_accounts_and_review_api.py::test_new_account_reviews_downloads_and_deletes_its_course PASSED [  5%]
+tests/e2e/test_accounts_and_review_api.py::test_saves_check_the_version_and_the_stored_evidence PASSED [ 11%]
+tests/e2e/test_accounts_and_review_api.py::test_approving_from_an_outdated_version_is_a_version_conflict PASSED [ 17%]
+tests/e2e/test_accounts_and_review_api.py::test_approval_needs_a_current_verification_and_retry_only_applies_to_pending PASSED [ 23%]
+tests/e2e/test_accounts_and_review_api.py::test_an_old_resource_without_verification_is_checked_when_read PASSED [ 29%]
+tests/e2e/test_accounts_and_review_api.py::test_regenerating_a_resource_from_review PASSED [ 35%]
+tests/e2e/test_accounts_and_review_api.py::test_the_regeneration_status_route PASSED [ 41%]
+tests/e2e/test_exports_api.py::test_exports_approved_resources_as_scorm_and_moodle_xml PASSED [ 47%]
+tests/e2e/test_exports_api.py::test_the_teacher_history_keeps_course_and_unit_and_is_isolated PASSED [ 52%]
+tests/e2e/test_exports_api.py::test_the_history_survives_the_deletion_of_the_course PASSED [ 58%]
+tests/e2e/test_exports_preview_api.py::test_exports_preview_api_flow_and_no_history_side_effects PASSED [ 64%]
+tests/e2e/test_duplication_api.py::test_duplication_report_endpoint_authorization_and_isolation PASSED [ 70%]
+tests/e2e/test_duplication_api.py::test_duplication_report_configurable_threshold PASSED [ 76%]
+tests/e2e/test_duplication_api.py::test_duplication_report_cross_unit_with_include_course PASSED [ 82%]
+tests/e2e/test_kinesthetic_review_api.py::test_editing_materials_time_or_space_sends_an_approved_activity_back_to_review PASSED [ 88%]
+tests/e2e/test_kinesthetic_review_api.py::test_an_edited_activity_without_three_supported_steps_is_insufficient PASSED [ 94%]
+tests/e2e/test_review_planned_regeneration_stale_api.py::test_review_regeneration_with_stale_plan_evidence_answers_409_and_keeps_resource_and_plan PASSED [100%]
+
+- generated xml file: E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\docs\evidence\revision-exportacion\backend-e2e-20261209-ccc8c53.xml -
+======================= 17 passed in 101.97s (0:01:41) ========================
