@@ -20,7 +20,7 @@ def run(argv, attempts=2):
     return proc
 
 def dns(name, rr):
-    argv = ['curl', '--suppress-connect-headers', '-fsS', '--max-time', '12', f'https://dns.google/resolve?name={name}&type={rr}']
+    argv = ['curl', '-fsS', '--max-time', '12', f'https://dns.google/resolve?name={name}&type={rr}']
     p = run(argv)
     if p.returncode:
         return '$ ' + shlex.join(argv) + '\n' + p.stderr.rstrip() + '\n'
@@ -28,7 +28,7 @@ def dns(name, rr):
     return '$ ' + shlex.join(argv) + '\n' + json.dumps({'Status':ans['Status'],'Answer':ans.get('Answer',[])}, ensure_ascii=False) + '\n'
 
 def http(url, origin=None):
-    argv=['curl','--suppress-connect-headers','-sS','--max-time','15','-D','-','-o','-' if url.endswith('/health') and url.startswith('https:') and not origin else '/dev/null',url]
+    argv=['curl','-sS','--max-time','15','-D','-','-o','-' if url.endswith('/health') and url.startswith('https:') and not origin else '/dev/null',url]
     if origin:
         argv+=['-X','OPTIONS','-H',f'Origin: {origin}','-H','Access-Control-Request-Method: GET','-H','Access-Control-Request-Headers: authorization']
     proc=run(argv)
@@ -48,7 +48,7 @@ class Scripts(HTMLParser):
 
 def bundle():
     url='https://plataformadocente.tech/login'
-    first=['curl','--suppress-connect-headers','-fsS','--max-time','15',url]
+    first=['curl','-fsS','--max-time','15',url]
     p=run(first)
     out='$ '+shlex.join(first)+'\n'
     if p.returncode:
@@ -57,7 +57,7 @@ def bundle():
     for src in parser.scripts:
         if not src.startswith('/assets/'):
             continue
-        argv=['curl','--suppress-connect-headers','-fsS','--max-time','15',urljoin(url,src)]
+        argv=['curl','-fsS','--max-time','15',urljoin(url,src)]
         p=run(argv)
         out+='$ '+shlex.join(argv)+'\n'
         if p.returncode:
@@ -77,4 +77,4 @@ jobs.append((bundle,()))
 with concurrent.futures.ThreadPoolExecutor(max_workers=7) as pool:
     results=list(pool.map(lambda j:j[0](*j[1]),jobs))
 date=datetime.datetime.now(datetime.timezone.utc).isoformat()
-args.out.write_text('QA-12 - comprobaciones públicas sin autenticación\nUTC: '+date+'\nEntorno: Linux, curl y Python 3, desde una conexión externa con proxy de salida.\nSe conservan los estados, Location y CORS de las respuestas, así como las respuestas DNS y el resultado de inspeccionar el bundle. No se imprimen cabeceras ni credenciales de sesión.\nSe omiten las cabeceras CONNECT del proxy para mostrar los estados HTTP del destino.\n\n'+'\n'.join(results),encoding='utf-8')
+args.out.write_text('QA-12 - comprobaciones públicas sin autenticación\nUTC: '+date+'\nEntorno: Linux, curl y Python 3, desde una conexión externa con proxy de salida.\nSe conservan los estados, Location y CORS de las respuestas, así como las respuestas DNS y el resultado de inspeccionar el bundle. No se imprimen cabeceras ni credenciales de sesión.\nLas líneas HTTP 200 OK previas a una respuesta HTTPS pueden corresponder a CONNECT del proxy; el resultado de la solicitud es la última línea HTTP.\n\n'+'\n'.join(results),encoding='utf-8')
