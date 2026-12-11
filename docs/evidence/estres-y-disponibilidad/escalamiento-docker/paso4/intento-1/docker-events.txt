@@ -1,0 +1,3 @@
+2026-12-09T19:43:08.396-05:00 platform5e-scale-api-1 die exitCode=137
+2026-12-09T19:43:09.945-05:00 platform5e-scale-api-1 start
+2026-12-09T19:43:23.521-05:00 platform5e-scale-api-1 health_status: healthy

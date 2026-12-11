@@ -288,3 +288,156 @@ Desglose por endpoint (`docs/evidence/estres-y-disponibilidad/QA-18/run2-endpoin
 - **Evidencia del sondeo de recuperación (60 s):** [run2-recovery.txt](run2-recovery.txt)
 - **Registro de errores del servidor:** [run2-server-errors.txt](run2-server-errors.txt)
 - **Reporte interactivo HTML de JMeter:** Generado localmente en `backend/performance/jmeter/results/run2-report/` (excluido por `.gitignore`).
+
+---
+
+## 10. Corrida 3 — Disponibilidad, MTTR y MTBF (`run3`)
+
+Criterios definidos antes de la corrida en [criterios-mttr-mtbf.md](criterios-mttr-mtbf.md).
+
+> **No se compara directamente con `run1`, `run2c` y `run2`.** `run3` corre en un contenedor de Docker detrás de nginx
+> (pila `platform5e-scale` de la fase 2), con Locust y 1 réplica. Las corridas anteriores usaron JMeter contra Uvicorn
+> local. Cambian la herramienta, el escenario y el entorno.
+
+### 10.1. Fecha, entorno y diseño
+
+- **Fecha:** 2026-12-09, de 20:31 a 20:49 (hora local, -05:00). Intento 2; el intento 1 (19:46 a 20:04) se descartó
+  para el MTTR (ver 10.5).
+- **Código medido:** `ccc8c53` más los cambios de la fase 2 todavía sin commit (Dockerfile, compose de réplicas,
+  nginx y scripts de `backend/performance/`).
+- **Equipo:** Intel Core i3-1005G1 (2 núcleos, 4 hilos), 7,79 GB de RAM, Windows 10 Pro. Docker Desktop con WSL2
+  (Engine 28.0.4), VM de 4 CPU y 3,99 GB. Python, Locust y las salidas corrieron desde C:, y se copiaron a esta carpeta
+  con verificación SHA-256.
+- **Pila:** `backend/docker-compose.scale.yml` con **1 réplica** de la API, PostgreSQL con pgvector y nginx en
+  `http://localhost:8080`. `LLM_PROVIDER=rules`, `EMBEDDINGS_ENABLED=false`, `MEDIA_GENERATION_ENABLED=false`,
+  `TOPIC_SEARCH_ENABLED=false`, `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=0`, sin claves de IA. Nunca contra producción.
+- **Carga fija:** Locust con el `locustfile.py` de la fase 2, **35 usuarios** (el 70 % de la carga máxima conforme
+  válida con 1 réplica, 50 usuarios), durante **16 min** de carga estable.
+- **Fallas inyectadas:** 3 `kill -9` al proceso de la API desde la VM de Docker, a los 180, 420 y 660 s de carga estable
+  (separados unos 4 min). Docker reinició el contenedor solo las 3 veces (`RestartCount` 0 → 3).
+- **Monitor:** `monitor_availability.py` por el balanceador (`/health`), un sondeo cada 1 s a intervalo fijo, sin
+  esperar la respuesta anterior y con 10 s de tiempo límite por sondeo. Registra la hora de envío y la de respuesta.
+- **Comando** (PowerShell, desde `backend/`):
+
+```powershell
+$env:PYTHONUTF8 = "1"
+.venv\Scripts\python performance\run_scaling_events.py availability --users 35 --duration 960 `
+    --injections-at 180 420 660 --target api-1 --out-dir ..\docs\evidence\estres-y-disponibilidad\QA-18\run3
+```
+
+### 10.2. Las 3 caídas
+
+Hora local. La muerte que ve el tráfico llega antes que la que registra Docker.
+
+| | Caída 1 | Caída 2 | Caída 3 |
+| :--- | :--- | :--- | :--- |
+| `kill -9` emitido | 20:34:56.860 | 20:38:56.825 | 20:42:54.021 |
+| Primer fallo de la carga | 20:34:57.845 (+1,0 s) | 20:39:00.086 (+3,3 s) | 20:42:55.147 (+1,1 s) |
+| Primer sondeo de `/health` sin 200 | 20:34:59.594 | 20:38:58.513 | 20:42:55.554 |
+| `die` de Docker | 20:35:01.820 | 20:39:00.774 | 20:42:58.865 |
+| `start` de Docker | 20:35:04.188 | 20:39:01.317 | 20:42:59.712 |
+| Uvicorn arrancado («Started server process») | 20:35:10.369 (+6,2 s desde `start`) | 20:39:04.140 (+2,8 s) | 20:43:00.096 (+0,4 s) |
+| Primer `/health` con 200 por nginx | 20:35:11.358 | 20:39:04.357 | 20:43:03.550 |
+| Último fallo de la carga | 20:35:10.392 | 20:39:04.147 | 20:43:03.023 |
+| healthy de Docker | 20:35:15.626 | 20:39:08.789 | 20:43:02.624 |
+| Caída por `/health` (primer no-200 → primer 200; solo referencia) | 11,76 s | 5,84 s | 8,00 s |
+| **Caída con el criterio del monitor** | **13,97 s** | **9,85 s** | **8,99 s** |
+| Muerte → healthy según Docker (solo referencia) | 14,38 s | 8,25 s | 4,41 s |
+| Mayor intervalo entre envíos de sondeo | 2,24 s | 1,16 s | 1,01 s |
+| ¿Vale para el MTTR? (límite 2 s) | **No** | Sí | Sí |
+| Host ±30 s de la muerte: CPU media / memoria mínima | 62 % / 975 MB | 57 % / 1 177 MB | 64 % / 965 MB |
+
+El criterio del monitor da una caída por cerrada en el primer sondeo con 200 en menos de 1 s seguido de 30 s limpios
+(menos del 1 % de errores en la carga). Por eso dura algo más que el tramo de `/health` sin 200. Healthcheck del
+contenedor: `Interval` 5 s, `Timeout` 3 s, `StartPeriod` 20 s, `Retries` 3.
+
+**Por qué la caída 1 no vale para el MTTR.** El sondeo programado para las 20:34:58.36 salió a las 20:34:59.594, 1,2 s
+tarde, y el siguiente 13 ms después: el proceso del monitor se detuvo un momento, 1,5 s después de emitir el `kill -9`,
+mientras el `docker run … kill` arrancaba su contenedor en el equipo. La coincidencia no demuestra la causa. Entre el
+último 200 (20:34:57.357) y el primer sondeo sin 200 pasaron 2,24 s sin observación, así que la regla, definida antes
+de la corrida, la deja fuera. En toda la corrida, 1 de los 1 088 intervalos entre envíos superó 2 s.
+
+### 10.3. MTTR, MTBF y disponibilidad
+
+**El MTTR usa el criterio del monitor** (sección 2 de [criterios-mttr-mtbf.md](criterios-mttr-mtbf.md)): cada caída dura desde el primero de 2 sondeos seguidos sin 200 hasta el primer sondeo con 200 en menos de 1 s seguido de 30 s limpios. Con las caídas válidas, **9,85 s y 8,99 s → MTTR oficial de 9,42 s**. Los tiempos «primer no-200 → primer 200» de `/health` (11,76, 5,84 y 8,00 s) y los de Docker (muerte → healthy) van **solo como referencia**: no entran en el cálculo.
+
+| Medida | Valor | Cómo se calcula |
+| :--- | :---: | :--- |
+| **MTTR oficial** | **9,42 s** | Media de las caídas inyectadas válidas con el criterio del monitor: (9,85 + 8,99) ÷ 2. **n = 2: es una muestra pequeña.** |
+| MTTR de referencia | 10,94 s | Media de las 3 caídas inyectadas: (13,97 + 9,85 + 8,99) ÷ 3 |
+| **MTBF** | **0 fallas espontáneas en 18,07 min de observación (MTBF > 18,07 min)** | Solo cuentan las fallas espontáneas; las caídas inyectadas no cuentan para el MTBF |
+| **Disponibilidad con fallas inyectadas cada 4 min** | **96,97 %** | Tiempo en servicio ÷ tiempo observado (1 051,38 s de 1 084,19 s). **No es la disponibilidad real del sistema:** las 3 caídas las provocó la prueba |
+
+- `run3-summary.md` y la gráfica `run3-availability.png` los genera el monitor, que todavía no aplica la regla de
+  huecos: su MTTR es el de referencia (10,94 s). El MTTR oficial sale de `run3-probe-check.csv`
+  (`run_scaling_events.py probe-check`).
+- **Carga durante la ventana estable:** 20 686 peticiones, 21,61 req/s, p50 34 ms, p95 357 ms, 399 fallos (1,93 %):
+  360 respuestas 502, 38 respuestas 504 y 1 conexión cortada. Todos los fallos ocurrieron dentro de las 3 caídas.
+- No hubo pedidos de generación vencidos en Locust («el pedido no terminó en 120 s»). No se consultó en la base cuántos
+  pedidos quedaron `interrupted` en este intento: la pila se reinició para el paso 4 antes de consultarla.
+
+![Latencia de /health y estado del servicio en run3](run3/run3-availability.png)
+
+### 10.4. Validez de los dos instrumentos
+
+- **Monitor de `/health` (del que sale el MTTR):** un intervalo de más de 2 s entre envíos de sondeo durante una caída
+  invalida esa caída. Se aplicó a la caída 1.
+- **Muestreo de recursos (CPU y memoria del host, `docker stats`, memoria de la VM, PostgreSQL, Locust):** tuvo
+  5 huecos de 5,2 a 6,0 s fuera de las caídas, entre 20:35:47 y 20:38:22. Se informan como **limitación del muestreo
+  de recursos**, sin efecto en el MTTR. Causa probable:
+  - bajo carga, cada vuelta del muestreador dura entre 4 y 4,7 s (`docker stats`, la memoria de la VM y la consulta a
+    PostgreSQL), así que cualquier segundo extra supera los 5 s;
+  - el muestreador de procesos del host corre en el mismo proceso de Python y 3 de los 5 huecos empiezan justo cuando
+    toma su muestra (unos 0,7 s de CPU).
+- **No hubo saturación del equipo:** CPU media del host por minuto entre 50 y 67 %, memoria disponible mínima de
+  456 MB, sin swap en la VM. Ningún proceso de Windows ajeno a la pila superó el 50 % de la CPU total durante un
+  minuto (`run3-locust/host-processes.csv`). Como referencia, tampoco ninguno superó medio núcleo durante un minuto:
+  los picos fueron de una aplicación de desarrollo (44 %), VS Code (32 %), Microsoft Defender (31 %) y `System` (28 %), siempre
+  pasajeros.
+- **La regla estricta del paso 2 sigue vigente.** Allí se comparaba el rendimiento de 1 y 2 réplicas, y un hueco de
+  muestreo indica que el equipo se trabó y pudo afectar el p95 o las req/s del escalón. Por eso allí la comparación
+  válida de 1 y 2 réplicas es solo la de 50 usuarios; las de 25, 100 y 200 usuarios (incluido el +36 % de req/s y el
+  −25 % de p95 con 200 usuarios) son resultados exploratorios, y la evidencia válida de la mejora con 2 réplicas es el
+  paso 3 ([README de escalamiento](../escalamiento-docker/README.md#comparación-válida-y-comparación-exploratoria)).
+  En `run3` el resultado no depende del muestreo de recursos, sino del monitor de `/health`.
+- **Mejora pendiente:** separar el muestreador de procesos en su propio proceso. No se implementó en esta fase.
+
+### 10.5. Intento 1 (descartado para el MTTR)
+
+En el intento 1, el monitor esperaba la respuesta de cada sondeo antes de enviar el siguiente, y los `/health` lentos
+abrieron intervalos de 6,76 s y 2,07 s en las caídas 1 y 3. Solo valió la caída 2 (8,00 s). Además:
+
+- **El equipo se saturó entre 19:48 y 19:52** (CPU del host de 88 a 98 %, memoria mínima de 319 MB), y la caída 1 tardó
+  mucho más: el kill tardó 7 s en surtir efecto y Uvicorn 29,7 s en arrancar. No se pudo identificar qué saturó el
+  equipo. Por eso el intento 2 agregó los 5 procesos de Windows con más CPU al muestreo.
+- **El kill 1 interrumpió 21 pedidos de generación** (2 en proceso y 19 en cola). Al reiniciar, la API los marcó
+  `interrupted` con un mensaje para el docente. Locust solo contó 5 como fallo, porque considera `interrupted` un
+  estado final.
+
+Detalle en [run3/intento-1/diagnostico.md](run3/intento-1/diagnostico.md).
+
+### 10.6. Limitaciones
+
+- **Muestra pequeña:** el MTTR oficial sale de 2 caídas válidas.
+- **Un solo equipo:** Locust, el monitor y la pila corren en el mismo equipo portátil. Las cifras no se trasladan a
+  Render ni a Neon.
+- **Caída del proceso, no del equipo:** `kill -9` simula un fallo del proceso de la API (como el OOM killer). No cubre
+  la caída de la base de datos, de nginx ni de la VM.
+- **Trabajo de generación en el proceso de la API:** si el proceso muere, los pedidos en curso o en cola se
+  interrumpen y el docente tiene que volver a pedirlos.
+
+### 10.7. Archivos de evidencia
+
+- **Resumen del monitor y caídas:** [run3/run3-summary.md](run3/run3-summary.md), [run3/run3-incidents.csv](run3/run3-incidents.csv)
+- **Revisión de huecos del monitor (MTTR oficial):** [run3/run3-probe-check.csv](run3/run3-probe-check.csv)
+- **Sondeos a `/health` (hora de envío y de respuesta):** [run3/run3-health-raw.csv](run3/run3-health-raw.csv) y, con el estado evaluado, [run3/run3-health.csv](run3/run3-health.csv)
+- **Inyecciones y recuperación según Docker:** [run3/run3-injections.csv](run3/run3-injections.csv), [run3/run3-recovery-docker.csv](run3/run3-recovery-docker.csv), [run3/run3-docker-events.txt](run3/run3-docker-events.txt)
+- **Arranque de Uvicorn:** [run3/run3-api-startup.log](run3/run3-api-startup.log)
+- **Gráfica:** [run3/run3-availability.png](run3/run3-availability.png)
+- **Carga y recursos:** `run3/run3-locust/` (`requests.csv.gz`, `nginx.log.gz`, `resources.csv`, `host-processes.csv`, `connections.csv` y CSV de Locust)
+- **Integridad:** [run3/sha256sums.txt](run3/sha256sums.txt)
+- **Intento 1:** [run3/intento-1/](run3/intento-1/)
+
+### 10.8. Anonimización (10/12/2026)
+
+Anonimización (10/12/2026): en los registros crudos de `run3/` (y de su `intento-1/`) se reemplazó la ruta local de la carpeta temporal donde corrieron las pruebas por `<carpeta-temporal>` y el nombre de usuario de Windows por `<usuario>`. En `run3/run3-locust/host-processes.csv` y en la sección 10.4, el nombre de un proceso de escritorio ajeno a la pila se reemplazó por «aplicación de desarrollo». Se hizo para no publicar datos personales del equipo ni nombres de herramientas locales. Los datos medidos no cambian: tiempos, estados, porcentajes de CPU y memoria quedan igual, y los `sha256sums.txt` se actualizaron para los archivos modificados.

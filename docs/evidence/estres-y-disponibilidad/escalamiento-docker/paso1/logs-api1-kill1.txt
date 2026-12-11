@@ -1,0 +1,8 @@
+2026-12-09T19:25:58.461081466Z INFO:     Shutting down
+2026-12-09T19:25:58.561772633Z INFO:     Waiting for application shutdown.
+2026-12-09T19:25:58.562532578Z INFO:     Application shutdown complete.
+2026-12-09T19:25:58.563076511Z INFO:     Finished server process [1]
+2026-12-09T19:26:03.929223072Z INFO:     Started server process [1]
+2026-12-09T19:26:03.929268075Z INFO:     Waiting for application startup.
+2026-12-09T19:26:03.960814936Z INFO:     Application startup complete.
+2026-12-09T19:26:03.962418941Z INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

@@ -1,0 +1,4 @@
+19:41:07 pila lista con 2 réplica(s) en 21 s
+19:43:08 kill -9 a platform5e-scale-api-1 (PID 62010, RestartCount 0) a las 2026-12-09T19:43:02.597-05:00
+19:43:23 platform5e-scale-api-1: RestartCount 0 → 1, muerte → healthy 15.64 s
+19:46:06 Fin del paso 4.

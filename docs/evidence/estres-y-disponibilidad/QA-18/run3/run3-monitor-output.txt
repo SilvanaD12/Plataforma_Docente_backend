@@ -1,0 +1,1 @@
+incidents=3 injected=0 MTTR=10.61 MTBF=350.79 summary=<carpeta-temporal>\run2\events2\run3\run3-summary.md

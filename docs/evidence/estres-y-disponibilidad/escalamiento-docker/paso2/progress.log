@@ -1,0 +1,27 @@
+16:50:55 línea base del host en reposo: 60 s con la pila detenida
+16:51:55 línea base: CPU media 17.3 %, memoria disponible media 765 MB (mín. 543 MB)
+16:52:13 pila lista con 1 réplica(s) en 17 s
+16:52:13 1 réplica(s), 25 usuarios: Locust arranca (2026-12-09T16:52:13)
+16:55:28   → p95 264 ms, errores 0.00%, 15.7 req/s, cumple: True, válido: False 2 hueco(s) de muestreo de más de 5 s (máx. 5.8 s)
+16:55:51 pila lista con 2 réplica(s) en 23 s
+16:55:51 2 réplica(s), 25 usuarios: Locust arranca (2026-12-09T16:55:51)
+16:59:09   → p95 108 ms, errores 0.00%, 16.0 req/s, cumple: True, válido: True
+16:59:30 pila lista con 1 réplica(s) en 22 s
+16:59:30 1 réplica(s), 50 usuarios: Locust arranca (2026-12-09T16:59:30)
+17:02:58   → p95 348 ms, errores 0.00%, 30.9 req/s, cumple: True, válido: True
+17:03:19 pila lista con 2 réplica(s) en 21 s
+17:03:19 2 réplica(s), 50 usuarios: Locust arranca (2026-12-09T17:03:19)
+17:06:51   → p95 357 ms, errores 0.00%, 31.5 req/s, cumple: True, válido: True
+17:07:13 pila lista con 1 réplica(s) en 22 s
+17:07:13 1 réplica(s), 100 usuarios: Locust arranca (2026-12-09T17:07:13)
+17:11:10   → p95 2 379 ms, errores 0.00%, 51.5 req/s, cumple: True, válido: False 2 hueco(s) de muestreo de más de 5 s (máx. 5.7 s)
+17:11:31 pila lista con 2 réplica(s) en 21 s
+17:11:31 2 réplica(s), 100 usuarios: Locust arranca (2026-12-09T17:11:31)
+17:15:27   → p95 728 ms, errores 0.00%, 58.0 req/s, cumple: True, válido: True
+17:15:48 pila lista con 1 réplica(s) en 21 s
+17:15:48 1 réplica(s), 200 usuarios: Locust arranca (2026-12-09T17:15:48)
+17:20:46   → p95 3 277 ms, errores 0.00%, 62.3 req/s, cumple: True, válido: False 1 hueco(s) de muestreo de más de 5 s (máx. 5.5 s)
+17:21:09 pila lista con 2 réplica(s) en 22 s
+17:21:09 2 réplica(s), 200 usuarios: Locust arranca (2026-12-09T17:21:09)
+17:26:09   → p95 2 451 ms, errores 0.00%, 84.8 req/s, cumple: True, válido: True
+17:26:09 Fin del paso 2.

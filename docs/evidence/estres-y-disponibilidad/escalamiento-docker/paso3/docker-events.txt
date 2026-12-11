@@ -1,0 +1,5 @@
+2026-12-09T19:37:42.337-05:00 platform5e-scale-api-2 create
+2026-12-09T19:37:43.432-05:00 platform5e-scale-migrate-1 start
+2026-12-09T19:37:43.904-05:00 platform5e-scale-migrate-1 die exitCode=0
+2026-12-09T19:37:44.275-05:00 platform5e-scale-api-2 start
+2026-12-09T19:37:50.560-05:00 platform5e-scale-api-2 health_status: healthy

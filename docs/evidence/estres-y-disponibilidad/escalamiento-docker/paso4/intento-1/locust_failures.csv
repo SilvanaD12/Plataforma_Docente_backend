@@ -1,0 +1,4 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /api/v1/generation-requests,CatchResponseError('HTTP 502'),4,2026-12-10T00:43:06Z,2026-12-10T00:43:06Z
+POST,POST /api/v1/generation-plans,CatchResponseError('HTTP 502'),6,2026-12-10T00:43:06Z,2026-12-10T00:43:06Z
+POST,POST /api/v1/generation-plans/[id]/approve,CatchResponseError('HTTP 502'),2,2026-12-10T00:43:06Z,2026-12-10T00:43:06Z

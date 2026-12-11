@@ -1,0 +1,35 @@
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/v1/courses                                                             1785     0(0.00%) |     79       7    2206     14 |    8.71        0.00
+GET      GET /api/v1/documents/search                                                    1762     0(0.00%) |     92       9    2264     20 |    8.60        0.00
+GET      GET /api/v1/generation-requests/[id]                                             637     0(0.00%) |     78      10    2105     22 |    3.11        0.00
+POST     POST /api/v1/generation-plans                                                    637     0(0.00%) |    229      32    2621    110 |    3.11        0.00
+POST     POST /api/v1/generation-plans/[id]/approve                                       636     0(0.00%) |     54      12    2244     33 |    3.10        0.00
+POST     POST /api/v1/generation-requests                                                 636     0(0.00%) |    136      35    2402    100 |    3.10        0.00
+PEDIDO   [pedido completo] creado→final                                                   633     0(0.00%) |   1230    1050    3721   1100 |    3.09        0.00
+POST     [preparación] POST /api/v1/accounts                                               50     0(0.00%) |    122      69     300    100 |    0.24        0.00
+POST     [preparación] POST /api/v1/courses                                                50     0(0.00%) |     32      14     177     20 |    0.24        0.00
+POST     [preparación] POST /api/v1/documents                                              50     0(0.00%) |     66      20     163     67 |    0.24        0.00
+POST     [preparación] POST /api/v1/documents/[id]/process                                 50     0(0.00%) |     52      22     395     36 |    0.24        0.00
+POST     [preparación] POST /api/v1/sessions                                               50     0(0.00%) |     97      57     204     79 |    0.24        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6976     0(0.00%) |    203       7    3721     33 |   34.05        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/v1/courses                                                                    14     21     28     35     64    360   1300   1600   2100   2200   2200   1785
+GET      GET /api/v1/documents/search                                                           20     28     38     46     87    480   1300   1700   2200   2300   2300   1762
+GET      GET /api/v1/generation-requests/[id]                                                   22     30     39     49     78    130   1400   1700   2100   2100   2100    637
+POST     POST /api/v1/generation-plans                                                         110    140    170    190    360   1300   1800   2100   2600   2600   2600    637
+POST     POST /api/v1/generation-plans/[id]/approve                                             33     53     61     67     93    120    180    240   2200   2200   2200    636
+POST     POST /api/v1/generation-requests                                                      100    130    150    170    220    260    310    440   2400   2400   2400    636
+PEDIDO   [pedido completo] creado→final                                                       1100   1200   1200   1200   1300   1400   2900   3200   3700   3700   3700    633
+POST     [preparación] POST /api/v1/accounts                                                   100    130    160    160    200    230    300    300    300    300    300     50
+POST     [preparación] POST /api/v1/courses                                                     20     25     30     34     62    140    180    180    180    180    180     50
+POST     [preparación] POST /api/v1/documents                                                   67     68     70     71     77     97    160    160    160    160    160     50
+POST     [preparación] POST /api/v1/documents/[id]/process                                      36     41     47     55    100    140    400    400    400    400    400     50
+POST     [preparación] POST /api/v1/sessions                                                    79    100    130    130    160    190    200    200    200    200    200     50
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             33     77    100    130   1100   1200   1400   1800   3200   3700   3700   6976
+

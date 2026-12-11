@@ -1,0 +1,4 @@
+timestamp,container,pid,restart_count_before,method
+2026-12-09T20:34:56.860-05:00,platform5e-scale-api-1,19015,0,docker run --rm --pid=host nginx:1.28.0-alpine kill -9 <PID>
+2026-12-09T20:38:56.825-05:00,platform5e-scale-api-1,25220,1,docker run --rm --pid=host nginx:1.28.0-alpine kill -9 <PID>
+2026-12-09T20:42:54.021-05:00,platform5e-scale-api-1,31699,2,docker run --rm --pid=host nginx:1.28.0-alpine kill -9 <PID>

@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>
+2026-12-09T19:39:48Z <Greenlet at 0x22fdb750d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x0000022FDB75DD00>>> failed with UnicodeEncodeError
+
+[2026-12-09 14:39:48,519] DESKTOP-UARS5B2/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x22fdb750d60: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x0000022FDB75DD00>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1171, in stats_writer
+    self._requests_data_rows(self.requests_csv_writer)
+    ^^^^^^^^^^^^^^^^^
+  File "E:\Juan_Ciclo_2026\tallerintegrador\Plataforma_Docente_backend\backend\.venv\Lib\site-packages\locust\stats.py", line 1050, in _requests_data_rows
+    csv_writer.writerow(
+    ^^^^^^^^^^^^^^^^^
+  File "C:\Users\<usuario>\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+    ^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 31: character maps to <undefined>
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /api/v1/courses                                                              906     0(0.00%) |     16       7     122     12 |    4.71        0.00
+GET      GET /api/v1/documents/search                                                     935     0(0.00%) |     22       9     148     16 |    4.86        0.00
+GET      GET /api/v1/generation-requests/[id]                                             295     0(0.00%) |     25      11     126     19 |    1.53        0.00
+POST     POST /api/v1/generation-plans                                                    296     0(0.00%) |    107      37     384     97 |    1.54        0.00
+POST     POST /api/v1/generation-plans/[id]/approve                                       296     0(0.00%) |     32      12     169     22 |    1.54        0.00
+POST     POST /api/v1/generation-requests                                                 296     0(0.00%) |    100      29     314     88 |    1.54        0.00
+PEDIDO   [pedido completo] creado→final                                                   295     0(0.00%) |   1134    1050    1332   1100 |    1.53        0.00
+POST     [preparación] POST /api/v1/accounts                                               25     0(0.00%) |    123      81     164    120 |    0.13        0.00
+POST     [preparación] POST /api/v1/courses                                                25     0(0.00%) |     23      11      43     21 |    0.13        0.00
+POST     [preparación] POST /api/v1/documents                                              25     0(0.00%) |     72      23     101     76 |    0.13        0.00
+POST     [preparación] POST /api/v1/documents/[id]/process                                 25     0(0.00%) |     49      26      81     48 |    0.13        0.00
+POST     [preparación] POST /api/v1/sessions                                               25     0(0.00%) |    110      62     278     94 |    0.13        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3444     0(0.00%) |    133       7    1332     21 |   17.90        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /api/v1/courses                                                                    12     15     18     20     29     41     56     64    120    120    120    906
+GET      GET /api/v1/documents/search                                                           16     19     23     26     41     57     78    110    150    150    150    935
+GET      GET /api/v1/generation-requests/[id]                                                   19     23     29     34     47     70     87    100    130    130    130    295
+POST     POST /api/v1/generation-plans                                                          97    110    110    120    150    200    240    330    380    380    380    296
+POST     POST /api/v1/generation-plans/[id]/approve                                             22     30     41     48     62     75    100    140    170    170    170    296
+POST     POST /api/v1/generation-requests                                                       88     97    110    120    140    170    230    240    310    310    310    296
+PEDIDO   [pedido completo] creado→final                                                       1100   1100   1100   1200   1200   1200   1300   1300   1300   1300   1300    295
+POST     [preparación] POST /api/v1/accounts                                                   120    150    150    150    160    160    160    160    160    160    160     25
+POST     [preparación] POST /api/v1/courses                                                     21     23     27     29     38     40     43     43     43     43     43     25
+POST     [preparación] POST /api/v1/documents                                                   76     78     80     81     83     83    100    100    100    100    100     25
+POST     [preparación] POST /api/v1/documents/[id]/process                                      48     53     54     60     76     77     81     81     81     81     81     25
+POST     [preparación] POST /api/v1/sessions                                                    94    100    100    110    210    250    280    280    280    280    280     25
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             21     46     81     91    160   1100   1200   1200   1300   1300   1300   3444
+
