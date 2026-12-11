@@ -36,7 +36,7 @@
 - **1 réplica(s):** máxima conforme = 50 usuarios; punto de quiebre = no se alcanzó en los escalones probados.
 - **2 réplica(s):** máxima conforme = 200 usuarios; punto de quiebre = no se alcanzó en los escalones probados.
 
-## Conclusión aceptada (2026-12-09)
+## Conclusión aceptada (2026-12-09; comparación válida y exploratoria separadas el 2026-12-11)
 
 > Nota agregada después de la corrida. Las tablas de arriba son las que generó el script y no se cambiaron.
 
@@ -46,6 +46,18 @@
   estable tuvo huecos de muestreo de 5,5 a 5,8 s (el límite es 5 s). Se dejan en las tablas con sus valores y el motivo:
   - cumplen el criterio de p95 y de errores;
   - no cuentan para la carga máxima conforme.
+- **Comparación válida de 1 y 2 réplicas:** solo con **50 usuarios**, la única carga en la que los dos escalones son
+  válidos. No hay diferencia apreciable: 30,9 frente a 31,5 req/s y p95 de 348 frente a 357 ms.
+- **Comparación exploratoria:** 25, 100 y 200 usuarios, porque el escalón de 1 réplica es inválido (huecos de 5,8, 5,7
+  y 5,5 s). Resultados exploratorios con 2 réplicas frente a 1, que no se presentan como resultado válido:
+  - 25 usuarios: 16,0 frente a 15,7 req/s; p95 de 108 frente a 264 ms;
+  - 100 usuarios: +13 % de req/s (58,0 frente a 51,5) y −69 % de p95 (728 frente a 2 379 ms);
+  - 200 usuarios: +36 % de req/s (84,8 frente a 62,3) y −25 % de p95 (2 451 frente a 3 277 ms).
+- **Evidencia válida de la mejora con 2 réplicas:** el paso 3 (válido, sin huecos). En la misma corrida, con
+  100 usuarios, al entrar la segunda réplica el p50 bajó de 379 a 154 ms y el p95 de 1 050 a 799 ms
+  ([`../paso3/resultados-paso3.md`](../paso3/resultados-paso3.md)).
+- **Gráfica:** [`comparacion.png`](comparacion.png) se volvió a dibujar el 2026-12-11 desde `results.json`, con los
+  escalones inválidos en tramo discontinuo y la etiqueta «inválido». Los datos no cambiaron.
 - **No se repitieron.** Cerca de cada hueco, el p95 fue más alto que el del escalón completo:
 
   | Escalón | p95 cerca del hueco | p95 del escalón |

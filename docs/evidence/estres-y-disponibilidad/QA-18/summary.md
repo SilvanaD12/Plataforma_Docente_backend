@@ -365,7 +365,7 @@ de la corrida, la deja fuera. En toda la corrida, 1 de los 1 088 intervalos entr
 | :--- | :---: | :--- |
 | **MTTR oficial** | **9,42 s** | Media de las caídas inyectadas válidas con el criterio del monitor: (9,85 + 8,99) ÷ 2. **n = 2: es una muestra pequeña.** |
 | MTTR de referencia | 10,94 s | Media de las 3 caídas inyectadas: (13,97 + 9,85 + 8,99) ÷ 3 |
-| **MTBF** | **> 18,07 min** | 0 fallas espontáneas en 18,07 min de observación. Las caídas inyectadas no cuentan para el MTBF |
+| **MTBF** | **0 fallas espontáneas en 18,07 min de observación (MTBF > 18,07 min)** | Solo cuentan las fallas espontáneas; las caídas inyectadas no cuentan para el MTBF |
 | **Disponibilidad con fallas inyectadas cada 4 min** | **96,97 %** | Tiempo en servicio ÷ tiempo observado (1 051,38 s de 1 084,19 s). **No es la disponibilidad real del sistema:** las 3 caídas las provocó la prueba |
 
 - `run3-summary.md` y la gráfica `run3-availability.png` los genera el monitor, que todavía no aplica la regla de
@@ -395,8 +395,11 @@ de la corrida, la deja fuera. En toda la corrida, 1 de los 1 088 intervalos entr
   los picos fueron de una aplicación de desarrollo (44 %), VS Code (32 %), Microsoft Defender (31 %) y `System` (28 %), siempre
   pasajeros.
 - **La regla estricta del paso 2 sigue vigente.** Allí se comparaba el rendimiento de 1 y 2 réplicas, y un hueco de
-  muestreo indica que el equipo se trabó y pudo afectar el p95 o las req/s del escalón. En `run3` el resultado no
-  depende del muestreo de recursos, sino del monitor de `/health`.
+  muestreo indica que el equipo se trabó y pudo afectar el p95 o las req/s del escalón. Por eso allí la comparación
+  válida de 1 y 2 réplicas es solo la de 50 usuarios; las de 25, 100 y 200 usuarios (incluido el +36 % de req/s y el
+  −25 % de p95 con 200 usuarios) son resultados exploratorios, y la evidencia válida de la mejora con 2 réplicas es el
+  paso 3 ([README de escalamiento](../escalamiento-docker/README.md#comparación-válida-y-comparación-exploratoria)).
+  En `run3` el resultado no depende del muestreo de recursos, sino del monitor de `/health`.
 - **Mejora pendiente:** separar el muestreador de procesos en su propio proceso. No se implementó en esta fase.
 
 ### 10.5. Intento 1 (descartado para el MTTR)

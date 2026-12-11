@@ -81,7 +81,8 @@ e94f77075e73be5dc796c7321a19602fb2a36f87a8dc60d4716da88b3900b24a  r2-u200/metric
 cea0720ab93ea00bf7a0c9312cdae28fa21c881c368e7ef097f0c8b8ca4260b9  r2-u200/requests.csv.gz
 37098d8a0acd3e0375c7c8976d35c90d295bc153202e0df086733585359727c7  r2-u200/resources.csv
 97093ab21d6c3f2805c94ec50bbd0266d0030d1343d7aa61153bdf73ebcbf049  r2-u200/upstreams.json
-c3769373ff4db20c15e3f95abb503cca60e69e1ff9a9e246951731966470570d  resultados-paso2.md
+dac8cc5617be9f8bf702d363aad4bc7087cf543c154753a94dbfc429849a5741  resultados-paso2.md
 2d8ec7d6f9b3a6b3788cc46f43a794081c41698c52dc78bc8d35cf02acecde4b  results.json
-# resultados-paso2.md se actualizó después de la copia (sección «Conclusión aceptada»); su hash es el del archivo actualizado.
-29ce0d1d5d17bdb9be30bf911dc82fdabfadd9e523b6c2e22231cd05340b00d0 *comparacion.png
+# resultados-paso2.md se actualizó después de la copia (sección «Conclusión aceptada», el 2026-12-09 y el 2026-12-11); su hash es el del archivo actualizado.
+# comparacion.png se volvió a dibujar el 2026-12-11 con compare-chart desde el mismo results.json (escalones inválidos marcados); su hash es el de la gráfica nueva.
+47ba1b46a3f71f3e220c712c473857c4c93fdf9269bc6093edca984e96475282 *comparacion.png

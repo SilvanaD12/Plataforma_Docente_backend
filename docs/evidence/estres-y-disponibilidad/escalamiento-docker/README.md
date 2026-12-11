@@ -11,13 +11,17 @@ qué pasa cuando se suma una réplica bajo carga y cuando una réplica cae. Todo
 
 - **Carga máxima medida:** 200 usuarios con 2 réplicas, sin punto de quiebre.
 - **Carga máxima conforme válida con 1 réplica:** 50 usuarios.
-- **Con 200 usuarios, 2 réplicas atienden un 36 % más que 1** (84,8 frente a 62,3 req/s), con un p95 un 25 % menor
-  (2 451 frente a 3 277 ms). Los escalones de 1 réplica con 100 y 200 usuarios son inválidos por huecos de muestreo:
-  sus valores se muestran, pero no cuentan para la carga máxima conforme.
+- **Comparación válida de 1 y 2 réplicas (paso 2): solo con 50 usuarios**, la única carga en la que los dos escalones
+  son válidos. A esa carga no hay diferencia apreciable: 30,9 frente a 31,5 req/s y p95 de 348 frente a 357 ms.
+- **Comparación exploratoria (paso 2): 25, 100 y 200 usuarios.** El escalón de 1 réplica es inválido en las tres
+  cargas (huecos de muestreo de 5,8, 5,7 y 5,5 s; el límite es 5 s), así que sus diferencias no se presentan como
+  resultado válido. Resultados exploratorios con 2 réplicas frente a 1: +13 % de req/s y −69 % de p95 con 100 usuarios,
+  y +36 % de req/s y −25 % de p95 con 200 usuarios.
+- **Evidencia válida de la mejora con 2 réplicas: el paso 3** (válido, sin huecos). En la misma corrida, con
+  100 usuarios, al entrar la segunda réplica el p50 bajó de 379 a 154 ms y el p95 de 1 050 a 799 ms, sin errores.
 - **Qué limitó cada configuración:** con 1 réplica, el único proceso de Uvicorn y su pool de 15 conexiones a
   PostgreSQL; con 2 réplicas, la CPU del equipo (90 % con 200 usuarios).
-- **Entrada de una segunda réplica (paso 3):** healthy en 10,1 s, el reparto llega a 50/50 en unos 20 s y el p95 baja
-  de 1 050 a 799 ms, sin errores.
+- **Entrada de una segunda réplica (paso 3):** healthy en 10,1 s y el reparto llega a 50/50 en unos 20 s.
 - **Caída de una réplica con 2 réplicas (paso 4):** `/health` por el balanceador respondió 200 todo el tiempo y la
   disponibilidad durante la caída fue de 97,35 %. Los 6 errores fueron POST en curso en la réplica que cayó.
 - **Caída de la única réplica (paso 5, `run3`):** MTTR oficial de **9,42 s** (n = 2) y de referencia de 10,94 s
@@ -173,10 +177,31 @@ memoria disponible media de 765 MB (mínima 543 MB).
 
 ![p95 y req/s por carga, 1 frente a 2 réplicas](paso2/comparacion.png)
 
-[`paso2/comparacion.png`](paso2/comparacion.png): p95 (izquierda) y req/s (derecha) por número de usuarios. El marcador
-hueco indica un escalón inválido por huecos de muestreo.
+[`paso2/comparacion.png`](paso2/comparacion.png): p95 (izquierda) y req/s (derecha) por número de usuarios. Los
+escalones inválidos por huecos de muestreo llevan marcador hueco, tramo discontinuo y la etiqueta «inválido»: son solo
+exploratorios. La gráfica se volvió a dibujar el 2026-12-11 con `compare-chart` a partir del mismo `results.json`
+(antes solo el marcador hueco los distinguía); los datos no cambiaron.
+
+### Comparación válida y comparación exploratoria
+
+| Usuarios | 1 réplica | 2 réplicas | Tipo de comparación | Diferencia con 2 réplicas |
+|---|---|---|---|---|
+| 25 | Inválido (huecos de 5,8 s) | Válido | **Exploratoria** | 16,0 frente a 15,7 req/s; p95 de 108 frente a 264 ms |
+| 50 | Válido | Válido | **Válida** | Sin diferencia apreciable: 31,5 frente a 30,9 req/s; p95 de 357 frente a 348 ms |
+| 100 | Inválido (huecos de 5,7 s) | Válido | **Exploratoria** | +13 % de req/s (58,0 frente a 51,5) y −69 % de p95 (728 frente a 2 379 ms) |
+| 200 | Inválido (hueco de 5,5 s) | Válido | **Exploratoria** | +36 % de req/s (84,8 frente a 62,3) y −25 % de p95 (2 451 frente a 3 277 ms) |
+
+- **Comparación válida:** solo la de 50 usuarios, donde no hay diferencia entre 1 y 2 réplicas.
+- **Resultados exploratorios:** los de 25, 100 y 200 usuarios. Se muestran porque apuntan en la misma dirección que el
+  paso 3, pero no son resultados válidos: el escalón de 1 réplica tuvo huecos de muestreo de más de 5 s y no se
+  repitió.
+- **Evidencia válida de la mejora con 2 réplicas:** el [paso 3](#paso-3-entrada-de-la-segunda-réplica-con-100-usuarios),
+  donde en una misma corrida válida con 100 usuarios la entrada de la segunda réplica bajó el p50 de 379 a 154 ms y el
+  p95 de 1 050 a 799 ms.
 
 ### Qué limitó cada configuración
+
+Las observaciones de 1 réplica con 100 y 200 usuarios salen de escalones inválidos: son exploratorias.
 
 - **1 réplica: el proceso de Uvicorn y su pool de conexiones.**
   - La API corre en 1 solo proceso de Uvicorn. Su CPU se estancó en 132 % de un núcleo con 100 y con 200 usuarios.
@@ -206,7 +231,9 @@ hueco indica un escalón inválido por huecos de muestreo.
 
 ## Paso 3: entrada de la segunda réplica con 100 usuarios
 
-Válido, sin huecos de muestreo. Detalle en [`paso3/resultados-paso3.md`](paso3/resultados-paso3.md).
+Válido, sin huecos de muestreo. Detalle en [`paso3/resultados-paso3.md`](paso3/resultados-paso3.md). Es la
+**evidencia válida de la mejora con 2 réplicas**: compara 1 y 2 réplicas dentro de la misma corrida y con la misma
+carga.
 
 - **Orden de escalado** (`up -d --scale api=2 --no-recreate`): 19:37:41.215.
 - **Segunda réplica healthy:** 19:37:51.299, **10,08 s** después de la orden.
@@ -282,7 +309,7 @@ sección 10 de [`../QA-18/summary.md`](../QA-18/summary.md), y archivos en [`../
 - **MTTR oficial: 9,42 s** (n = 2, solo caídas válidas). Es una muestra pequeña.
 - **MTTR de referencia: 10,94 s** (n = 3).
 - **Disponibilidad con fallas inyectadas cada 4 min: 96,97 %.** No es la disponibilidad real del sistema.
-- **Fallas espontáneas:** 0 en 18,07 min (MTBF mayor que 18,07 min).
+- **MTBF:** 0 fallas espontáneas en 18,07 min de observación (MTBF > 18,07 min).
 
 ## Instrumentos de medición y reglas de validez
 
