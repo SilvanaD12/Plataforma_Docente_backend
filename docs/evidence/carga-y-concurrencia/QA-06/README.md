@@ -61,6 +61,18 @@ cp "$(ls -t evaluation/results/load-rules-*.json | head -n 1)" ../docs/evidence/
 
 Desde T021, el script crea y aprueba el plan de cada docente (`POST /api/v1/generation-plans`) antes de los envíos simultáneos. Los tiempos medidos son solo los de `POST /api/v1/generation-requests`.
 
+## Qué hace el script
+
+`backend/scripts/measure_generation_load.py --teachers 5` mide qué pasa cuando varios docentes generan al mismo tiempo:
+
+1. **Preparación.** Crea 5 cuentas separadas (el correo de `EVAL_EMAIL` con `.carga1` a `.carga5`), cada una con su curso, su unidad y su material procesado.
+2. **Plan.** Para cada docente crea y aprueba un plan de 8 tipos × 5 recursos (`POST /api/v1/generation-plans` y `/approve`). Se hace antes de medir, así que no entra en los tiempos.
+3. **Envío simultáneo.** Abre un hilo por docente y los suelta a la vez con una barrera, para que los 5 `POST /api/v1/generation-requests` lleguen juntos. De cada uno guarda el código HTTP y el tiempo de respuesta en ms.
+4. **Seguimiento.** Consulta cada pedido (`GET /api/v1/generation-requests/[id]`) hasta su estado final y guarda cuándo se creó, empezó y terminó, sus pasos y si alguno usó el respaldo o agotó el tiempo límite.
+5. **Informe.** Imprime el resumen (p50, p95 y máximo del `POST`) y guarda el detalle en `evaluation/results/load-rules-<fecha>.json`.
+
+Nunca imprime ni guarda el token de sesión, la contraseña ni claves de API.
+
 ## Resultados
 
 | Corrida | Envíos | `POST` p50 | `POST` p95 | `POST` máximo | Pedidos terminados | Creado→terminado p50 / p95 | Recursos | Pasos con respaldo | `DEADLINE_EXCEEDED` |
@@ -74,6 +86,19 @@ Desde T021, el script crea y aprueba el plan de cada docente (`POST /api/v1/gene
 - **Corrida nueva.** Cada pedido parte de un plan aprobado, así que la cantidad de recursos la fija el plan.
 - **Recursos y rechazos por repetición.** No se comparan entre las dos corridas: 125 y 50 en la original, 55 y 40 en la nueva.
 - **Tiempo de punta a punta.** Iniciado→terminado fue p50 0,6 s y p95 0,6 s en la nueva corrida.
+
+## Gráfico
+
+Tiempo de respuesta del `POST` de cada docente y duración de cada pedido, de creado a terminado, en las dos corridas. Generado con [`../graficos.py`](../graficos.py) a partir de los dos JSON de esta carpeta.
+
+![Tiempos de QA-06](graficos/qa06-tiempos.png)
+
+## Qué significan los resultados
+
+- **El docente no espera a la IA.** Los 5 `POST` respondieron entre 62 y 68 ms con 202 Accepted en la corrida nueva, muy lejos de la meta de 500 ms. El `POST` solo valida, guarda y encola el pedido; la generación ocurre en segundo plano y la interfaz muestra el avance.
+- **Resultado observado con los 5 envíos simultáneos:** cada `POST` respondió entre 62 y 68 ms.
+- **La duración de punta a punta muestra la cola de trabajo.** Hay 2 trabajadores (`GENERATION_MAX_WORKERS=2`): los dos primeros pedidos empiezan de inmediato y terminan en unos 0,7 s, y los demás esperan su turno y terminan entre 1,3 y 1,7 s. Ningún pedido se perdió ni falló.
+- **Ninguna llamada puede colgarse.** El límite de 60 s por llamada a Gemini está probado en 18 pruebas: al vencer, el paso sigue con el respaldo y el pedido termina igual. Con el generador por reglas no hubo ningún paso con respaldo ni `DEADLINE_EXCEEDED`.
 
 ## Cómo se prueba el límite de 60 s
 
@@ -95,6 +120,7 @@ Las llamadas reales a Gemini no se prueban aquí (gastan créditos). El límite 
 - `load-rules-20261204T021911Z.json`: informe del script de la corrida nueva, copiado de `backend/evaluation/results/`. Trae cada `POST` (estado y ms), cada pedido con sus pasos y el resumen (`summary.postMs`).
 - `run-20261203.log`: salida completa de consola del script en la corrida nueva.
 - `server.log`: salida de `uvicorn` durante la corrida nueva. Incluye el alta de las 5 cuentas, los planes, los 5 `POST /api/v1/generation-requests` con 202 y las consultas de estado. El `GET /api/v1/generator` del inicio es la comprobación de que el servidor estaba listo.
+- `graficos/qa06-tiempos.png`: gráfico de arriba.
 - `pytest-deadline.txt`: salida de las pruebas del tiempo límite. La ruta de la carpeta personal se cambió por `~`.
 
 ## Límites
