@@ -28,18 +28,23 @@ Resultado: **`2 passed, 1 warning in 3.56s`** (`test_rate_limit_on_expensive_rou
 - **Hardware y SO:** Windows 11 Home Single Language 64 bits (compilación 26300), procesador **AMD Ryzen 5 7235HS** (8 CPUs, ~3,2 GHz), **12 GB RAM** (`12288 MB`), GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU.
 - **Runtime:** Python `3.12.8` (`venv`), Locust (`backend/performance/locust/locustfile.py`).
 - **Ventana de medición:** `2026-11-19T08:28:47Z` a `2026-11-19T08:30:46Z` (`1 min 59 s`).
-- **Variables y perfil de ráfaga (`burst`):**
-  - `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60`
-  - `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60`
-  - Usuarios concurrentes (`-u`): `200` (`HealthUser` ~64,3 % / `TeacherUser` ~35,7 %)
-  - Tasa de aparición (`-r`): `50 usuarios/s`
-  - Duración (`-t`): `2m`
+- **Variables del backend:** `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60`, `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60`.
+- **Variables y parámetros del perfil de ráfaga en Locust:** `LOCUST_PROFILE=burst`, `-u 200` (`HealthUser` ~64,3 % / `TeacherUser` ~35,7 %), `-r 50` (`50 usuarios/s`), `-t 2m`.
 
-### Comando ejecutado
+### Comandos ejecutados
+
+1. **Arranque del servidor backend (terminal 1):**
 
 ```bash
 EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60 \
 EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60 \
+uvicorn platform5e.main:app --app-dir backend/src --host 127.0.0.1 --port 8001
+```
+
+2. **Ejecución de la ráfaga en Locust (terminal 2):**
+
+```bash
+LOCUST_PROFILE=burst \
 locust -f backend/performance/locust/locustfile.py \
   --headless \
   --host http://127.0.0.1:8001 \
@@ -49,6 +54,8 @@ locust -f backend/performance/locust/locustfile.py \
   --csv burst \
   --html burst.html
 ```
+
+*(Nota: si se ejecuta en PowerShell de Windows, definir las variables previamente con `$env:EXPENSIVE_RATE_LIMIT_MAX_REQUESTS="60"`, `$env:EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS="60"` en la terminal del backend, y `$env:LOCUST_PROFILE="burst"` en la terminal de Locust).*
 
 ### Resumen de resultados
 
