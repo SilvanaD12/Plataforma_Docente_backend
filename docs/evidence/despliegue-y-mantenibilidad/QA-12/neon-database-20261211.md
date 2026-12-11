@@ -1,24 +1,26 @@
-# Cloud Database Infrastructure (Neon PostgreSQL)
+# Infraestructura de base de datos en la nube (Neon PostgreSQL)
 
-* **Related Task:** QA-12 (`[BE] Sergio`)
-* **Measurement / Capture Date:** 2026-12-11
+- **Tarea relacionada:** QA-12 (`[BE] Sergio`)
+- **Fecha de captura:** 11/12/2026
 
-## 1. Instance & Project Configuration
+## 1. Configuración de la instancia y del proyecto
 
-* **Project Name:** `plataforma-docente-db` (`weathered-pine-283...`)
-* **Cloud Provider & Region:** AWS `US East 2 (Ohio)`
-* **Plan:** Free plan
-* **Database Engine:** PostgreSQL **18**
-* **Default Active Branch:** `production` (`br-shiny-mode-bexv...`, created on `2026-11-08 23:43:41`, never expires)
-* **Active Resources:** 1 database, 1 compute endpoint (`0.25 ↔ 2 CU` autoscaling, automatic scale-to-zero on inactivity)
-* **Point-in-Time Recovery (History Retention):** 6 hours
-* **IP Restrictions:** None configured (`None set`)
+- **Proyecto:** `plataforma-docente-db` (`weathered-pine-283...`)
+- **Proveedor y región:** AWS US East 2 (Ohio)
+- **Plan:** Gratuito
+- **Motor de base de datos:** PostgreSQL 18
+- **Rama activa y predeterminada:** `production` (`br-shiny-mode-bexv...`, creada el 08/11/2026 a las 23:43:41), sin expiración
+- **Recursos activos:** 1 base de datos y 1 instancia de cómputo
+- **Escalamiento automático:** 0,25 a 2 CU
+- **Reducción a cero por inactividad:** Automática
+- **Retención del historial:** 6 horas
+- **Restricciones de IP:** Ninguna configurada
 
-## 2. Recorded Resource Usage (since 2026-11-30)
+## 2. Uso de recursos registrado desde el 30/11/2026
 
-| Metric | Recorded Value |
-| :--- | :--- |
-| **Compute** | `3.38 CU-hrs` |
-| **Storage** | `42.21 MB` |
-| **History** | `152.24 kB` |
-| **Network Transfer** | `8.98 MB` |
+| Métrica | Valor registrado |
+| --- | --- |
+| Cómputo | 3,38 CU-hrs |
+| Almacenamiento | 42,21 MB |
+| Historial | 152,24 kB |
+| Transferencia de red | 8,98 MB |

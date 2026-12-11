@@ -278,6 +278,7 @@ El [script](verify-tech.py) consulta el DNS público (Google Public DNS), las re
 | Comprobación | Resultado observado | Estado |
 | --- | --- | --- |
 | DNS | A y ambos CNAME coinciden con la configuración de Name.com | Cumple |
+| Certificado TLS válido en frontend y API | Ambos endpoints HTTPS respondieron 200 mediante curl sin `-k`, con verificación TLS habilitada en el entorno de prueba. El frontend carga sin advertencias visibles en el navegador. | Cumple en el entorno comprobado |
 | Acceso por HTTPS | Frontend `/login`: 200; API `/health`: 200 con `{"status":"ok"}`. El navegador carga el formulario y el curso sin advertencias visibles | Cumple |
 | Redirección HTTP → HTTPS | Frontend: 308; API: 301 | Cumple |
 | Redirección de `www.plataformadocente.tech` | 308 hacia `https://plataformadocente.tech/` | Cumple |
