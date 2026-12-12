@@ -1,0 +1,18 @@
+HTTP/1.1 200 OK
+Date: Sat, 12 Dec 2026 04:15:51 GMT
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+cf-cache-status: DYNAMIC
+content-security-policy: frame-ancestors 'none'
+referrer-policy: strict-origin-when-cross-origin
+rndr-id: 0e371132-af12-4606
+Server: cloudflare
+vary: Origin
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-render-origin-server: uvicorn
+CF-RAY: a689e9093ded484e-LIM
+alt-svc: h3=":443"; ma=86400
+
+HTTP_STATUS=200

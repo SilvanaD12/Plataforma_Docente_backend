@@ -68,3 +68,7 @@ Las dos preguntas tienen el mismo nombre en el banco de Moodle («Concepto clave
 - Último run en verde de `Backend CI` y `Frontend CI` sobre `main`.
 - Protección de login: 5 intentos fallidos con un correo de prueba y el sexto en 429.
 - Flujo de usuario básico: el audio detonante (no se incluyó en esta generación) y una captura de Generación con los pasos terminados.
+
+## Actualización de dominio — 11/12/2026
+
+El dominio de referencia pasó a `https://plataformadocente.tech` (Vercel) y `https://api.plataformadocente.tech` (Render). La [validación QA-12](../QA-12/README.md) documenta DNS, HTTPS, CORS e inicio de sesión y consulta autenticada de cursos. Los comandos, capturas y resultados del 04/12 se conservan sin cambios; esta actualización no acredita una nueva ejecución de todos los smoke tests de QA-04.
