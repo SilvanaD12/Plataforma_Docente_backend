@@ -146,8 +146,10 @@ SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 3;
 - **Compatibilidad con la base:** Render revierte el código, no la base de datos. Revertir es seguro si las migraciones
   posteriores solo agregan tablas o columnas, como `20261202000001_referents.sql`. Si una migración cambia o borra
   columnas, el código anterior puede fallar: en ese caso hay que coordinar con Sergio antes de revertir.
-- **Último deploy documentado el 09/12:** `ccc8c53` (PR #101), desplegado a mano el 9/12/2026 a las 21:34 (GMT-5)
-  ([`render-05`](render-05-events.png)). El anterior documentado era `6c63b3b` (PR #84, 28/11/2026), según
+- **Último deploy documentado:** `7af1cbe` (PR #110), en vivo el 12/12/2026 a las 8:34, iniciado a mano desde el
+  panel ([`render-07`](render-07-events-20261212.png)).
+- **Deploys anteriores documentados:** `ccc8c53` (PR #101), desplegado a mano el 9/12/2026 a las 21:34 (GMT-5)
+  ([`render-05`](render-05-events.png)), y `6c63b3b` (PR #84, 28/11/2026), según
   [report.md, 4.5](../../../../specs/005-atributos-calidad/report.md#45-procedimiento-de-reversión-rollback-plan).
 - **Frontend:** en Vercel se promueve el despliegue anterior a producción (Silvana).
 
@@ -165,17 +167,17 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://api.plataformadocente.tech/docs
 | :--- | :--- | :--- |
 | `GET /health` | 200 `{"status":"ok"}` | 11/12/2026: HTTP 200 en `.tech` ([QA-12](../QA-12/README.md)) |
 | `GET /health/dependencies` | 200 con `status: "ok"` y `database`, `gemini` y `wikipedia` en `up`; 503 solo si la base está caída | 04/12/2026: `ok`, `database` 551,5 ms, `gemini` 442,1 ms y `wikipedia` 539,8 ms ([QA-04](../QA-04/README.md); criterios en [QA-02](../../fiabilidad/QA-02/README.md)) |
-| `GET /docs` | 200 (Swagger) | COMPLETAR con la fecha de la próxima comprobación |
+| `GET /docs` | 200 (Swagger) | 12/12/2026: HTTP 200 en `.tech` ([salida](../QA-04/qa04-docs-downloads.txt)) |
 | Cabeceras de seguridad (QA-08) | `x-content-type-options`, `content-security-policy` y `referrer-policy` | 11/12/2026 (hora de Lima): HTTP 200 y las tres cabeceras presentes en `.tech` ([salida](security-headers-tech-20261211.txt)). Se conserva la evidencia del 04/12 en [QA-04](../QA-04/README.md). |
 | Dominio propio con HTTPS | `api.plataformadocente.tech` responde con certificado válido | 11/12/2026: HTTPS sin desactivar verificación TLS ([QA-12](../QA-12/README.md)) |
-| Llamada autenticada | `GET /api/v1/downloads` con sesión → 200; sin sesión → 401 | COMPLETAR con fecha y captura (sin mostrar el token) |
+| Llamada autenticada | `GET /api/v1/downloads` con sesión → 200; sin sesión → 401 | 12/12/2026: sin sesión → 401 (ver [`qa04-docs-downloads.txt`](../QA-04/qa04-docs-downloads.txt)); con sesión, consulta autenticada de cursos 200 el 11/12 en [QA-12](../QA-12/README.md); `/downloads` con sesión pendiente |
 
 ## 6. Cambio de dominio a `.tech` (validado el 11/12/2026)
 
 El 10/12 Juan añadió `api.plataformadocente.tech` en Render. La verificación pública del 11/12 confirmó DNS, acceso HTTPS y el funcionamiento del frontend con la API nueva. Los dominios `.dev` continúan activos durante la transición. Las capturas del panel del 09/12 (sección 7) se conservan como evidencia histórica.
 
 - [x] **Vercel (Silvana):** dominios `plataformadocente.tech` y `www.plataformadocente.tech` configurados; www redirige con 308 al dominio principal.
-- [x] **Render (Juan) y DNS (Sergio):** CNAME api → `plataforma-docente-api.onrender.com`; el dominio nuevo responde por HTTPS sin desactivar la verificación TLS y `GET /health` devuelve 200.
+- [x] **Render (Juan) y DNS (Sergio):** CNAME api → `plataforma-docente-api.onrender.com`; el dominio nuevo responde por HTTPS sin desactivar la verificación TLS y `GET /health` devuelve 200. El 12/12/2026, Custom Domains muestra `api.plataformadocente.dev` y `api.plataformadocente.tech` en «Verified» y «Certificate Issued» (2 de 2 dominios del plan; [`render-08`](render-08-custom-domains-20261212.png)).
 - [x] **CORS (Juan):** los cuatro orígenes (.tech y .dev, con y sin www) responden 200 al preflight con su cabecera de origen correspondiente.
 - [x] **Vercel (Silvana):** `VITE_API_URL=https://api.plataformadocente.tech`, redeploy completado, bundle apuntando a la API nueva e inicio de sesión y consulta de cursos verificados.
 - [x] **Documentación:** [QA-12](../QA-12/README.md), README y report.md.
@@ -185,7 +187,7 @@ Evidencias y salidas reproducibles: [QA-12, sección 5](../QA-12/README.md).
 
 ## 7. Capturas
 
-Tomadas por Juan desde el panel de Render el 9/12/2026, sin valores de variables, tokens ni `DATABASE_URL`. En
+Tomadas por Juan desde el panel de Render el 9/12/2026 (`render-01` a `render-06`) y el 12/12/2026 (`render-07` y `render-08`), sin valores de variables, tokens ni `DATABASE_URL`. En
 `render-01` se tapó a propósito el correo de Git Credentials.
 
 | Captura | Qué muestra | Para |
@@ -196,6 +198,8 @@ Tomadas por Juan desde el panel de Render el 9/12/2026, sin valores de variables
 | [`render-04`](render-04-environment-nombres.png) `render-04-environment-nombres.png` | Environment con los **nombres** de las 9 variables y los valores ocultos | Sección 2.3 |
 | [`render-05`](render-05-events.png) `render-05-events.png` | Detalle del último deploy (`ccc8c53`, estado, duración, disparador y log de arranque). No es la lista de Events con el botón Rollback | Secciones 2.2 y 4 |
 | [`render-06`](render-06-custom-domain.png) `render-06-custom-domain.png` | Custom Domains con `api.plataformadocente.dev` verificado y el subdominio de Render habilitado | Secciones 1 y 2.2 |
+| [`render-07`](render-07-events-20261212.png) `render-07-events-20261212.png` | 12/12/2026: Events con «Deploy live» de `7af1cbe` (PR #110) a las 8:34 y su «Deploy started», iniciado a mano desde el panel | Sección 4 |
+| [`render-08`](render-08-custom-domains-20261212.png) `render-08-custom-domains-20261212.png` | 12/12/2026: Custom Domains con `api.plataformadocente.dev` y `api.plataformadocente.tech`, ambos «Verified» y «Certificate Issued» (2 de 2) | Sección 6 |
 
 ## 8. Limitaciones
 
@@ -210,7 +214,7 @@ Tomadas por Juan desde el panel de Render el 9/12/2026, sin valores de variables
 ## 9. Evidencia relacionada
 
 - [QA-02](../../fiabilidad/QA-02/README.md): diagnóstico de dependencias (`/health/dependencies`).
-- [QA-04](../QA-04/README.md): comprobaciones en producción del 04/12/2026 (salud, Neon y flujo de usuario).
+- [QA-04](../QA-04/README.md): comprobaciones en producción del 04/12/2026 (salud, Neon y flujo de usuario) y del 12/12/2026 (CI, protección de login, `/docs` y `/downloads` sin sesión).
 - [QA-12](../QA-12/README.md): dominio propio con HTTPS.
 - [report.md, sección 4](../../../../specs/005-atributos-calidad/report.md#4-lista-de-verificación-para-el-despliegue-checklist-de-producción):
   lista de verificación del despliegue.
