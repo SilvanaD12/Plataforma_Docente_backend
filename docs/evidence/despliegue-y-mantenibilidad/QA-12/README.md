@@ -246,3 +246,63 @@ Las siguientes capturas de pantalla han sido incorporadas en esta carpeta como r
 8. **Panel Issues de DevTools (04/12/2026):**
    ![Panel Issues sin problemas](frontend-issues-f12.png)
    *«No issues detected»: 0 errores, 0 advertencias y 0 avisos.*
+
+
+---
+
+## 5. Migración del dominio a `.tech` — 11/12/2026
+
+Se conserva la evidencia histórica de noviembre y del 4 de diciembre para el dominio `.dev`. Las comprobaciones de esta sección corresponden al dominio nuevo, validado el 11/12/2026. Durante la transición los dominios `.dev` siguen activos.
+
+### 5.1. Configuración y secuencia de despliegue
+
+| Componente | Configuración verificada |
+| --- | --- |
+| DNS (Name.com, Sergio) | `@` A → `216.198.79.1`; `www` CNAME → `57ee545a411b118f.vercel-dns-017.com.`; `api` CNAME → `plataforma-docente-api.onrender.com.` |
+| Frontend (Vercel, Silvana) | `plataformadocente.tech` en Production; `www.plataformadocente.tech` redirige con 308 al dominio principal |
+| Certificado frontend | Tras un fallo inicial de negociación TLS, se solicitó la emisión con `vercel certs issue plataformadocente.tech www.plataformadocente.tech`. Vercel confirmó la creación de la entrada y las comprobaciones HTTPS posteriores respondieron correctamente |
+| Backend (Render, Juan) | `https://api.plataformadocente.tech`; CORS permite los orígenes `.tech` con y sin `www`, y mantiene los dos orígenes `.dev` |
+| Redespliegue (Vercel, Silvana) | `VITE_API_URL=https://api.plataformadocente.tech` en Production; estado Ready, compilación de 18 s en la captura, desde la rama `main` (merge del PR #46 del frontend) |
+| Base de datos (Neon, Sergio) | Proyecto `plataforma-docente-db`, PostgreSQL 18, rama activa `production` usada por Render, AWS US East 2 (Ohio), plan Free; una base y un cómputo con autoscaling de 0,25 a 2 CU. [Ficha de infraestructura de Neon (11/12)](neon-database-20261211.md) |
+
+### 5.2. Comandos y salida de las comprobaciones públicas
+
+Desde la raíz del backend, en un entorno Linux con Python 3 y curl:
+
+```bash
+python3 docs/evidence/despliegue-y-mantenibilidad/QA-12/verify-tech.py --out docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-20261211.txt
+```
+
+El [script](verify-tech.py) consulta el DNS público (Google Public DNS), las redirecciones, el estado de salud, los preflight CORS y el JavaScript publicado. Usa peticiones públicas, sin credenciales ni carga concurrente de usuarios. La [salida de ejecución](comprobaciones-tech-20261211.txt) se obtuvo el 11/12/2026 a las 15:43 hora de Lima (20:43 UTC), desde una conexión externa con proxy de salida; contiene los comandos y los campos relevantes de las respuestas. Las capturas del navegador corresponden a comprobaciones manuales hechas por Silvana el mismo día.
+
+| Comprobación | Resultado observado | Estado |
+| --- | --- | --- |
+| DNS | A y ambos CNAME coinciden con la configuración de Name.com | Cumple |
+| Certificado TLS válido en frontend y API | Ambos endpoints HTTPS respondieron 200 mediante curl sin `-k`, con verificación TLS habilitada en el entorno de prueba. El frontend carga sin advertencias visibles en el navegador. | Cumple en el entorno comprobado |
+| Acceso por HTTPS | Frontend `/login`: 200; API `/health`: 200 con `{"status":"ok"}`. El navegador carga el formulario y el curso sin advertencias visibles | Cumple |
+| Redirección HTTP → HTTPS | Frontend: 308; API: 301 | Cumple |
+| Redirección de `www.plataformadocente.tech` | 308 hacia `https://plataformadocente.tech/` | Cumple |
+| Preflight CORS (`OPTIONS /api/v1/courses`, método GET, header authorization) | 200 para los cuatro orígenes `.tech` y `.dev`; cada respuesta contiene su `Access-Control-Allow-Origin` correspondiente | Cumple |
+| Bundle del frontend | `/assets/index-D88jjFSR.js` contiene `https://api.plataformadocente.tech`; ausencia de `https://api.plataformadocente.dev` y `onrender.com` en ese bundle | Cumple |
+| Inicio de sesión y listado de cursos | En Chrome, el docente inició sesión y accedió a Mis cursos. La solicitud autenticada `GET https://api.plataformadocente.tech/api/v1/courses` mostró 200 OK y `Access-Control-Allow-Origin: https://plataformadocente.tech` | Cumple |
+| Consola del navegador | En la vista autenticada Mis cursos, la consola no mostró mensajes de CORS ni contenido mixto y DevTools indicó «No issues» | Cumple en la vista comprobada |
+| Alias de Vercel `plataforma-docente-frontend.vercel.app` | Continúa redirigiendo con 308 hacia `https://plataformadocente.dev/` | Pendiente decidir el destino definitivo con el equipo |
+
+El nuevo dominio funciona para el recorrido comprobado. La decisión de retirar los dominios `.dev` y cambiar el destino del alias de Vercel queda pendiente de coordinación. No se ejecutaron pruebas de carga en producción.
+
+### 5.3. Capturas de respaldo (11/12/2026)
+
+Las capturas originales corresponden a la configuración y comprobaciones del equipo. Algunas se recortaron para ocultar información de cuenta y datos de sesión; las URLs, estados y resultados visibles se conservaron.
+
+| Evidencia | Captura |
+| --- | --- |
+| Registro A del dominio principal | [Consulta DNS pública](comprobaciones-tech-20261211.txt) |
+| Registros CNAME de `www` y `api` | [DNS CNAME](tech/dns-tech-cname.webp) |
+| Dominios verificados en Vercel | [Dominios](tech/vercel-dominios-tech.webp) |
+| Solicitud de emisión TLS completada | [CLI de Vercel](tech/vercel-emision-certificado-tech.webp) |
+| URL base de la API en Production | [Variable VITE_API_URL](tech/vercel-variable-api-tech.webp) |
+| Redeploy completado | [Estado Ready](tech/vercel-redeploy-tech.webp) |
+| Pantalla de inicio de sesión | [Login](tech/frontend-login-tech.webp) |
+| Listado de cursos tras iniciar sesión | [Mis cursos](tech/frontend-courses-tech.webp) |
+| Petición autenticada y cabecera CORS | [Network](tech/frontend-network-tech.webp) |
+| Consola e indicador de problemas | [Console](tech/frontend-console-tech.webp) |
