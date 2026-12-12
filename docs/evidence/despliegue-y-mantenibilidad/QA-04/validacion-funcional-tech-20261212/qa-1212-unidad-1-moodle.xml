@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category"><category><text>$course$/top/QA-1212 · Unidad 1/Nivel 2 · Intermedio</text></category><info format="html"><text><![CDATA[<p>Cada pregunta vale 20 puntos.</p>]]></text></info><idnumber></idnumber></question>
+  <question type="multichoice">
+    <name><text>Evaluacion del Protocolo sin Conexion en la Capa de Transporte</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Seleccione la alternativa que describe correctamente una característica del protocolo UDP segun los fundamentos de redes de la capa de transporte.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: UDP es un protocolo sin conexion que envia datagramas sin establecer una conexion previa y tiene un encabezado mas sencillo que TCP.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Es un protocolo sin conexion que envia datagramas sin establecer una conexion previa y presenta un encabezado mas sencillo.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Es correcto. UDP se define como un protocolo sin conexion que envia datagramas sin requerir una conexion previa y posee un encabezado mas sencillo que introduce menor sobrecarga.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Incorpora de manera nativa mecanismos estrictos de control de flujo y de congestion.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. Los mecanismos de control de flujo y de congestion son incorporados por TCP y no forman parte de las caracteristicas de UDP.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Proporciona entrega fiable y ordenada mediante numeros de secuencia, confirmaciones y retransmisiones.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. La entrega fiable, ordenada y el uso de confirmaciones y retransmisiones son caracteristicas propias de TCP, no de UDP.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Establece una comunicacion previa entre los extremos antes de intercambiar datos para garantizar la integridad.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. Establecer una conexion previa y priorizar la integridad sobre la latencia corresponde a las caracteristicas de un protocolo orientado a conexion, no a un protocolo sin conexion.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Evaluación de Protocolos de la Capa de Transporte</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Seleccione la alternativa que describe correctamente las características del protocolo TCP según los fundamentos de redes de la capa de transporte.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: TCP es un protocolo orientado a conexión que establece una comunicación entre los extremos antes de intercambiar datos.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>Es un protocolo orientado a conexión que establece una comunicación previa entre los extremos y garantiza una entrega fiable y ordenada.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Es correcta porque el texto indica explícitamente que TCP es un protocolo orientado a conexión que proporciona entrega fiable y ordenada antes de intercambiar datos [F1].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es un protocolo que no incorpora mecanismos de control de flujo ni de congestión bajo ninguna circunstancia.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>El material indica claramente que TCP sí incorpora mecanismos de control de flujo y de congestión [F1].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es un protocolo exclusivamente diseñado para transmisiones de audio y vídeo en tiempo real que toleran pérdidas.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>El texto señala que TCP es adecuado cuando la integridad importa más que reducir la latencia, asociándose a transferencias de archivos y web, mientras que el soporte para audio y vídeo en tiempo real se vincula a UDP [F1, F2].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>Es un protocolo que envía datagramas sin establecer ninguna conexión previa y con un encabezado sencillo.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Esta afirmación describe al protocolo UDP, no a TCP, ya que es UDP el que envía datagramas sin conexión previa [F1].</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>
