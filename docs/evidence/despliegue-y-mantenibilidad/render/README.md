@@ -166,7 +166,7 @@ curl.exe -s -o NUL -w "%{http_code}`n" https://api.plataformadocente.tech/docs
 | `GET /health` | 200 `{"status":"ok"}` | 11/12/2026: HTTP 200 en `.tech` ([QA-12](../QA-12/README.md)) |
 | `GET /health/dependencies` | 200 con `status: "ok"` y `database`, `gemini` y `wikipedia` en `up`; 503 solo si la base está caída | 04/12/2026: `ok`, `database` 551,5 ms, `gemini` 442,1 ms y `wikipedia` 539,8 ms ([QA-04](../QA-04/README.md); criterios en [QA-02](../../fiabilidad/QA-02/README.md)) |
 | `GET /docs` | 200 (Swagger) | COMPLETAR con la fecha de la próxima comprobación |
-| Cabeceras de seguridad (QA-08) | `x-content-type-options`, `content-security-policy` y `referrer-policy` | 04/12/2026: presentes ([QA-04](../QA-04/README.md)) |
+| Cabeceras de seguridad (QA-08) | `x-content-type-options`, `content-security-policy` y `referrer-policy` | 11/12/2026 (hora de Lima): HTTP 200 y las tres cabeceras presentes en `.tech` ([salida](security-headers-tech-20261211.txt)). Se conserva la evidencia del 04/12 en [QA-04](../QA-04/README.md). |
 | Dominio propio con HTTPS | `api.plataformadocente.tech` responde con certificado válido | 11/12/2026: HTTPS sin desactivar verificación TLS ([QA-12](../QA-12/README.md)) |
 | Llamada autenticada | `GET /api/v1/downloads` con sesión → 200; sin sesión → 401 | COMPLETAR con fecha y captura (sin mostrar el token) |
 

@@ -193,7 +193,7 @@ La evidencia histórica del dominio `.dev` (18/11 y 04/12/2026) se conserva en [
 Comprobaciones reproducibles (Linux, Python 3 y curl, desde la raíz del backend):
 
 ```bash
-python3 docs/evidence/despliegue-y-mantenibilidad/QA-12/verify-tech.py --out docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-20261211.txt
+python3 docs/evidence/despliegue-y-mantenibilidad/QA-12/verify-tech.py --out docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-$(date -u +%Y%m%dT%H%M%SZ).txt
 ```
 
 La [salida del 11/12](../../docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-20261211.txt) se conserva como registro histórico; para una nueva ejecución usar un nombre de salida distinto. Las mediciones de QA-04 del 04/12 y QA-02 del 05/12 no se atribuyen retroactivamente al dominio nuevo.
