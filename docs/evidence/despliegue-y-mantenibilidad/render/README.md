@@ -179,7 +179,8 @@ El 10/12 Juan añadió `api.plataformadocente.tech` en Render. La verificación 
 - [x] **CORS (Juan):** los cuatro orígenes (.tech y .dev, con y sin www) responden 200 al preflight con su cabecera de origen correspondiente.
 - [x] **Vercel (Silvana):** `VITE_API_URL=https://api.plataformadocente.tech`, redeploy completado, bundle apuntando a la API nueva e inicio de sesión y consulta de cursos verificados.
 - [x] **Documentación:** [QA-12](../QA-12/README.md), README y report.md.
-- [ ] **Retiro de dominios anteriores:** coordinar con el equipo el retiro de .dev y el destino del alias de Vercel, que aún redirigía a .dev el 11/12.
+- [x] **Alias de Vercel:** redirección 308 hacia `plataformadocente.tech` validada el 12/12/2026; HTTP 200 en el destino y en la API `/health` ([QA-12](../QA-12/README.md), sección 6).
+- [ ] **Retiro de dominios anteriores:** coordinar con el equipo el retiro de `.dev`, sin modificar todavía los orígenes CORS ni los registros DNS.
 
 Evidencias y salidas reproducibles: [QA-12, sección 5](../QA-12/README.md).
 
