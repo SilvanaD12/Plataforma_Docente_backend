@@ -321,4 +321,4 @@ Silvana configuró el alias `plataforma-docente-frontend.vercel.app` para rediri
 
 [Evidencia: comandos y resultados observados](alias-vercel-20261212.txt).
 
-La configuración del alias hacia `.tech` queda validada. El eventual retiro de los dominios `.dev`, incluidos los registros DNS y los orígenes CORS correspondientes, debe coordinarse con el equipo. No se recalcula retroactivamente la matriz histórica de 7/7 ni se atribuye una nueva auditoría completa de producción a estas comprobaciones.
+La configuración del alias hacia `.tech` queda validada. El retiro de los dominios `.dev` debe coordinarse con el equipo, sin modificar todavía los orígenes CORS ni los registros DNS. No se recalcula retroactivamente la matriz histórica de 7/7 ni se atribuye una nueva auditoría completa de producción a estas comprobaciones.

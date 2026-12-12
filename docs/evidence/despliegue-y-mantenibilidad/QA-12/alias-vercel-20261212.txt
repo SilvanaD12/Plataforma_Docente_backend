@@ -1,6 +1,6 @@
 QA-12 — actualización del alias Vercel (12/12/2026)
 Origen: transcripción de los campos relevantes de las capturas PowerShell facilitadas por Silvana; no es una nueva ejecución del asistente.
-Hora de la primera respuesta: 13:25:53 UTC (08:25:53 Lima, UTC-5).
+El encabezado Date de la primera comprobación (curl.exe -sS -I) registra 13:25:53 UTC (08:25:53 Lima, UTC-5). Esta hora corresponde únicamente a la primera respuesta.
 
 Comando:
 curl.exe -sS -I https://plataforma-docente-frontend.vercel.app
