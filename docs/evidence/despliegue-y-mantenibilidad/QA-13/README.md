@@ -44,7 +44,7 @@ git push origin --delete revert-37-feat/hu-038-interpret-generation-request
 - frontend-borrado-automatico.png
 - backend-borrado-automatico.png
 
-Pendiente registrar el enlace del PR de evidencia en la tarea QA-13 cuando se integre la ampliación de la spec 005 del PR #59.
+El PR #59 fue integrado en main. En la verificación de cierre del 11/12/2026 se confirmó que la rama `docs/qa-19-iso25023-scope` ya no existe en el repositorio remoto.
 
 ## Verificación de cierre — 11/12/2026 (hora de Perú)
 
