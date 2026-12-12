@@ -1,0 +1,18 @@
+FUNDAMENTOS DE REDES: PROTOCOLOS TCP Y UDP
+
+1. Capa de transporte
+La capa de transporte facilita la comunicación entre aplicaciones que se ejecutan en equipos conectados a una red. TCP y UDP utilizan números de puerto para identificar los servicios y las aplicaciones de origen y destino. Ambos pueden transportar información sobre IP, pero ofrecen características diferentes.
+
+2. Protocolo TCP
+TCP (Transmission Control Protocol) es un protocolo orientado a conexión. Antes de intercambiar datos, establece una conexión entre los extremos. TCP proporciona entrega fiable y ordenada mediante números de secuencia, confirmaciones y retransmisiones. Si se pierde un segmento, el emisor puede retransmitirlo. También incorpora mecanismos de control de flujo y de congestión. Es adecuado cuando la integridad de la información importa más que reducir al mínimo la latencia. Ejemplos habituales incluyen transferencias de archivos y comunicaciones web que utilizan HTTP/1.1 o HTTP/2 sobre TCP.
+
+3. Protocolo UDP
+UDP (User Datagram Protocol) es un protocolo sin conexión que envía datagramas sin establecer una conexión previa. No garantiza por sí mismo la entrega, el orden ni la retransmisión de los datagramas perdidos. Su encabezado es más sencillo que el de TCP y suele introducir menos sobrecarga de protocolo. Puede ser útil para aplicaciones sensibles a la latencia que toleran pérdidas ocasionales o aplican su propio mecanismo de recuperación. Ejemplos frecuentes son las consultas DNS y ciertas comunicaciones de audio y vídeo en tiempo real.
+
+4. Comparación y aplicación
+Para transferir un archivo que debe llegar completo y en orden, TCP es una elección apropiada. Para una transmisión de audio en tiempo real en la que esperar una retransmisión puede ser menos útil que continuar con el siguiente paquete, UDP puede resultar adecuado. La elección depende de la necesidad de fiabilidad, la tolerancia a la pérdida, el orden de entrega y los requisitos de latencia. UDP no es intrínsecamente siempre más rápido: el rendimiento depende también del diseño de la aplicación y de las condiciones de la red.
+
+5. Resultado de aprendizaje
+Al finalizar la unidad, el estudiante podrá distinguir TCP de UDP, explicar sus garantías de entrega y seleccionar un protocolo apropiado para un escenario de comunicación.
+
+Material didáctico original elaborado exclusivamente para la validación funcional QA-1212 de Plataforma Docente.

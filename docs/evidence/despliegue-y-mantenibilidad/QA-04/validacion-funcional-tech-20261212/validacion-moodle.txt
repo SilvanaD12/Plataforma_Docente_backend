@@ -1,0 +1,14 @@
+Validación local del XML exportado (12/12/2026)
+Validador: backend/tests/support/moodle_xml_validator.py del repositorio backend, con su muestra de referencia de main.
+Comando reproducible desde la raíz del backend:
+python backend/tests/support/moodle_xml_validator.py docs/evidence/despliegue-y-mantenibilidad/QA-04/validacion-funcional-tech-20261212/qa-1212-unidad-1-moodle.xml
+
+Salida observada:
+OK: el archivo cumple la estructura verificada en Moodle.
+
+SHA-256: 5e68967e09a835cb38a658231d11066f8c033a8ae27f65913036b2978f7f7708
+Tamaño: 6291 bytes
+Preguntas multichoice: 2
+Alternativas por pregunta: 4
+Respuesta correcta: exactamente 1 por pregunta (fraction=100).
+No se realizó una importación real en Moodle.
