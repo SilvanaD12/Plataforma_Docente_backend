@@ -1,0 +1,8 @@
+# QA-04 · /docs y llamada sin sesión en producción
+# Fecha: 12/12/2026 (hora de Lima), desde la estación Windows de Juan (PowerShell + curl.exe)
+
+curl.exe -s -o NUL -w "GET /docs: %{http_code}`n" https://api.plataformadocente.tech/docs
+curl.exe -s -o NUL -w "GET /api/v1/downloads sin sesión: %{http_code}`n" https://api.plataformadocente.tech/api/v1/downloads
+
+GET /docs: 200
+GET /api/v1/downloads sin sesión: 401
