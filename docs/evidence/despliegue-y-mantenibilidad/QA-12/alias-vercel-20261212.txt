@@ -1,0 +1,25 @@
+QA-12 — actualización del alias Vercel (12/12/2026)
+Origen: transcripción de los campos relevantes de las capturas PowerShell facilitadas por Silvana; no es una nueva ejecución del asistente.
+Hora de la primera respuesta: 13:25:53 UTC (08:25:53 Lima, UTC-5).
+
+Comando:
+curl.exe -sS -I https://plataforma-docente-frontend.vercel.app
+Salida observada (campos relevantes):
+HTTP/1.1 308 Permanent Redirect
+Date: Sat, 12 Dec 2026 13:25:53 GMT
+Location: https://plataformadocente.tech/
+Refresh: 0;url=https://plataformadocente.tech/
+Server: Vercel
+
+Comando:
+curl.exe -sS -L -o NUL -w "HTTP=%{http_code} | URL=%{url_effective}\n" https://plataforma-docente-frontend.vercel.app
+Salida observada:
+HTTP=200 | URL=https://plataformadocente.tech/
+
+Comando:
+curl.exe -sS -w "\nHTTP=%{http_code}\n" https://api.plataformadocente.tech/health
+Salida observada:
+{"status":"ok"}
+HTTP=200
+
+El retiro definitivo del dominio .dev no se verificó en estas pruebas.

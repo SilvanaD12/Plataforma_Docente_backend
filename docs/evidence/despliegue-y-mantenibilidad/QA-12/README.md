@@ -288,7 +288,7 @@ El [script](verify-tech.py) consulta el DNS público (Google Public DNS), las re
 | Consola del navegador | En la vista autenticada Mis cursos, la consola no mostró mensajes de CORS ni contenido mixto y DevTools indicó «No issues» | Cumple en la vista comprobada |
 | Alias de Vercel `plataforma-docente-frontend.vercel.app` | Continúa redirigiendo con 308 hacia `https://plataformadocente.dev/` | Pendiente decidir el destino definitivo con el equipo |
 
-El nuevo dominio funciona para el recorrido comprobado. La decisión de retirar los dominios `.dev` y cambiar el destino del alias de Vercel queda pendiente de coordinación. No se ejecutaron pruebas de carga en producción.
+En la comprobación del 11/12, el nuevo dominio funcionaba para el recorrido comprobado. En esa fecha, la decisión de retirar los dominios `.dev` y cambiar el destino del alias de Vercel seguía pendiente. La actualización del 12/12 se registra en la sección 6. No se ejecutaron pruebas de carga en producción.
 
 ### 5.3. Capturas de respaldo (11/12/2026)
 
@@ -306,3 +306,19 @@ Las capturas originales corresponden a la configuración y comprobaciones del eq
 | Listado de cursos tras iniciar sesión | [Mis cursos](tech/frontend-courses-tech.webp) |
 | Petición autenticada y cabecera CORS | [Network](tech/frontend-network-tech.webp) |
 | Consola e indicador de problemas | [Console](tech/frontend-console-tech.webp) |
+
+---
+
+## 6. Actualización del alias de Vercel — 12/12/2026
+
+Silvana configuró el alias `plataforma-docente-frontend.vercel.app` para redirigir permanentemente (HTTP 308) a `https://plataformadocente.tech/`. La verificación inicial se realizó a las 08:25:53 de Lima (13:25:53 UTC); las comprobaciones siguientes confirmaron los siguientes resultados:
+
+| Comprobación | Resultado |
+| --- | --- |
+| Alias de Vercel (sin seguir redirecciones) | HTTP 308; `Location: https://plataformadocente.tech/` |
+| Alias de Vercel (siguiendo la redirección) | HTTP 200; URL efectiva `https://plataformadocente.tech/` |
+| API de producción `/health` | HTTP 200; `{"status":"ok"}` |
+
+[Evidencia: comandos y resultados observados](alias-vercel-20261212.txt).
+
+La configuración del alias hacia `.tech` queda validada. El eventual retiro de los dominios `.dev`, incluidos los registros DNS y los orígenes CORS correspondientes, debe coordinarse con el equipo. No se recalcula retroactivamente la matriz histórica de 7/7 ni se atribuye una nueva auditoría completa de producción a estas comprobaciones.
