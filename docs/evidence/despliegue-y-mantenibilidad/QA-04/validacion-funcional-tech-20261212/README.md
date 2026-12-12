@@ -21,8 +21,10 @@
 
 ## Observaciones
 
-1. **Cobertura temática:** la primera planificación se rechazó al interpretar expresiones de las instrucciones extensas (como «utilizando únicamente», «material proporcionado» y «retroalimentación») como términos temáticos no cubiertos. El tema TCP/UDP sí estaba presente en el material. Reducir las instrucciones a «TCP y UDP», manteniendo cantidad, tipo de recurso y contexto, permitió crear el plan. Es una limitación observada de la comprobación de cobertura, no un rechazo por ausencia real del tema.
+1. **Cobertura temática:** la primera planificación se rechazó al interpretar expresiones de las instrucciones extensas (como «utilizando únicamente», «material proporcionado» y «retroalimentación») como términos temáticos no cubiertos. El tema TCP/UDP sí estaba presente en el material. Reducir las instrucciones a «TCP y UDP», manteniendo cantidad, tipo de recurso y contexto, permitió crear el plan. Es una limitación observada de la comprobación de cobertura, no un rechazo por ausencia real del tema. Esta limitación de la cobertura léxica ya está descrita en [QA-05 — Límites](../../../calidad-ia/QA-05/README.md#límites).
 2. **Aviso de posible duplicación:** la interfaz registró 90 % de similitud entre los enunciados. Se revisaron ambas preguntas: una evalúa TCP y la otra UDP, con respuestas correctas diferentes y pertinentes. El aviso fue informativo; no bloqueó la aprobación. No se interpreta esta comprobación como una medición de una tasa general de duplicación.
+
+3. **Aspectos de presentación del XML:** la retroalimentación de TCP incluye marcas de referencia [F1] y [F1, F2] visibles para el estudiante. En la pregunta de UDP se observaron textos sin tildes. Son oportunidades de mejora de presentación que no impidieron la validación estructural ni la exportación. Se conserva el XML original sin modificaciones.
 
 ## Evidencias reproducibles
 
