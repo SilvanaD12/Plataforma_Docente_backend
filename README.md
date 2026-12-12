@@ -13,7 +13,9 @@ La [validación computacional reproducible](notebooks/validacion_computacional.i
 
 ## Entorno de producción
 
-- **Frontend:** [`https://plataformadocente.dev`](https://plataformadocente.dev) (y `https://www.plataformadocente.dev`)
-- **API Backend:** [`https://api.plataformadocente.dev`](https://api.plataformadocente.dev)
-  - Comprobación de salud: `GET https://api.plataformadocente.dev/health`
-  - Documentación interactiva: `https://api.plataformadocente.dev/docs`
+- **Frontend:** [`https://plataformadocente.tech`](https://plataformadocente.tech) (y `https://www.plataformadocente.tech`)
+- **API Backend:** [`https://api.plataformadocente.tech`](https://api.plataformadocente.tech)
+  - Comprobación de salud: `GET https://api.plataformadocente.tech/health`
+  - Documentación interactiva: `https://api.plataformadocente.tech/docs`
+
+Desde el 11/12/2026, `.tech` es el dominio de referencia. Los dominios `.dev` permanecen activos durante la transición. Véase [QA-12](docs/evidence/despliegue-y-mantenibilidad/QA-12/README.md).

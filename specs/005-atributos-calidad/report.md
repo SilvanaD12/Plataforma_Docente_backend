@@ -4,7 +4,7 @@
 
 **Proyecto:** Plataforma Docente  
 **Ciclo:** Sprint 2 — Atributos de Calidad (Norma ISO/IEC 25010)  
-**Fecha:** 16 de noviembre de 2026 (actualizado el 1 de diciembre de 2026 con QA-12 a QA-19; actualizado el 4 de diciembre de 2026 con la corrida 2 de QA-18)  
+**Fecha:** 16 de noviembre de 2026 (actualizado el 1 de diciembre de 2026 con QA-12 a QA-19; actualizado el 4 de diciembre de 2026 con la corrida 2 de QA-18; actualizado con QA-12 y QA-13 al 11 de diciembre de 2026)\
 **Líder de Calidad y Equipo:** Juan Alegría (Líder), Yan Liu Dai, Sergio Celi Vértiz, Silvana Díaz  
 
 ---
@@ -34,7 +34,7 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 | **QA-09** | Silvana | Usabilidad / Accesibilidad | Accesibilidad WCAG 2.1 AA en todas las vistas de la aplicación y recorrido completo solo con teclado. | 0 violaciones serias o críticas detectadas por axe. Recorrido completo con teclado sin bloqueos y con foco visible. | 8 vistas escaneadas con `@axe-core/playwright` (`accessibility.spec.ts`) con 0 violaciones serias o críticas. Flujo completo por teclado (Login → Curso → Unidad → Exportar Moodle XML) con `:focus-visible` verificado. | **Sí** | PR #21 de `Plataforma_Docente_frontend` integrado en `main`. |
 | **QA-10** | Silvana | Eficiencia de Desempeño y Seguridad | Presupuesto de JavaScript inicial y auditoría de vulnerabilidades npm en el frontend. | JavaScript inicial < 200 kB comprimido (gzip). CI falla si se excede el presupuesto o si `npm audit` detecta vulnerabilidades altas/críticas. | Carga diferida implementada (`React.lazy` y `Suspense`). JavaScript inicial medido: **63 177 bytes gzip** (~63,2 kB, 31,6 % del límite de 200 kB). `npm audit` reporta 11 vulnerabilidades moderadas y 0 altas o críticas (código 0 en CI). | **Sí** | PR #22 de `Plataforma_Docente_frontend` integrado en `main`. |
 | **QA-11** | Juan | Adecuación Funcional | Verificación frase por frase de guiones de audio (`audio_detonante` y `podcast_resumen`). Reverificación de recursos aprobados al leerlos. | Cada frase sustantiva respaldada exclusivamente en los fragmentos citados; frase sin respaldo deja el recurso `insufficient` con motivo detallado. Regla sube a v2. Audios aprobados con v1 se reverifican al leer. | `VERIFICATION_RULE_VERSION = 2`. Función `_check_audio_script` valida guiones frase a frase exclusivamente contra fragmentos citados. `upgrade_resource_verification` reverifica audios antiguos. 12 pruebas unitarias pasando en `test_audio_sentence_verification.py`. | **Sí** | `docs/evidence/calidad-ia/QA-11/` (ejecución del 05/12/2026: 12/12 pruebas); PR #55 del backend integrado en `main`. |
-| **QA-12** | Juan (backend), Silvana (frontend) y Sergio (dominio) | Portabilidad / Seguridad | Dominio propio con HTTPS: `plataformadocente.dev` en Vercel y `api.plataformadocente.dev` en Render. | Certificado válido en ambos; `GET https://api.plataformadocente.dev/health` responde 200; redirección permanente de HTTP a HTTPS; 0 advertencias de contenido mixto; la dirección `.vercel.app` ya no se usa. | 7 de 7 comprobaciones cumplidas: certificados válidos, `/health` 200 por HTTPS, 301/308 de HTTP a HTTPS, CORS para el dominio, bundle apuntando a `api.plataformadocente.dev` y `.vercel.app` redirigida con 308 (18/11/2026); consola F12 en producción sin advertencias de contenido mixto ni errores de CORS, y panel Issues sin problemas detectados (04/12/2026). | **Sí** | `docs/evidence/despliegue-y-mantenibilidad/QA-12/` (README, 5 capturas del 18/11/2026 y 3 capturas de la consola del 04/12/2026). |
+| **QA-12** | Juan (backend), Silvana (frontend) y Sergio (dominio) | Portabilidad / Seguridad | Dominio propio con HTTPS: `.tech` en Vercel y Render; `.dev` permanece en transición. | Certificado válido en ambos; `GET https://api.plataformadocente.tech/health` responde 200; redirección permanente de HTTP a HTTPS; 0 advertencias de contenido mixto; la dirección `.vercel.app` ya no se usa. | Histórico `.dev`: 7/7 comprobaciones (18/11 y 04/12). Migración (11/12): DNS, TLS, `/login` y `/health` 200, redirecciones 301/308, CORS para cuatro orígenes, bundle `.tech`, consulta autenticada de cursos 200 y sin errores visibles en esa vista. El alias `.vercel.app` aún redirige a `.dev`. | **Sí (histórico); alias pendiente en la transición** | [QA-12: evidencia histórica y migración](../../docs/evidence/despliegue-y-mantenibilidad/QA-12/README.md) y [PR #108](https://github.com/SilvanaD12/Plataforma_Docente_backend/pull/108) |
 | **QA-13** | Silvana | Mantenibilidad | Limpieza de ramas remotas integradas y borrado automático de ramas al fusionar un PR. | 0 ramas remotas ya integradas en `main` (sin contar `main` ni `origin/HEAD`); «Automatically delete head branches» activado en ambos repositorios. | Verificación del 11/12/2026: 0 ramas remotas integradas pendientes en backend y frontend. Solo permanece main y el borrado automático está activado en ambos repositorios. | **Sí** | [Evidencia de QA-13](../../docs/evidence/despliegue-y-mantenibilidad/QA-13/README.md) y [PR #109](https://github.com/SilvanaD12/Plataforma_Docente_backend/pull/109) |
 | **QA-14** | Silvana | Usabilidad / Eficiencia de desempeño | Auditoría Lighthouse de las pantallas principales, en local y en producción. | Escritorio: Rendimiento ≥ 90, Accesibilidad ≥ 95, Buenas prácticas ≥ 90 y SEO ≥ 90. Móvil: Rendimiento ≥ 80. | Producción (19/11/2026, 4 pantallas × escritorio y móvil): Rendimiento 95–100, Accesibilidad 98–100, Buenas prácticas 100, SEO 91. LCP en escritorio de 550 a 1181 ms y en móvil de 1651 a 2762 ms; TBT 0 ms. | **Sí** | `Plataforma_Docente_frontend/docs/evidence/usabilidad-y-accesibilidad/QA-14/` (README, informes locales e informes de producción en zip) y Frontend CI #87. |
 | **QA-15** | Sergio | Seguridad | Pruebas de inyección SQL en las rutas con entrada del usuario, análisis estático y pruebas e2e con cargas de inyección. | X = 1 − A/B = 1; 0 hallazgos altos de Bandit y Semgrep; pruebas e2e de inyección en verde. | 5 rutas probadas con comillas, comentarios SQL y operadores lógicos: 0 inyecciones, 0 errores 500 y aislamiento entre docentes (X = 1 − 0/5 = 1). Bandit: 0 altos (3 avisos B608 revisados). Semgrep: 0 bloqueantes. `test_sql_injection.py`: 2 pruebas en verde. La corrida con `sqlmap` del plan no tiene evidencia guardada. | **Sí** (sin `sqlmap`) | `docs/evidence/seguridad/QA-15/` (`summary.md`, `bandit.txt`, `semgrep.txt`, `pytest-sqli.txt`). |
@@ -48,7 +48,7 @@ Todas las métricas y evidencias registradas en este informe corresponden a resu
 
 | ID | Medida ISO/IEC 25023 | Fórmula | Valor medido | Meta | ¿Cumple? | Evidencia |
 | :--- | :--- | :--- | :--- | :--- | :---: | :--- |
-| **QA-12** | Comprobaciones del dominio con HTTPS (sin medida 25023 asignada en la ficha) | X = A/B (A = comprobaciones cumplidas, B = comprobaciones) | X = 7/7 = 1 | X = 1 | **Sí** | `docs/evidence/despliegue-y-mantenibilidad/QA-12/` |
+| **QA-12** | Comprobaciones del dominio con HTTPS (sin medida 25023 asignada en la ficha) | X = A/B (A = comprobaciones cumplidas, B = comprobaciones) | X = 7/7 = 1 (medición histórica `.dev`); no se recalcula el índice para `.tech` mientras el alias siga pendiente. | X = 1 | **Sí (histórico)** | [QA-12](../../docs/evidence/despliegue-y-mantenibilidad/QA-12/README.md) |
 | **QA-13** | Ramas integradas pendientes (sin medida 25023 asignada en la ficha) | A = ramas remotas integradas en `main`, sin `main` ni `origin/HEAD` | A = 0 en backend y A = 0 en frontend (11/12/2026) | A = 0 y borrado automático activo | **Sí** | [Evidencia de QA-13](../../docs/evidence/despliegue-y-mantenibilidad/QA-13/README.md) y [PR #109](https://github.com/SilvanaD12/Plataforma_Docente_backend/pull/109) |
 | **QA-14** | UAc-1-G Accesibilidad para usuarios con discapacidad | Puntaje de accesibilidad de Lighthouse | 98–100 en producción (escritorio y móvil) | ≥ 95 (escritorio) | **Sí** | `Plataforma_Docente_frontend/docs/evidence/usabilidad-y-accesibilidad/QA-14/` |
 | **QA-14** | PTb-1-G Tiempo medio de respuesta | LCP medio por pantalla | Escritorio: 772 ms (550–1181). Móvil: 1936 ms (1651–2762) | Registrar LCP; Rendimiento ≥ 90 escritorio y ≥ 80 móvil | **Sí** | Ídem |
@@ -120,7 +120,7 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
 - [x] `LLM_API_KEY`: Clave de API de Gemini (el backend lee `LLM_API_KEY`; no existe `GEMINI_API_KEY`). Definida en Render; el 04/12/2026 `GET /health/dependencies` responde `gemini: up` («metadatos del modelo obtenidos») (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`). Esa comprobación no consume tokens y no mide la cuota.
 - [x] `LLM_PROVIDER`: Fijado en `gemini` para entornos desplegados (`rules` reservado para pruebas locales y CI). Confirmado el 09/12/2026 en Render → Environment: `gemini` (evidencia: `docs/evidence/despliegue-y-mantenibilidad/render/`).
 - [x] **Tokens de sesión:** no requieren clave de firma (no existe `SECRET_KEY`). El backend genera un token aleatorio por sesión (`secrets.token_urlsafe`) y guarda solo su huella SHA-256 (`backend/src/platform5e/application/services/accounts/account_service.py`).
-- [x] `CORS_ALLOWED_ORIGINS`: Configurada en Render con `https://plataformadocente.dev,https://www.plataformadocente.dev` para admitir únicamente el dominio propio en producción (QA-12).
+- [x] `CORS_ALLOWED_ORIGINS`: Desde el 11/12/2026, Render admite `https://plataformadocente.tech`, `https://www.plataformadocente.tech`, `https://plataformadocente.dev` y `https://www.plataformadocente.dev`. El preflight devolvió 200 con su origen correspondiente para los cuatro (QA-12).
 
 ### 4.2. Infraestructura y Base de Datos
 - [x] Extensión `vector` habilitada en Neon:
@@ -182,36 +182,18 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
 
 ### 4.6. Dominio Propio con HTTPS (QA-12)
 
-- [x] **Registro del dominio:**
-  - Dominio: `plataformadocente.dev`, registrado en Name.com utilizando el GitHub Student Developer Pack a nombre de un integrante del equipo.
-  - Configuración: renovación automática desactivada, vigencia de un año.
-- [x] **Configuración DNS (Name.com):**
-  - Registro `A` para `@` (`plataformadocente.dev`) apuntando a la dirección IP de Vercel (`216.198.79.1`).
-  - Registro `CNAME` para `www` (`www.plataformadocente.dev`) apuntando al dominio de balanceo de Vercel (`57ee545a411b118f.vercel-dns-017.com`).
-  - Registro `CNAME` para `api` (`api.plataformadocente.dev`) apuntando al servicio de Render (`plataforma-docente-api.onrender.com`).
-- [x] **Configuración en Render (Backend):**
-  - Dominio personalizado configurado: `api.plataformadocente.dev` (con emisión y renovación automática de certificado TLS/HTTPS gestionado).
-  - Variable de entorno `CORS_ALLOWED_ORIGINS`: configurada en `https://plataformadocente.dev,https://www.plataformadocente.dev` para restringir el acceso cross-origin exclusivamente al frontend oficial.
-  - Variable de entorno `LLM_TIMEOUT_SECONDS`: configurada en `60` (QA-06).
-- [x] **Configuración en Vercel (Frontend):**
-  - Dominios asignados: `plataformadocente.dev` (producción) y `www.plataformadocente.dev` (con redirección permanente 308 hacia el principal).
-  - Variable de entorno `VITE_API_URL`: configurada en `https://api.plataformadocente.dev`. Después del nuevo despliegue, el bundle publicado apunta a `api.plataformadocente.dev` y ya no contiene `onrender.com` (`docs/evidence/despliegue-y-mantenibilidad/QA-12/README.md`, 18/11/2026).
-- [x] **Comandos de Verificación:**
-  ```bash
-  # 1. Redirección HTTP a HTTPS en la API (301)
-  curl.exe -sS -I http://api.plataformadocente.dev/health
+La evidencia histórica del dominio `.dev` (18/11 y 04/12/2026) se conserva en [QA-12](../../docs/evidence/despliegue-y-mantenibilidad/QA-12/README.md). El 11/12/2026 se validó la migración a `.tech`; ambos dominios permanecen activos.
 
-  # 2. Comprobación de salud HTTPS de la API (200 OK)
-  curl.exe -sS -i https://api.plataformadocente.dev/health
+- [x] **DNS (Name.com):** A de `plataformadocente.tech` → `216.198.79.1`; CNAME www → `57ee545a411b118f.vercel-dns-017.com`; CNAME api → `plataforma-docente-api.onrender.com`.
+- [x] **Render:** `https://api.plataformadocente.tech` responde por HTTPS, `GET /health` en 200. CORS admite los cuatro orígenes de la sección 4.1.
+- [x] **Vercel:** `https://plataformadocente.tech` en producción; www redirige con 308. Variable `VITE_API_URL=https://api.plataformadocente.tech`, redeploy completado y bundle apuntando a la API nueva.
+- [x] **Validación:** DNS, HTTPS sin desactivar la verificación TLS, HTTP→HTTPS (308 frontend, 301 API), preflight CORS, login y consulta autenticada de cursos 200, sin errores visibles en la vista comprobada.
+- [ ] **Transición:** el alias de Vercel aún redirigía a .dev el 11/12. Coordinar el cambio del alias y retiro de los dominios anteriores.
 
-  # 3. Acceso HTTPS al frontend (200 OK)
-  curl.exe -sS -I https://plataformadocente.dev
+Comprobaciones reproducibles (Linux, Python 3 y curl, desde la raíz del backend):
 
-  # 4. Redirección HTTP a HTTPS en el frontend (308)
-  curl.exe -sS -I http://plataformadocente.dev
+```bash
+python3 docs/evidence/despliegue-y-mantenibilidad/QA-12/verify-tech.py --out docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-20261211.txt
+```
 
-  # 5. Preflight CORS para el dominio oficial del frontend (200 OK con access-control-allow-origin)
-  curl.exe -sS -i -X OPTIONS https://api.plataformadocente.dev/api/v1/courses \
-    -H "Origin: https://plataformadocente.dev" \
-    -H "Access-Control-Request-Method: GET"
-  ```
+La [salida del 11/12](../../docs/evidence/despliegue-y-mantenibilidad/QA-12/comprobaciones-tech-20261211.txt) se conserva como registro histórico; para una nueva ejecución usar un nombre de salida distinto. Las mediciones de QA-04 del 04/12 y QA-02 del 05/12 no se atribuyen retroactivamente al dominio nuevo.

@@ -3,7 +3,7 @@
 - **Responsable:** Juan (backend en Render). Neon: Sergio. Vercel y CORS del frontend: Silvana.
 - **Alcance:** cómo está desplegada la API, cómo se configura, cómo se aplican las migraciones, cómo se revierte un
   despliegue y cómo se verifica. Este documento no ejecuta pruebas de carga: **nunca se apunta una prueba de carga o de
-  estrés a producción** (`api.plataformadocente.dev`, Render, Neon ni Vercel).
+  estrés a producción** (`api.plataformadocente.tech`, Render, Neon ni Vercel).
 - **Marca «COMPLETAR desde el panel de Render»:** lo que no está en el repositorio y no se puede comprobar desde aquí.
   Juan lo llenó con las capturas del panel (sección 7); quedan pocos casos marcados.
 
@@ -12,10 +12,10 @@
 ```text
 Navegador del docente
    │
-   ├──► https://plataformadocente.dev ─────────► Vercel (frontend React + Vite)
-   │                                                │  VITE_API_URL = https://api.plataformadocente.dev
+   ├──► https://plataformadocente.tech ─────────► Vercel (frontend React + Vite)
+   │                                                │  VITE_API_URL = https://api.plataformadocente.tech
    │                                                ▼
-   └──► https://api.plataformadocente.dev ──CNAME──► plataforma-docente-api.onrender.com
+   └──► https://api.plataformadocente.tech ──CNAME──► plataforma-docente-api.onrender.com
                                                     │  Render: Web Service con la API FastAPI
                                                     │  (rootDir: backend)
                                                     ▼
@@ -24,10 +24,10 @@ Navegador del docente
 
 | Pieza | Servicio | Dato | Fuente |
 | :--- | :--- | :--- | :--- |
-| API | Render, Web Service `plataforma-docente-api` | `https://plataforma-docente-api.onrender.com`, con el dominio propio `https://api.plataformadocente.dev` | [`backend/README.md`](../../../../backend/README.md), [QA-12](../QA-12/README.md) |
-| Dominio de la API | Name.com | `api.plataformadocente.dev` → CNAME `plataforma-docente-api.onrender.com` (resuelto el 18/11/2026) | [QA-12](../QA-12/README.md), sección 2.1 |
-| Base de datos | Neon | PostgreSQL con `vector` (pgvector), rama `Primary`, base `neondb`, conexión con *pooling* y SSL | [QA-04](../QA-04/README.md), [report.md, 4.1 y 4.2](../../../../specs/005-atributos-calidad/report.md#4-lista-de-verificación-para-el-despliegue-checklist-de-producción) |
-| Frontend | Vercel | `https://plataformadocente.dev` (y `www`, con redirección 308) | [QA-12](../QA-12/README.md) |
+| API | Render, Web Service `plataforma-docente-api` | `https://plataforma-docente-api.onrender.com`, con el dominio propio `https://api.plataformadocente.tech` | [`backend/README.md`](../../../../backend/README.md), [QA-12](../QA-12/README.md) |
+| Dominio de la API | Name.com | `api.plataformadocente.tech` → CNAME `plataforma-docente-api.onrender.com` (resuelto el 11/12/2026) | [QA-12](../QA-12/README.md), sección 5 |
+| Base de datos | Neon | PostgreSQL con `vector` (pgvector), rama `production` según [ficha Neon](../QA-12/neon-database-20261211.md), base `neondb`, conexión con *pooling* y SSL | [QA-04](../QA-04/README.md), [report.md, 4.1 y 4.2](../../../../specs/005-atributos-calidad/report.md#4-lista-de-verificación-para-el-despliegue-checklist-de-producción) |
+| Frontend | Vercel | `https://plataformadocente.tech` (y `www`, con redirección 308) | [QA-12](../QA-12/README.md) |
 
 - **Sesiones en la base de datos:** el token de sesión es aleatorio y solo se guarda su huella SHA-256. No hay clave de
   firma (`SECRET_KEY`) que configurar.
@@ -66,8 +66,8 @@ cuando la captura no los muestra, los confirmó Juan en el panel ese mismo día.
 | Plan (instancia) | `Free`. Se suspende por inactividad (ver «Limitaciones», sección 8) | [`render-03`](render-03-instancia-region.png), [`render-05`](render-05-events.png) | Settings → Instance Type |
 | Región | Oregón (EE. UU. oeste). Coincide con el DNS del 18/11/2026, que resolvió `plataforma-docente-api.onrender.com` a `gcp-us-west1-1.origin.onrender.com` ([QA-12](../QA-12/README.md)) | confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas) | Settings → Region |
 | Versión de Python | `3.12.8` (variable `PYTHON_VERSION`; la cabecera del servicio dice «Python 3») | [`render-04`](render-04-environment-nombres.png) (nombre), [`render-03`](render-03-instancia-region.png); valor confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas) | Environment → `PYTHON_VERSION` |
-| Dominio propio | `api.plataformadocente.dev`, «Verified» y «Certificate Issued». El subdominio `plataforma-docente-api.onrender.com` sigue habilitado | [`render-06`](render-06-custom-domain.png) | Settings → Custom Domains |
-| Último deploy en vivo | Commit `ccc8c53` (PR #101), 9/12/2026 a las 21:34:09 (GMT-5), exitoso («Deploy succeeded · Live»), iniciado a mano desde el panel, duración 1 min 35 s | [`render-05`](render-05-events.png) (detalle del deploy) | Events → el deploy |
+| Dominio propio (captura del 09/12) | `api.plataformadocente.dev`, «Verified» y «Certificate Issued». El subdominio `plataforma-docente-api.onrender.com` sigue habilitado | [`render-06`](render-06-custom-domain.png) | Settings → Custom Domains |
+| Último deploy documentado el 09/12 | Commit `ccc8c53` (PR #101), 9/12/2026 a las 21:34:09 (GMT-5), exitoso («Deploy succeeded · Live»), iniciado a mano desde el panel, duración 1 min 35 s | [`render-05`](render-05-events.png) (detalle del deploy) | Events → el deploy |
 
 ### 2.3. Variables de entorno
 
@@ -79,7 +79,7 @@ Solo los nombres y para qué sirven, **nunca los valores**. Salen de [`backend/.
 | Variable | Para qué sirve | En producción |
 | :--- | :--- | :--- |
 | `DATABASE_URL` | Conexión a PostgreSQL en Neon. Sin ella, la API usa SQLite local | Obligatoria. Host con *pooling* y `sslmode=require` ([report.md 4.1](../../../../specs/005-atributos-calidad/report.md#41-configuración-y-variables-de-entorno-antes-de-desplegar)) |
-| `CORS_ALLOWED_ORIGINS` | Orígenes del frontend, separados por comas | Obligatoria. El dominio propio del frontend y su `www` ([QA-12](../QA-12/README.md)) |
+| `CORS_ALLOWED_ORIGINS` | Orígenes del frontend, separados por comas | Obligatoria. Los cuatro orígenes `.tech` y `.dev` (con y sin `www`), validados el 11/12 por preflight ([QA-12](../QA-12/README.md)) |
 | `LLM_PROVIDER` | `gemini`, `anthropic`, `openai` o `rules`. Sin definir: `gemini` si hay clave, si no `rules` | `gemini` ([`render-04`](render-04-environment-nombres.png) para el nombre; valor confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas)) |
 | `LLM_API_KEY` | Clave del proveedor de IA. No existe `GEMINI_API_KEY` | Definida en Render (el 04/12/2026 `gemini: up` en `/health/dependencies`, [QA-04](../QA-04/README.md)) |
 | `LLM_MODEL` | Modelo; opcional | `gemini-3.5-flash-lite` ([`render-04`](render-04-environment-nombres.png) para el nombre; valor confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas)) |
@@ -131,7 +131,7 @@ si falta el nombre en inglés (`LEGACY_NAMES` en `settings.py`). Conviene compro
 - **Copia antes de una migración grande:** Neon permite crear una rama de la base antes de desplegar. Es tarea de
   Sergio (Neon). COMPLETAR si se usó en algún despliegue.
 
-Comprobar las últimas migraciones aplicadas (SQL Editor de Neon, rama `Primary`, base `neondb`):
+Comprobar las últimas migraciones aplicadas (SQL Editor de Neon, rama `production` según [ficha del 11/12](../QA-12/neon-database-20261211.md), base `neondb`):
 
 ```sql
 SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 3;
@@ -146,7 +146,7 @@ SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 3;
 - **Compatibilidad con la base:** Render revierte el código, no la base de datos. Revertir es seguro si las migraciones
   posteriores solo agregan tablas o columnas, como `20261202000001_referents.sql`. Si una migración cambia o borra
   columnas, el código anterior puede fallar: en ese caso hay que coordinar con Sergio antes de revertir.
-- **Último deploy en vivo:** `ccc8c53` (PR #101), desplegado a mano el 9/12/2026 a las 21:34 (GMT-5)
+- **Último deploy documentado el 09/12:** `ccc8c53` (PR #101), desplegado a mano el 9/12/2026 a las 21:34 (GMT-5)
   ([`render-05`](render-05-events.png)). El anterior documentado era `6c63b3b` (PR #84, 28/11/2026), según
   [report.md, 4.5](../../../../specs/005-atributos-calidad/report.md#45-procedimiento-de-reversión-rollback-plan).
 - **Frontend:** en Vercel se promueve el despliegue anterior a producción (Silvana).
@@ -156,42 +156,32 @@ SELECT version FROM schema_migrations ORDER BY version DESC LIMIT 3;
 Comandos en PowerShell (solo lectura, una petición cada uno):
 
 ```powershell
-curl.exe -s https://api.plataformadocente.dev/health
-curl.exe -s https://api.plataformadocente.dev/health/dependencies
-curl.exe -s -o NUL -w "%{http_code}`n" https://api.plataformadocente.dev/docs
+curl.exe -s https://api.plataformadocente.tech/health
+curl.exe -s https://api.plataformadocente.tech/health/dependencies
+curl.exe -s -o NUL -w "%{http_code}`n" https://api.plataformadocente.tech/docs
 ```
 
 | Comprobación | Resultado esperado | Última evidencia |
 | :--- | :--- | :--- |
-| `GET /health` | 200 `{"status":"ok"}` | 04/12/2026: `{"status":"ok"}` ([QA-04](../QA-04/README.md)) |
+| `GET /health` | 200 `{"status":"ok"}` | 11/12/2026: HTTP 200 en `.tech` ([QA-12](../QA-12/README.md)) |
 | `GET /health/dependencies` | 200 con `status: "ok"` y `database`, `gemini` y `wikipedia` en `up`; 503 solo si la base está caída | 04/12/2026: `ok`, `database` 551,5 ms, `gemini` 442,1 ms y `wikipedia` 539,8 ms ([QA-04](../QA-04/README.md); criterios en [QA-02](../../fiabilidad/QA-02/README.md)) |
 | `GET /docs` | 200 (Swagger) | COMPLETAR con la fecha de la próxima comprobación |
 | Cabeceras de seguridad (QA-08) | `x-content-type-options`, `content-security-policy` y `referrer-policy` | 04/12/2026: presentes ([QA-04](../QA-04/README.md)) |
-| Dominio propio con HTTPS | `api.plataformadocente.dev` responde con certificado válido | 18/11/2026 ([QA-12](../QA-12/README.md)) |
+| Dominio propio con HTTPS | `api.plataformadocente.tech` responde con certificado válido | 11/12/2026: HTTPS sin desactivar verificación TLS ([QA-12](../QA-12/README.md)) |
 | Llamada autenticada | `GET /api/v1/downloads` con sesión → 200; sin sesión → 401 | COMPLETAR con fecha y captura (sin mostrar el token) |
 
-## 6. Cambio de dominio a `.tech` (en curso)
+## 6. Cambio de dominio a `.tech` (validado el 11/12/2026)
 
-**Estado: en curso.** Los dominios del frontend ya están en Vercel. El 10/12/2026 Juan agregó
-`api.plataformadocente.tech` en Render → Custom Domains. Render pide un registro CNAME `api` →
-`plataforma-docente-api.onrender.com` y muestra el dominio en **«Verification Error»**, a la espera de que Sergio cree
-ese registro en el DNS. El plan admite 2 dominios propios y ya usa los 2 (`.dev` y `.tech`):
-`api.plataformadocente.dev` solo se retira cuando el `.tech` funcione. `CORS_ALLOWED_ORIGINS` todavía no se cambió.
+El 10/12 Juan añadió `api.plataformadocente.tech` en Render. La verificación pública del 11/12 confirmó DNS, acceso HTTPS y el funcionamiento del frontend con la API nueva. Los dominios `.dev` continúan activos durante la transición. Las capturas del panel del 09/12 (sección 7) se conservan como evidencia histórica.
 
-- [x] **Vercel:** dominios del frontend añadidos (`plataformadocente.tech` y `www.plataformadocente.tech`). Hecho por
-      Silvana.
-- [x] **Render:** `api.plataformadocente.tech` añadido en Settings → Custom Domains el 10/12/2026. Pendiente de
-      verificación por el CNAME que crea Sergio.
-- [ ] **DNS (Sergio):** CNAME `api` → `plataforma-docente-api.onrender.com` creado y verificado en Render, con
-      certificado («Verified» y «Certificate Issued»).
-- [ ] **Render → Environment (Juan):** `CORS_ALLOWED_ORIGINS` con los orígenes `.tech`, sin quitar los `.dev`, cuando
-      el dominio esté verificado.
-- [ ] **Vercel (Silvana):** cambiar `VITE_API_URL` a la URL `.tech` de la API y volver a desplegar (Vite fija la URL al
-      compilar), recién cuando HTTPS y CORS estén validados.
-- [ ] **Documentación (Silvana):** actualizar [QA-12](../QA-12/README.md) y los enlaces que apuntan a
-      `plataformadocente.dev` (por ejemplo [`backend/README.md`](../../../../backend/README.md) y
-      [report.md 4.6](../../../../specs/005-atributos-calidad/report.md#46-dominio-propio-con-https-qa-12)).
-- [ ] **Render:** retirar el dominio `.dev` solo cuando el `.tech` funcione (el plan permite 2 dominios propios).
+- [x] **Vercel (Silvana):** dominios `plataformadocente.tech` y `www.plataformadocente.tech` configurados; www redirige con 308 al dominio principal.
+- [x] **Render (Juan) y DNS (Sergio):** CNAME api → `plataforma-docente-api.onrender.com`; el dominio nuevo responde por HTTPS sin desactivar la verificación TLS y `GET /health` devuelve 200.
+- [x] **CORS (Juan):** los cuatro orígenes (.tech y .dev, con y sin www) responden 200 al preflight con su cabecera de origen correspondiente.
+- [x] **Vercel (Silvana):** `VITE_API_URL=https://api.plataformadocente.tech`, redeploy completado, bundle apuntando a la API nueva e inicio de sesión y consulta de cursos verificados.
+- [x] **Documentación:** [QA-12](../QA-12/README.md), README y report.md.
+- [ ] **Retiro de dominios anteriores:** coordinar con el equipo el retiro de .dev y el destino del alias de Vercel, que aún redirigía a .dev el 11/12.
+
+Evidencias y salidas reproducibles: [QA-12, sección 5](../QA-12/README.md).
 
 ## 7. Capturas
 
