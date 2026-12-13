@@ -129,20 +129,20 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   ```
   Comprobado el 04/12/2026 en el SQL Editor de Neon: `SELECT extname FROM pg_extension;` devuelve `plpgsql` y `vector` (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`). Hacía falta comprobarlo aparte, porque la migración `20261029000001_unified_schema.sql` la activa solo si está disponible y un arranque correcto no lo demuestra.
 - [x] Tablas y esquemas de base de datos migrados: el backend aplica al arrancar las migraciones pendientes de `backend/database/migrations` (`migration_runner.py`) y no abre el puerto si alguna falla. El 04/12/2026 arrancó y `GET /health` responde 200, y en Neon las últimas versiones de `schema_migrations` son `20261202000001` (referentes, PR #88), `20261125000001` y `20261123000002` (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`).
-- [ ] Índice vectorial HNSW `ep002_fragmentos_embedding_hnsw` en la tabla de fragmentos. Pendiente: confirmar en Neon con `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';` (se crea solo si existe `vector`).
+- [ ] Índice vectorial HNSW `ep002_fragmentos_embedding_hnsw` en la tabla de fragmentos. Pendiente de comprobar en Neon (Sergio) con `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';` (se crea solo si existe `vector`).
 - [x] Verificación de conectividad desde el contenedor de Render hacia Neon: `database: up` (551,5 ms) en `GET /health/dependencies` el 04/12/2026 (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`).
 
 ### 4.3. Pipeline de Integración Continua (CI/CD)
-- [ ] Tubería `Backend CI` en verde en GitHub Actions:
-  - Exportación OpenAPI coincide con `docs/api/openapi.json`.
-  - Auditoría de dependencias con `pip-audit` sin vulnerabilidades altas.
-  - Cobertura de código ≥ 80 % en capas de dominio y aplicación.
-  - Pruebas e2e sobre PostgreSQL y SQLite aprobadas.
-- [ ] Tubería `Frontend CI` en verde en GitHub Actions:
-  - Compilación de Vite exitosa.
-  - Script `check-initial-bundle.mjs` valida JavaScript inicial < 200 kB gzip.
-  - Auditoría `npm audit --audit-level=high` con cero vulnerabilidades altas o críticas.
-  - Pruebas de accesibilidad Playwright aprobadas.
+- [x] Tubería `Backend CI` en verde en GitHub Actions. Comprobado el 12/12/2026 sobre `main`: run #315, commit `7af1cbe` (merge del PR #110), Success en 8 min 26 s, con los jobs `backend` y `Static Security Analysis (Bandit & Semgrep)` en verde ([captura](../../docs/evidence/despliegue-y-mantenibilidad/QA-04/qa04-backend-ci-main.png)). Los cuatro pasos están en el job `backend` de `.github/workflows/backend-ci.yml`:
+  - Exportación OpenAPI coincide con `docs/api/openapi.json` (paso «OpenAPI export matches docs/api/openapi.json»).
+  - Auditoría de dependencias con `pip-audit` (paso «Audit Python dependencies (pip-audit)»; falla ante cualquier vulnerabilidad conocida, no solo las altas).
+  - Cobertura de código ≥ 80 % en capas de dominio y aplicación (`--cov=platform5e.domain --cov=platform5e.application --cov-fail-under=80`).
+  - Pruebas e2e sobre SQLite y PostgreSQL aprobadas (pasos «End-to-end tests over HTTP with SQLite» y «End-to-end over HTTP with PostgreSQL»).
+- [x] Tubería `Frontend CI` en verde en GitHub Actions. Comprobado el 12/12/2026 sobre `main`: run #133, commit `f80eb95` (merge del PR #48), Success en 1 min 53 s, con los jobs `frontend` y `e2e` en verde ([captura](../../docs/evidence/despliegue-y-mantenibilidad/QA-04/qa04-frontend-ci-main.png)). Pasos en `.github/workflows/frontend-ci.yml` de ese commit:
+  - Compilación de Vite exitosa (`npm run build`, job `frontend`).
+  - Script `check-initial-bundle.mjs` valida JavaScript inicial < 200 kB gzip (`npm run check:bundle`, presupuesto de 200 000 bytes, job `frontend`).
+  - Auditoría `npm audit --audit-level=high` con cero vulnerabilidades altas o críticas (job `frontend`).
+  - Pruebas de accesibilidad Playwright aprobadas (`e2e/accessibility.spec.ts` con axe, en el job `e2e` con la API simulada). El job `frontend` también corre Lighthouse CI, que exige accesibilidad ≥ 0,95 en `/login` y `/registro`.
 
 ### 4.4. Verificaciones Post-Despliegue (Smoke Tests)
 - [x] **Liveness Probe:**
@@ -164,8 +164,9 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   - `Referrer-Policy: strict-origin-when-cross-origin`
 
   Comprobado el 04/12/2026 en `https://api.plataformadocente.dev/health`: las tres cabeceras están presentes (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`).
-- [ ] **Protección de Login (QA-08):**
-  Comprobar que, tras 5 intentos fallidos con el mismo correo, el sexto responda HTTP 429 `TOO_MANY_LOGIN_ATTEMPTS` con `Retry-After` (ventana de 15 minutos). Pendiente en producción.
+- [x] **Protección de Login (QA-08):**
+  Comprobar que, tras 5 intentos fallidos con el mismo correo, el sexto responda HTTP 429 `TOO_MANY_LOGIN_ATTEMPTS` con `Retry-After` (ventana de 15 minutos).
+  Comprobado el 12/12/2026 (hora de Lima) en `POST https://api.plataformadocente.tech/api/v1/sessions` con un correo ficticio sin cuenta: intentos 1 a 5 → 401 e intento 6 → 429. Un séptimo intento devolvió 429 con `retry-after: 880` y código `TOO_MANY_LOGIN_ATTEMPTS` (evidencia: [salida](../../docs/evidence/despliegue-y-mantenibilidad/QA-04/qa04-login-429.txt) y [captura](../../docs/evidence/despliegue-y-mantenibilidad/QA-04/qa04-login-429.png)).
 - [ ] **Flujo de Usuario Básico:**
   - Iniciar sesión como docente.
   - Subir un material de prueba en una unidad.
@@ -176,9 +177,11 @@ Esta lista debe verificarse de manera previa, durante y posterior al despliegue 
   Avance del 04/12/2026 (evidencia: `docs/evidence/despliegue-y-mantenibilidad/QA-04/`): material procesado, secuencia generada desde un plan, 8 recursos aprobados y un Moodle XML bien formado con 2 preguntas de opción múltiple. Falta el audio detonante.
 
 ### 4.5. Procedimiento de Reversión (Rollback Plan)
-- [ ] **Reversión en Render:** Si el servicio backend presenta errores fatales, revertirlo de inmediato con **Rollback** en Render → Events, eligiendo el último deploy estable anterior. El último deploy estable comprobado antes del 04/12/2026 es `6c63b3b` (PR #84, 28/11/2026). La migración de referentes (`20261202000001_referents.sql`) solo agrega una tabla, así que el código anterior puede convivir con ella.
-- [ ] **Reversión en Vercel:** Desplegar instantáneamente el alias de producción a la versión de compilación anterior.
-- [ ] **Compatibilidad de Datos:** Las modificaciones de verificación (regla v2 de QA-11) son retrocompatibles y no alteran destructivamente las columnas existentes en la base de datos; la función `upgrade_resource_verification` mantiene compatibilidad con recursos legados sin verificación.
+Los tres puntos son un **procedimiento documentado (no ejecutado en producción)**; el detalle está en la [sección 4 del README de Render](../../docs/evidence/despliegue-y-mantenibilidad/render/README.md#4-reversión-rollback).
+
+- [ ] **Reversión en Render** (procedimiento documentado, no ejecutado en producción): Si el servicio backend presenta errores fatales, revertirlo de inmediato con **Rollback** en Render → Events, eligiendo el último deploy estable anterior. El último deploy estable es `7af1cbe` (PR #110), en vivo el 12/12/2026; los anteriores documentados son `ccc8c53` (PR #101, 09/12/2026) y `6c63b3b` (PR #84, 28/11/2026). La migración de referentes (`20261202000001_referents.sql`) solo agrega una tabla, así que el código anterior puede convivir con ella.
+- [ ] **Reversión en Vercel** (procedimiento documentado, no ejecutado en producción): Desplegar instantáneamente el alias de producción a la versión de compilación anterior.
+- [ ] **Compatibilidad de Datos** (procedimiento documentado, no ejecutado en producción): Las modificaciones de verificación (regla v2 de QA-11) son retrocompatibles y no alteran destructivamente las columnas existentes en la base de datos; la función `upgrade_resource_verification` mantiene compatibilidad con recursos legados sin verificación.
 
 ### 4.6. Dominio Propio con HTTPS (QA-12)
 

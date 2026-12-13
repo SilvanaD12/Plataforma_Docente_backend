@@ -63,11 +63,25 @@ Las dos preguntas tienen el mismo nombre en el banco de Moodle («Concepto clave
 
 ## Pendientes de la sección 4
 
-- `LLM_PROVIDER`: confirmar el valor en Render → Environment.
-- Índice HNSW en Neon: `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';`.
-- Último run en verde de `Backend CI` y `Frontend CI` sobre `main`.
-- Protección de login: 5 intentos fallidos con un correo de prueba y el sexto en 429.
-- Flujo de usuario básico: el audio detonante (no se incluyó en esta generación) y una captura de Generación con los pasos terminados.
+- Índice HNSW en Neon (Sergio): `SELECT indexname FROM pg_indexes WHERE indexname = 'ep002_fragmentos_embedding_hnsw';`.
+- Flujo de usuario básico: el audio detonante (no se incluyó en esta generación).
+- Flujo de usuario básico: una captura de Generación con los pasos terminados.
+
+Ya no están pendientes: `LLM_PROVIDER` (confirmado `gemini` el 09/12/2026 en Render, ver [render/README.md](../render/README.md)), CI en verde y protección de login (ver «Comprobaciones del 12/12/2026»).
+
+## Comprobaciones del 12/12/2026
+
+Hora de Lima. Las llamadas a la API se hicieron desde PowerShell con `curl.exe` contra `https://api.plataformadocente.tech`.
+
+| Comprobación | Resultado | Evidencia |
+| :--- | :--- | :--- |
+| `Backend CI` sobre `main` | Run #315, commit `7af1cbe` (merge del PR #110): Success en 8 min 26 s; jobs `backend` y `Static Security Analysis (Bandit & Semgrep)` en verde | [`qa04-backend-ci-main.png`](qa04-backend-ci-main.png) |
+| `Frontend CI` sobre `main` | Run #133, commit `f80eb95` (merge del PR #48): Success en 1 min 53 s; jobs `frontend` y `e2e` en verde | [`qa04-frontend-ci-main.png`](qa04-frontend-ci-main.png) |
+| Protección de login (`POST /api/v1/sessions`, correo ficticio sin cuenta) | Intentos 1 a 5 → 401; intento 6 → 429. Un séptimo intento → 429 con `retry-after: 880` y código `TOO_MANY_LOGIN_ATTEMPTS` | [`qa04-login-429.txt`](qa04-login-429.txt) y [`qa04-login-429.png`](qa04-login-429.png) |
+| `GET /docs` | 200 | [`qa04-docs-downloads.txt`](qa04-docs-downloads.txt) |
+| `GET /api/v1/downloads` sin sesión | 401 | [`qa04-docs-downloads.txt`](qa04-docs-downloads.txt) |
+
+La llamada autenticada a `/api/v1/downloads` no se comprobó este día.
 
 ## Actualización de dominio — 11/12/2026
 

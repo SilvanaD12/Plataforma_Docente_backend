@@ -1,0 +1,17 @@
+# QA-04 · Protección de inicio de sesión en producción
+# Fecha: 12/12/2026 (hora de Lima), desde la estación Windows de Juan (PowerShell + curl.exe)
+# Correo de prueba ficticio, sin cuenta: qa04-prueba-12dic@ejemplo.com
+# Endpoint: POST https://api.plataformadocente.tech/api/v1/sessions
+# Nota: las tildes del mensaje se ven mal por la codificación de la consola de Windows (cp850); la respuesta de la API está en UTF-8.
+
+Intento 1 : HTTP 401
+Intento 2 : HTTP 401
+Intento 3 : HTTP 401
+Intento 4 : HTTP 401
+Intento 5 : HTTP 401
+Intento 6 : HTTP 429
+
+# Séptimo intento con cabeceras:
+HTTP/1.1 429 Too Many Requests
+retry-after: 880
+{"error":{"code":"TOO_MANY_LOGIN_ATTEMPTS","message":"Demasiados intentos de inicio de sesi├│n. Intenta nuevamente m├ís tarde."}}
