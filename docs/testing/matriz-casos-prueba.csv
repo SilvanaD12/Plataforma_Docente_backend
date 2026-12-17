@@ -1,0 +1,65 @@
+Caso de Prueba #,Casos de Uso,Area/Módulo,Estado,Severidad,Comentarios
+CP-QA1212-01,,Cuentas y cursos,PASE,,
+CP-QA1212-02,,Cuentas y cursos,PASE,,
+CP-QA1212-03,,Material y evidencia,PASE,,
+CP-GEN-01,Pedido de un recurso individual,Generación,PASE,,202 Accepted; el pedido llega a succeeded con el recurso guardado y sus fragmentos citados. Automatizada: test_an_individual_request_is_created_and_finishes
+CP-GEN-02,Secuencia 5E con un agente por etapa,Generación,PASE,,"Cada paso lo redacta el agente de su etapa, en el orden 5E. Automatizada: test_a_sequence_request_is_drafted_by_one_agent_per_stage"
+CP-GEN-03,Reenvío con la misma clave de idempotencia,Generación,PASE,,El reenvío devuelve el mismo pedido (200); otro contenido responde 409 IDEMPOTENCY_KEY_REUSED
+CP-GEN-04,Pedido sin clave o sin sesión,Generación,PASE,,"400 IDEMPOTENCY_KEY_REQUIRED, 422 INVALID_PARAMETERS y 401"
+CP-GEN-05,Unidad sin material procesado,Generación,PASE,,400 NO_PROCESSED_MATERIAL y no se crea ningún pedido
+CP-GEN-06,Tipo que no corresponde a la modalidad,Generación,PASE,,422 RESOURCE_TYPE_NOT_IN_MODALITY y la lista de pedidos queda vacía
+CP-GEN-07,Tercer pedido activo,Generación,PASE,,429 TOO_MANY_ACTIVE_REQUESTS con cabecera Retry-After
+CP-GEN-08,Pedido de otro docente,Generación,PASE,,"404 GENERATION_REQUEST_NOT_FOUND y 404 UNIT_NOT_FOUND, iguales a los de un id inexistente"
+CP-GEN-09,Actividad kinestésica,Generación,PASE,,"Actividad de Explorar con 3 o más pasos citando fragmentos, materiales, espacio y 5 a 90 minutos"
+CP-GEN-10,Regenerar desde Revisión,Generación,PASE,,"El anterior queda descartado y el nuevo pendiente, con referencia al anterior; repetir no crea otro"
+CP-GEN-11,Pedido escrito en el chat,Generación,PASE,,Devuelve los tipos interpretados sin crear ningún pedido
+CP-QA05-06,,Generación,PASE,,
+CP-QA1212-04,,Generación,,,Completar: uno de los 14 casos de Generación quedó OBSERVADO
+CP-QA1212-05,,Generación,,,Completar: uno de los 14 casos de Generación quedó OBSERVADO
+CP-PLAN-01,Crear un plan,Plan de generación,PASE,,"201, plan en borrador, versión 1; la misma clave devuelve el mismo plan"
+CP-PLAN-02,Tema que el material no cubre (QA-05),Plan de generación,PASE,,"422 INSUFFICIENT_EVIDENCE, el mensaje nombra los términos faltantes y no se crea el plan"
+CP-PLAN-03,Entradas inválidas,Plan de generación,PASE,,422 INVALID_PARAMETERS o RESOURCE_TYPE_NOT_IN_MODALITY y ningún plan (4 de 4)
+CP-PLAN-04,Editar y aprobar,Plan de generación,PASE,,Versión vieja: 409 PLAN_VERSION_CONFLICT; plan inválido: 422 PLAN_INVALID; corregido: 200 approved
+CP-PLAN-05,Generar desde el plan aprobado,Plan de generación,PASE,,"202; un paso por ítem, solo fragmentos del plan, y el plan queda used"
+CP-PLAN-06,Plan no aprobado o desactualizado,Plan de generación,PASE,,"422 PLAN_NOT_APPROVED, 409 PLAN_VERSION_CONFLICT y 404 PLAN_NOT_FOUND"
+CP-PLAN-07,Material cambiado después de aprobar,Plan de generación,PASE,,409 PLAN_EVIDENCE_STALE con el documento afectado; el plan sigue aprobado
+CP-PLAN-08,Plan ya usado,Plan de generación,PASE,,409 PLAN_ALREADY_USED
+CP-PLAN-09,Plan de otro docente,Plan de generación,PASE,,"404 PLAN_NOT_FOUND, igual que un plan inexistente"
+CP-REV-01,,Revisión y exportación,PASE,,
+CP-REV-02,,Revisión y exportación,PASE,,
+CP-REV-03,,Revisión y exportación,PASE,,
+CP-REV-04,,Revisión y exportación,PASE,,
+CP-REV-05,,Revisión y exportación,PASE,,
+CP-REV-06,,Revisión y exportación,PASE,,
+CP-REV-07,,Revisión y exportación,PASE,,
+CP-REV-08,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
+CP-REV-09,,Revisión y exportación,PASE,,
+CP-REV-10,,Revisión y exportación,PASE,,
+CP-REV-11,,Revisión y exportación,PASE,,
+CP-REV-12,,Revisión y exportación,PASE,,
+CP-REV-13,,Revisión y exportación,PASE,,
+CP-REV-14,,Revisión y exportación,PASE,,
+CP-REV-15,,Revisión y exportación,PASE,,
+CP-REV-16,,Revisión y exportación,PASE,,
+CP-REV-17,,Revisión y exportación,PASE,,
+CP-REV-18,,Revisión y exportación,PASE,,
+CP-REV-19,,Revisión y exportación,PASE,,
+CP-REV-20,,Revisión y exportación,PASE,,
+CP-REV-21,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
+CP-REV-22,,Revisión y exportación,PASE,,
+CP-REV-23,,Revisión y exportación,PASE,,
+CP-REV-24,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
+CP-REV-E2E,,Revisión y exportación,,,Completar: el 4.º observado de esta área está entre CP-REV-E2E y CP-QA1212-06 a 08
+CP-QA1212-06,,Revisión y exportación,,,Completar
+CP-QA1212-07,,Revisión y exportación,,,Completar
+CP-QA1212-08,,Revisión y exportación,,,Completar
+CP-QA03-01,Importación en Moodle 5.3.1,Interoperabilidad con LMS,PASE,,7 preguntas multiformato importadas sin errores
+CP-HU008-01,Importación de paquete SCORM 1.2,Interoperabilidad con LMS,PASE,,Paquete de 5 recursos importado y navegable en Chamilo
+CP-QA08-01,Protección del inicio de sesión,Seguridad,PASE,,"429 al 6.º intento fallido en 15 min, con Retry-After"
+CP-QA04-01,,Seguridad,PASE,,
+CP-QA02-01,Diagnóstico de dependencias,"Disponibilidad, despliegue y mantenibilidad",PASE,,"GET /health/dependencies con Neon, Gemini y Wikipedia en up"
+CP-QA12-01,Dominio propio y HTTPS,"Disponibilidad, despliegue y mantenibilidad",PASE,,Migración a .tech validada; redirección 308 del alias de Vercel
+CP-QA04-02,Validación funcional integral en producción,"Disponibilidad, despliegue y mantenibilidad",PASE,,"8 pasos completados, Moodle XML validado (12/12/2026)"
+CP-QA18-01,,Estrés y disponibilidad,PASE,,
+CP-QA18-02,,Estrés y disponibilidad,PASE,,
+CP-QA18-03,,Estrés y disponibilidad,,,Completar: el observado de esta área

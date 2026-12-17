@@ -1,0 +1,50 @@
+Licencia de los datos de evaluación — Plataforma Docente
+========================================================
+
+Los datos de esta carpeta (`backend/evaluation/`), que comprenden el corpus de
+evaluación `corpus_t067/`, los casos de `cases.json`, el corpus `corpus/` y los
+resultados de las corridas de evaluación, se publican bajo la licencia
+
+    Creative Commons Atribución 4.0 Internacional (CC BY 4.0)
+
+Texto completo de la licencia:
+    https://creativecommons.org/licenses/by/4.0/legalcode.es
+Resumen para personas no juristas:
+    https://creativecommons.org/licenses/by/4.0/deed.es
+
+Atribución requerida
+--------------------
+Al reutilizar o adaptar estos datos, cite:
+
+    Diaz Calderon, S., Liu Dai, Y., Alegria Sagastegui, J. y Celi Vertiz, S.
+    (2026). Corpus de evaluación de Plataforma Docente. Universidad Privada
+    Antenor Orrego. https://github.com/SilvanaD12/Plataforma_Docente_backend
+
+Procedencia de cada archivo
+---------------------------
+La composición y el origen de cada documento están en la Tabla 9 del informe
+técnico. En resumen:
+
+| Archivo                                  | Origen y licencia                  |
+| ---------------------------------------- | ---------------------------------- |
+| Modelo OSI.txt                           | Wikipedia en español, CC BY-SA 4.0 |
+| Protocolo de datagramas de usuario.txt   | Wikipedia en español, CC BY-SA 4.0 |
+| protocolos_tcp_udp.pdf                   | Material educativo de libre uso    |
+| direccionamiento_ip_enrutamiento.pptx    | Material educativo de libre uso    |
+| guia_laboratorio_wireshark.docx.pdf      | Guía de laboratorio de libre uso   |
+| bases_datos_relacionales.txt             | Control negativo, de libre uso     |
+
+Advertencia sobre los dos archivos de Wikipedia
+-----------------------------------------------
+`Modelo OSI.txt` y `Protocolo de datagramas de usuario.txt` provienen de
+Wikipedia en español y conservan su licencia original CC BY-SA 4.0, que es
+compartir-igual. CC BY 4.0 cubre el resto de la carpeta y el trabajo de
+selección, limpieza y anotación del equipo; no reemplaza la licencia de esos
+dos archivos. Toda obra derivada que los incluya debe distribuirse bajo
+CC BY-SA 4.0.
+
+No se incluyen datos personales
+-------------------------------
+El corpus no contiene materiales de docentes reales ni datos de participantes.
+El tratamiento de los materiales que sube cada docente en la plataforma se rige
+por `docs/policies/retencion-y-consentimiento.md`.
