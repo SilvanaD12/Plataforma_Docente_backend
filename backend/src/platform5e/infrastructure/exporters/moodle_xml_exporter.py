@@ -22,6 +22,10 @@ from platform5e.domain.generation.gamification import by_level, item_level
 
 # Quitar "descartado" cuando los valores guardados estén migrados al inglés.
 DISCARDED = {"discarded", "descartado"}
+_CITATION_MARKER_RE = re.compile(
+    r"(?:\[\s*F\d+\s*\]|\(\s*F\d+\s*\)|\bF\d+\s*:|\bF\d+\b(?=[.,;)\]\s]|$))",
+    re.IGNORECASE,
+)
 
 
 def _escape(value: object) -> str:
@@ -41,14 +45,29 @@ def _slug(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-") or "curso"
 
 
+def _strip_citation_markers(text: str) -> str:
+    """Elimina marcadores internos de cita (F1, F2, etc.) en el texto exportado."""
+    if not text:
+        return ""
+    cleaned = _CITATION_MARKER_RE.sub(" ", text)
+    cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    return cleaned.strip()
+
+
 def exported_options(resource: Mapping) -> list[Mapping]:
     """La clave y los distractores que el docente no descartó."""
     return [o for o in resource.get("options") or [] if o.get("isCorrect") or o.get("decision") not in DISCARDED]
 
 
 def _general_feedback(resource: Mapping) -> str:
-    claims = [c.get("claim", "") for c in resource.get("citations") or [] if c.get("claim")]
-    return f"Para repasar: {' '.join(claims)}" if claims else ""
+    claims = [
+        _strip_citation_markers(str(c.get("claim", "")))
+        for c in resource.get("citations") or []
+        if c.get("claim")
+    ]
+    cleaned_claims = [c for c in claims if c]
+    return f"Para repasar: {' '.join(cleaned_claims)}" if cleaned_claims else ""
 
 
 def _multichoice_question(resource: Mapping) -> list[str]:
