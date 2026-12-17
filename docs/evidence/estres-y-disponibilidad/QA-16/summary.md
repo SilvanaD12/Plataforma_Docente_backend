@@ -24,10 +24,11 @@ Resultado: **`2 passed, 1 warning in 3.56s`** (`test_rate_limit_on_expensive_rou
 
 ### Entorno de ejecución
 
-- **Equipo de ejecución:** Estación local **Lenovo `83JC`** (`LAPTOP-B4O5L33J`), ejecutado en local contra `[http://127.0.0.1:8001](http://127.0.0.1:8001)` (el mismo entorno Windows utilizado para `pytest`).
+- **Equipo de ejecución:** Estación local **Lenovo `83JC`** (`LAPTOP-B4O5L33J`), ejecutado en local contra `http://127.0.0.1:8001` (el mismo entorno Windows utilizado para `pytest`).
 - **Hardware y SO:** Windows 11 Home Single Language 64 bits (compilación 26300), procesador **AMD Ryzen 5 7235HS** (8 CPUs, ~3,2 GHz), **12 GB RAM** (`12288 MB`), GPU NVIDIA GeForce RTX 3050 6GB Laptop GPU.
 - **Runtime:** Python `3.12.8` (`venv`), Locust (`backend/performance/locust/locustfile.py`).
 - **Ventana de medición:** `2026-11-19T08:28:47Z` a `2026-11-19T08:30:46Z` (`1 min 59 s`).
+- **Generador utilizado:** Modo reglas (`LLM_PROVIDER=rules` / generador por reglas local, sin proveedor LLM externo, conforme al contrato de `locustfile.py`; no se consignó explícitamente en el registro original de la corrida).
 - **Variables del backend:** `EXPENSIVE_RATE_LIMIT_MAX_REQUESTS=60`, `EXPENSIVE_RATE_LIMIT_WINDOW_SECONDS=60`.
 - **Variables y parámetros del perfil de ráfaga en Locust:** `LOCUST_PROFILE=burst`, `-u 200` (`HealthUser` ~64,3 % / `TeacherUser` ~35,7 %), `-r 50` (`50 usuarios/s`), `-t 2m`.
 

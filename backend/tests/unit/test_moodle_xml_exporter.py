@@ -224,3 +224,19 @@ def test_xml_escaping_in_all_fields():
     assert validate(exported.content) == []
     assert b"&amp;" in exported.content or b"<![CDATA[" in exported.content
 
+
+def test_export_strips_f1_f2_markers_from_general_feedback():
+    item_with_markers = {
+        **QUESTION,
+        "id": "r-sin-f1-f2",
+        "citations": [
+            {"claim": "[F1] UDP no confirma la entrega. (F2)", "fragmentIds": ["f1", "f2"]},
+            {"claim": "F1: Prioriza baja latencia F2.", "fragmentIds": ["f2"]},
+        ],
+    }
+    exported = MoodleXmlExporter().export([item_with_markers], COURSE, UNIT)
+    assert validate(exported.content) == []
+    [question] = read_questions(exported.content)
+    assert "F1" not in question.general_feedback
+    assert "F2" not in question.general_feedback
+    assert "UDP no confirma la entrega." in question.general_feedback
