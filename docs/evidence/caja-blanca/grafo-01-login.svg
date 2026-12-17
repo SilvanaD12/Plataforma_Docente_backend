@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="1152" viewBox="0 0 980 1152" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="980" height="1152" fill="#ffffff"/>
+<text x="30" y="40" font-family="Arial" font-size="19" font-weight="bold" fill="#1f4e79">Grafo 1 - Inicio de sesion del docente</text>
+<line x1="320.0" y1="136" x2="330.0" y2="170" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<path d="M490,207.0 L545.0,207.0 L545.0,207.0 L600,207.0" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="504" y="200.0" font-family="Arial" font-size="11.5" fill="#b03a2e">invalido</text>
+<line x1="330.0" y1="244" x2="330.0" y2="278" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="338.0" y="265.0" font-family="Arial" font-size="11.5" fill="#1e6f3f">valido</text>
+<path d="M490,315.0 L545.0,315.0 L545.0,315.0 L600,315.0" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="504" y="308.0" font-family="Arial" font-size="11.5" fill="#b03a2e">bloqueado</text>
+<line x1="330.0" y1="352" x2="320.0" y2="386" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="338.0" y="373.0" font-family="Arial" font-size="11.5" fill="#1e6f3f">permitido</text>
+<line x1="320.0" y1="432" x2="330.0" y2="466" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<path d="M490,503.0 L545.0,503.0 L545.0,503.0 L600,503.0" fill="none" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="504" y="496.0" font-family="Arial" font-size="11.5" fill="#b03a2e">no</text>
+<line x1="330.0" y1="540" x2="330.0" y2="574" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="338.0" y="561.0" font-family="Arial" font-size="11.5" fill="#1e6f3f">si</text>
+<path d="M170,611.0 L90,611.0 L90,503.0 L600,503.0" fill="none" stroke="#444" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#f)"/>
+<text x="94" y="557.0" font-family="Arial" font-size="11.5" fill="#1f4e79" transform="rotate(-90 94 557.0)" text-anchor="middle">no coincide</text>
+<line x1="330.0" y1="648" x2="320.0" y2="682" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="338.0" y="669.0" font-family="Arial" font-size="11.5" fill="#1e6f3f">coincide</text>
+<line x1="320.0" y1="728" x2="320.0" y2="762" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<line x1="320.0" y1="808" x2="320.0" y2="842" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<line x1="320.0" y1="888" x2="320.0" y2="922" stroke="#444" stroke-width="1.6" marker-end="url(#f)"/>
+<path d="M860,207.0 L930,207.0 L930,945.0 L470,945.0" fill="none" stroke="#444" stroke-width="1.2" stroke-opacity="0.55" marker-end="url(#f)"/>
+<path d="M860,315.0 L930,315.0 L930,945.0 L470,945.0" fill="none" stroke="#444" stroke-width="1.2" stroke-opacity="0.55" marker-end="url(#f)"/>
+<path d="M860,503.0 L930,503.0 L930,945.0 L470,945.0" fill="none" stroke="#444" stroke-width="1.2" stroke-opacity="0.55" marker-end="url(#f)"/>
+<rect x="170" y="90" width="300" height="46" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="106" r="12" fill="#1f4e79"/>
+<text x="186" y="110" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+<text x="320.0" y="118.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Recibir POST /api/v1/sessions</text>
+<polygon points="330.0,170 490,207.0 330.0,244 170,207.0" fill="#fff7e6" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="186" r="12" fill="#1f4e79"/>
+<text x="186" y="190" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+<text x="330.0" y="212.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Validar el cuerpo con Pydantic</text>
+<polygon points="330.0,278 490,315.0 330.0,352 170,315.0" fill="#fff7e6" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="294" r="12" fill="#1f4e79"/>
+<text x="186" y="298" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+<text x="330.0" y="312.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Consultar LoginRateLimiter: 5</text>
+<text x="330.0" y="328.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">fallos en 15 min</text>
+<rect x="170" y="386" width="300" height="46" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="402" r="12" fill="#1f4e79"/>
+<text x="186" y="406" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+<text x="320.0" y="414.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Buscar al docente por su correo</text>
+<polygon points="330.0,466 490,503.0 330.0,540 170,503.0" fill="#fff7e6" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="482" r="12" fill="#1f4e79"/>
+<text x="186" y="486" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">5</text>
+<text x="330.0" y="508.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Existe la cuenta</text>
+<polygon points="330.0,574 490,611.0 330.0,648 170,611.0" fill="#fff7e6" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="590" r="12" fill="#1f4e79"/>
+<text x="186" y="594" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">6</text>
+<text x="330.0" y="608.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Verificar PBKDF2-HMAC-SHA256</text>
+<text x="330.0" y="624.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">en tiempo constante</text>
+<rect x="170" y="682" width="300" height="46" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="698" r="12" fill="#1f4e79"/>
+<text x="186" y="702" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">7</text>
+<text x="320.0" y="710.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Generar token aleatorio de 32 bytes</text>
+<rect x="170" y="762" width="300" height="46" rx="6" fill="#f2f2f2" stroke="#1f4e79" stroke-width="2"/>
+<circle cx="186" cy="778" r="12" fill="#1f4e79"/>
+<text x="186" y="782" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">8</text>
+<text x="320.0" y="782.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Guardar huella SHA-256 y vencimiento</text>
+<text x="320.0" y="798.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">de 8 horas</text>
+<rect x="170" y="842" width="300" height="46" rx="22" fill="#e8f5ec" stroke="#1e6f3f" stroke-width="2"/>
+<circle cx="186" cy="858" r="12" fill="#1e6f3f"/>
+<text x="186" y="862" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">9</text>
+<text x="340.0" y="870.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">200 OK con el token Bearer</text>
+<rect x="600" y="184.0" width="260" height="46" rx="6" fill="#fdecea" stroke="#b03a2e" stroke-width="2"/>
+<circle cx="616" cy="200.0" r="12" fill="#b03a2e"/>
+<text x="616" y="204.0" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">10</text>
+<text x="750.0" y="212.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">422 INVALID_PARAMETERS</text>
+<rect x="600" y="292.0" width="260" height="46" rx="6" fill="#fdecea" stroke="#b03a2e" stroke-width="2"/>
+<circle cx="616" cy="308.0" r="12" fill="#b03a2e"/>
+<text x="616" y="312.0" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">11</text>
+<text x="750.0" y="312.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">429 TOO_MANY_LOGIN_ATTEMPTS</text>
+<text x="750.0" y="328.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">con Retry-After</text>
+<rect x="600" y="480.0" width="260" height="46" rx="6" fill="#fdecea" stroke="#b03a2e" stroke-width="2"/>
+<circle cx="616" cy="496.0" r="12" fill="#b03a2e"/>
+<text x="616" y="500.0" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">12</text>
+<text x="750.0" y="500.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">401, mismo mensaje exista o</text>
+<text x="750.0" y="516.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">no la cuenta</text>
+<rect x="170" y="922" width="300" height="46" rx="22" fill="#e8f5ec" stroke="#1e6f3f" stroke-width="2"/>
+<circle cx="186" cy="938" r="12" fill="#1e6f3f"/>
+<text x="186" y="942" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">13</text>
+<text x="340.0" y="950.0" font-family="Arial" font-size="12.5" fill="#111" text-anchor="middle">Fin del flujo</text>
+<text x="30" y="1082" font-family="Arial" font-size="14" font-weight="bold" fill="#111">Complejidad ciclomatica: V(G) = E - N + 2 = 16 - 13 + 2 = 5</text>
+<text x="30" y="1104" font-family="Arial" font-size="12" fill="#444">13 nodos, 16 aristas. Caminos independientes minimos a cubrir: 5.</text>
+<text x="30" y="1126" font-family="Arial" font-size="12" fill="#444">El nodo 12 recibe dos aristas a proposito: el mensaje es el mismo para cuenta inexistente y para clave incorrecta (QA-08).</text>
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#444"/></marker></defs><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToyZjc2ZTQxZS0yMDE0LTQyNTktOGM5MC00NGZiYWE0NzIxYTgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOv8s1YCiz8CIQQV+YAMioUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2MmVmOGUzZi1iY2M5LTQ4YWQtYmI4OS05ODcyODg0ZjEzYzlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNo2lXyYbOYS9TB9YXpujkduwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOUd2iKH6c5fWAheF1KnSlqjgtmEVkA96R1dppuM8L2OkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaB7RLicV2BTtkOmbzpztPLgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIMBInmJ28FP05FvMD51RNXnccKTMDjLQmAj2Sg5FnpcVZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSU4Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjJmNzZlNDFlLTIwMTQtNDI1OS04YzkwLTQ0ZmJhYTQ3MjFhOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmUwY2Y2OTY0LTllOWQtNDg0MS05Mjc0LTQzZDU4NWIxZTJjY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA5R3aIofpzl9YCF4XUqdKWqOC2YRWQD3pHV2mm4zwvY6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggZS5qVVGUlg0rYyDW7XMaRIOrWiGJsqhZtGHfjwhOy4yiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFKfNanebD+0iFChBcZIpKrtMtKqG00+vT5kCZnyIjOF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGgfrJ5t0olJGV7mkFAcSpEwcXIAV1ktaGsFYYNN4R5U8GDq8AQUISQGI2HBnijc29d0Cm0nUdFgegYHLgIXEVw=</c2pa:manifest></metadata></svg>
