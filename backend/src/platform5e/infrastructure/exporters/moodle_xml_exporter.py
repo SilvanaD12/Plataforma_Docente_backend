@@ -23,7 +23,7 @@ from platform5e.domain.generation.gamification import by_level, item_level
 # Quitar "descartado" cuando los valores guardados estén migrados al inglés.
 DISCARDED = {"discarded", "descartado"}
 _CITATION_MARKER_RE = re.compile(
-    r"(?:\[\s*F\d+\s*\]|\(\s*F\d+\s*\)|\bF\d+\s*:|\bF\d+\b(?=[.,;)\]\s]|$))",
+    r"(?:\[\s*F\d+\s*\]|\(\s*F\d+\s*\)|\bF\d+\s*:)",
     re.IGNORECASE,
 )
 
@@ -46,7 +46,7 @@ def _slug(value: str) -> str:
 
 
 def _strip_citation_markers(text: str) -> str:
-    """Elimina marcadores internos de cita (F1, F2, etc.) en el texto exportado."""
+    """Elimina marcadores internos de cita ([F1], (F1), F1:) en el texto exportado."""
     if not text:
         return ""
     cleaned = _CITATION_MARKER_RE.sub(" ", text)
@@ -71,10 +71,11 @@ def _general_feedback(resource: Mapping) -> str:
 
 
 def _multichoice_question(resource: Mapping) -> list[str]:
+    cleaned_body = _strip_citation_markers(str(resource.get("body", "")))
     lines = [
         '  <question type="multichoice">',
         f"    <name><text>{_escape(resource.get('title'))}</text></name>",
-        f'    <questiontext format="html"><text>{_cdata(_to_html(resource.get("body", "")))}</text></questiontext>',
+        f'    <questiontext format="html"><text>{_cdata(_to_html(cleaned_body))}</text></questiontext>',
         f'    <generalfeedback format="html"><text>{_cdata(_to_html(_general_feedback(resource)))}</text></generalfeedback>',
         f"    <defaultgrade>{item_level(resource).points:.7f}</defaultgrade>",
         "    <penalty>0.3333333</penalty>",
@@ -91,10 +92,11 @@ def _multichoice_question(resource: Mapping) -> list[str]:
         "    <shownumcorrect/>",
     ]
     for option in exported_options(resource):
+        cleaned_feedback = _strip_citation_markers(str(option.get("feedback", "")))
         lines += [
             f'    <answer fraction="{"100" if option.get("isCorrect") else "0"}" format="html">',
             f"      <text>{_cdata(_to_html(option.get('text', '')))}</text>",
-            f'      <feedback format="html"><text>{_cdata(_to_html(option.get("feedback", "")))}</text></feedback>',
+            f'      <feedback format="html"><text>{_cdata(_to_html(cleaned_feedback))}</text></feedback>',
             "    </answer>",
         ]
     lines.append("  </question>")
@@ -238,4 +240,4 @@ class MoodleXmlExporter(UnitExporterPort):
                 lines += _question_for_resource(resource)
         lines.append("</quiz>")
         file_name = f"{_slug(course.get('code', ''))}-unidad-{number}-moodle.xml"
-        return ExportedFile(file_name, self.media_type, "\n".join(lines).encode("utf-8"))
+        return ExportedFile(file_name, self.media_type, ("\n".join(lines) + "\n").encode("utf-8"))
