@@ -82,7 +82,7 @@ Solo los nombres y para qué sirven, **nunca los valores**. Salen de [`backend/.
 | `CORS_ALLOWED_ORIGINS` | Orígenes del frontend, separados por comas | Obligatoria. Los cuatro orígenes `.tech` y `.dev` (con y sin `www`), validados el 11/12 por preflight ([QA-12](../QA-12/README.md)) |
 | `LLM_PROVIDER` | `gemini`, `anthropic`, `openai` o `rules`. Sin definir: `gemini` si hay clave, si no `rules` | `gemini` ([`render-04`](render-04-environment-nombres.png) para el nombre; valor confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas)) |
 | `LLM_API_KEY` | Clave del proveedor de IA. No existe `GEMINI_API_KEY` | Definida en Render (el 04/12/2026 `gemini: up` en `/health/dependencies`, [QA-04](../QA-04/README.md)) |
-| `LLM_MODEL` | Modelo; opcional | `gemini-3.5-flash-lite` ([`render-04`](render-04-environment-nombres.png) para el nombre; valor confirmado por Juan en el panel el 9/12/2026 (no aparece en las capturas)) |
+| `LLM_MODEL` | Modelo; opcional | `gemini-3.8-flash`, el modelo por defecto del código ([`render-04`](render-04-environment-nombres.png) para el nombre). Cambiado en el panel el 17/12/2026; hasta esa fecha era `gemini-3.5-flash-lite` (confirmado por Juan el 9/12/2026; el valor no aparece en las capturas) |
 | `LLM_BASE_URL` | Para proxies o servicios compatibles con OpenAI; opcional | No se espera |
 | `LLM_TIMEOUT_SECONDS` | Tiempo de espera de cada operación de red con el proveedor; nunca pasa de `LLM_CALL_DEADLINE_SECONDS` | `60` ([`render-04`](render-04-environment-nombres.png) para el nombre; valor confirmado por Juan en el panel el 10/12/2026) |
 | `LLM_CALL_DEADLINE_SECONDS` | Tiempo límite total de cada llamada a Gemini (60 por defecto y como máximo) | No se define: vale 60 por defecto |
