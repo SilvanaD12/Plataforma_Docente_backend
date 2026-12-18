@@ -13,6 +13,7 @@ import unicodedata
 from platform5e.application.ports.outbound.unit_exporter_port import ExportedFile
 from platform5e.domain.generation.resource_catalog import CUR_P2_TEXT_TYPES, RESOURCE_TYPES
 from platform5e.domain.generation.resource_formats import AUDIO, IMAGE, INTERACTIVE, VISUAL, resource_format
+from platform5e.infrastructure.exporters.citation_markers import strip_citation_markers, strip_citation_markers_paragraphs
 from platform5e.infrastructure.exporters.visual_renderer import SvgVisualRenderer, can_render
 from platform5e.infrastructure.html_sanitizer import clean_html
 
@@ -162,8 +163,8 @@ def _media_html(resource: Mapping) -> str:
         rows.append('</ol><p class="meta">Descripciones:</p><ol type="A">' + "".join(f"<li>{_esc(d)}</li>" for d in definitions))
         key = [f"{_esc(p['term'])}: {_esc(p['definition'])}" for p in pairs]
     elif kind_type == "verdadero_falso":
-        rows = [f"<li>{_esc(st['text'])} (V / F)</li>" for st in structure.get("statements") or []]
-        key = [f"{n}. {'Verdadero' if st['isTrue'] else 'Falso'}. {_esc(st.get('feedback'))}" for n, st in enumerate(structure.get("statements") or [], 1)]
+        rows = [f"<li>{_esc(strip_citation_markers(st['text']))} (V / F)</li>" for st in structure.get("statements") or []]
+        key = [f"{n}. {'Verdadero' if st['isTrue'] else 'Falso'}. {_esc(strip_citation_markers(st.get('feedback')))}" for n, st in enumerate(structure.get("statements") or [], 1)]
     elif kind_type == "completar_espacios":
         rows = [f"<li>{_esc(b['sentence'])}</li>" for b in structure.get("blanks") or []]
         key = [f"{n}. {_esc(b['answer'])}" for n, b in enumerate(structure.get("blanks") or [], 1)]
@@ -183,7 +184,8 @@ def _resource_html(resource: Mapping, unit: Mapping) -> str:
         rows = []
         for index, option in enumerate(exported):
             key = ' <strong class="key">(respuesta correcta)</strong>' if option.get("isCorrect") else ""
-            feedback = f'<div class="feedback">{_esc(option["feedback"])}</div>' if option.get("feedback") else ""
+            feedback_text = strip_citation_markers(option.get("feedback"))
+            feedback = f'<div class="feedback">{_esc(feedback_text)}</div>' if feedback_text else ""
             rows.append(f'<li><span class="letter">{LETTERS[index]})</span> {_esc(option.get("text"))}{key}{feedback}</li>')
         choices = f'<ol class="options">{"".join(rows)}</ol>'
     by_id = {e["id"]: e for e in resource.get("evidence", [])}
@@ -197,15 +199,15 @@ def _resource_html(resource: Mapping, unit: Mapping) -> str:
             text = entry.get("text", "")
             quote = text if len(text) <= 420 else text[:420].rstrip() + "…"
             sources.append(f'<li><span class="quote">«{_esc(quote)}»</span> {_source(entry)}</li>')
-        claims.append(f'<li><strong>{_esc(citation.get("claim"))}</strong><ul>{"".join(sources)}</ul></li>')
+        claims.append(f'<li><strong>{_esc(strip_citation_markers(citation.get("claim")))}</strong><ul>{"".join(sources)}</ul></li>')
     evidence_html = ('<details open><summary>Evidencia del material</summary><ul class="evidence">'
                      + "".join(claims) + '</ul></details>') if claims else ""
     outcome_code = next((o.get("code", "") for o in unit.get("outcomes", []) if o["id"] == resource.get("outcomeId")), "")
     label = RESOURCE_LABELS.get(resource.get("type"), RESOURCE_LABELS["item_opcion_multiple"])[1]
     meta = " · ".join(x for x in (label, outcome_code, "editado por el docente" if resource.get("edited") else "") if x)
-    paragraphs = clean_html(resource.get("bodyHtml")) or "".join(
+    paragraphs = clean_html(strip_citation_markers(resource.get("bodyHtml")) or None) or "".join(
         f'<p>{_esc(part.strip()).replace(chr(10), "<br>")}</p>'
-        for part in re.split(r"\n{2,}", resource.get("body", "")) if part.strip()
+        for part in re.split(r"\n{2,}", strip_citation_markers_paragraphs(resource.get("body", ""))) if part.strip()
     )
     return (f'<article>\n  <h3>{_esc(resource.get("title"))}</h3>\n  <p class="meta">{_esc(meta)}</p>\n'
             f'  {paragraphs}\n  {_media_html(resource)}\n  {choices}\n  {evidence_html}\n</article>')

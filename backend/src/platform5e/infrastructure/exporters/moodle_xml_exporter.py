@@ -19,13 +19,10 @@ from collections.abc import Mapping, Sequence
 
 from platform5e.application.ports.outbound.unit_exporter_port import ExportedFile, UnitExporterPort
 from platform5e.domain.generation.gamification import by_level, item_level
+from platform5e.infrastructure.exporters.citation_markers import strip_citation_markers
 
 # Quitar "descartado" cuando los valores guardados estén migrados al inglés.
 DISCARDED = {"discarded", "descartado"}
-_CITATION_MARKER_RE = re.compile(
-    r"(?:\[\s*F\d+\s*\]|\(\s*F\d+\s*\)|\bF\d+\s*:)",
-    re.IGNORECASE,
-)
 
 
 def _escape(value: object) -> str:
@@ -46,13 +43,8 @@ def _slug(value: str) -> str:
 
 
 def _strip_citation_markers(text: str) -> str:
-    """Elimina marcadores internos de cita ([F1], (F1), F1:) en el texto exportado."""
-    if not text:
-        return ""
-    cleaned = _CITATION_MARKER_RE.sub(" ", text)
-    cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
-    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
-    return cleaned.strip()
+    """Elimina marcadores internos de cita ([F1], (F1), F1:, [F1, F3]) en el texto exportado."""
+    return strip_citation_markers(text)
 
 
 def exported_options(resource: Mapping) -> list[Mapping]:
@@ -115,9 +107,9 @@ def _truefalse_questions(resource: Mapping) -> list[str]:
         if total > 1:
             name = f"{name} · {idx}"
 
-        stmt_text = stmt.get("text") or stmt.get("texto") or ""
+        stmt_text = _strip_citation_markers(stmt.get("text") or stmt.get("texto") or "")
         is_true = stmt.get("isTrue") if "isTrue" in stmt else bool(stmt.get("verdadera"))
-        fb = stmt.get("feedback") or stmt.get("retroalimentacion") or ""
+        fb = _strip_citation_markers(stmt.get("feedback") or stmt.get("retroalimentacion") or "")
 
         if is_true:
             true_fraction = "100"
