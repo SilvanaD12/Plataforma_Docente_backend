@@ -6524,7 +6524,7 @@
             "type": "string",
             "title": "Description",
             "examples": [
-              "Gemini (gemini-3.8-flash)"
+              "Gemini (gemini-3.5-flash-lite)"
             ]
           },
           "usesAi": {
