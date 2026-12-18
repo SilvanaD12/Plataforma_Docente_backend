@@ -1,0 +1,47 @@
+id,par,recurso,corrida,tipo,titulo,juez_fidelidad
+R01,P1,rec-api-fc7de187-3cfc-4ceb-8bf0-b933a04e3527,3,explicacion,"Formalización del protocolo TCP: conexión orientada, fiabilidad y control de congestión",1.0
+R02,P1,rec-api-6043771d-d1ae-48b8-8c07-2babdc7a9ca6,3,caso_indagacion,Análisis comparativo de servicios: transferencia de flujo de bytes frente a datagramas independientes,0.3333
+R03,P1,rec-api-a39bd3f3-0415-40f9-bedd-b32a3d49b774,5,item_opcion_multiple,Detección de corrupción y gestión de estado en datagramas,0.1818
+R04,P1,rec-api-f513a71b-3793-403b-907d-15e3d67aafef,3,caso_indagacion,Comportamiento ante congestión y saturación de enlaces en la capa de transporte,0.5
+R05,P1,rec-api-95141c43-8d2e-4262-b16a-be164b7f1c0f,4,pregunta_detonante,El dilema de la transmisión en tiempo real: ¿recuperar datos o mantener la fluidez?,0.8889
+R06,P1,rec-api-2c007ed2-006a-42ad-88d4-c95025f96bd3,2,explicacion,"Fiabilidad, control del tráfico y sobrecarga de cabecera en el transporte",1.0
+R07,P1,rec-api-5faa28db-f386-41da-bb26-1df8c63ec913,1,explicacion,Orientación a conexión y fiabilidad en TCP,0.8
+R08,P1,rec-api-1414b104-e51f-43b0-bc90-48a50f98fc14,3,item_opcion_multiple,Evaluación sobre fiabilidad y mecanismos de control en TCP y UDP,0.4167
+R09,P1,rec-api-0df1e1ff-c980-4f08-af21-5e390d8d11cd,1,explicacion,Naturaleza sin conexión y manejo de datagramas en UDP,1.0
+R10,P1,rec-api-d73f31c6-d742-4755-a371-10a1f84bb313,1,pregunta_detonante,Sobrecarga de estado y capacidad de atención en el servidor,0.9
+R11,P1,rec-api-a82df357-07bf-4789-9b7c-dc841d541e56,5,item_opcion_multiple,Manejo de unidades de datos y control de flujo en la capa de transporte,0.4
+R12,P1,rec-api-254a8d62-e2c5-4551-b55b-2d96d03ea787,2,item_opcion_multiple,Evaluación sobre unidades de datos y control de flujo en la capa de transporte,0.4615
+R13,P1,rec-api-645fdb70-1d0b-41f4-b9d0-5365db7d245c,3,guia_exploracion,"Guía de indagación sobre fiabilidad, control de flujo y congestión en protocolos de transporte",0.0
+R14,P1,rec-api-38df8f99-a9ea-48e0-adc6-519ed9d4a354,4,pregunta_detonante,Sobrecarga de conexión y escalabilidad de servidores,0.9091
+R15,P1,rec-api-7ee6a7f4-d39d-41f3-82e8-2a4b4766266f,2,item_opcion_multiple,Evaluación sobre detección de errores e integridad en datagramas y segmentos,0.2308
+R16,P1,rec-api-a2772767-355c-4abe-b164-9be02d59af6e,2,ejercicio_aplicacion,Diseño de transporte para un sistema de consulta de nombres y transferencia de archivos,0.0
+R17,P1,rec-api-5ef35f84-9819-4fde-a669-41e6bbb8c97e,2,caso_indagacion,Indagación sobre detección de errores en cabeceras y delegación de la fiabilidad,0.5455
+R18,P1,rec-api-3a8e7237-b1e0-420b-b012-9c1866317776,2,pregunta_detonante,Transmisión en tiempo real frente a transporte fiable,0.2857
+R19,P1,rec-api-1d050a72-0bd0-4cc1-8242-3b6a191424c6,2,explicacion,Fundamentos de conexión y tratamiento de datagramas en TCP y UDP,0.7778
+R20,P1,rec-api-e6dcde49-a6e8-44f9-b8d2-54105dc66fa7,5,pregunta_detonante,La carga del servidor y la gestión de estado de conexión,0.8462
+R21,P1,rec-api-df96fd51-0efa-44bd-85f9-befca87f6803,2,caso_indagacion,Indagación sobre datagramas independientes y ausencia de sincronización,0.0714
+R22,P1,rec-api-a66fcec1-8a1b-41b1-ad05-030d4b84ca17,5,caso_indagacion,Indagación sobre la resolución DNS y el tratamiento de datagramas sin conexión,0.3
+R23,P1,rec-api-bc21e044-6258-4018-9ff3-e3f6215600fb,3,guia_exploracion,Guía de indagación sobre cabeceras y sincronización en la capa de transporte,0.0
+R24,P2,rec-api-8c48641b-5dfb-4211-8263-1b59096a5fc2,4,explicacion,Naturaleza de los datagramas y entrega no fiable en UDP,1.0
+R25,P2,rec-api-5c01202a-0a79-4f18-a507-e263674de396,5,pregunta_detonante,El dilema del retardo y la confiabilidad en tiempo real,0.9231
+R26,P2,rec-api-2c2942a6-d1f8-4eef-b4b7-bb6d80e4aead,4,explicacion,Fundamentos de la orientación a conexión y fiabilidad en TCP,1.0
+R27,P2,rec-api-7e75f1a0-f25c-42b9-8e5c-af8d2a55f86b,4,ejercicio_aplicacion,Ejercicio de aplicación: Asignación de protocolos de transporte para herramientas de control y servicios de correo,0.0
+R28,P2,rec-api-74a09464-bdec-4ff5-9c08-be97206287c9,2,pregunta_detonante,Sobrecarga de cabeceras y capacidad de clientes en el servidor,0.7
+R29,P2,rec-api-3906c0ab-9809-4089-ac3e-916836b09d9e,1,caso_indagacion,Caso de estudio: Mecanismos de transporte en transferencia de ficheros y comandos remotos,0.3636
+R30,P2,rec-api-10c85153-b25f-496c-a4a6-4e58af8ff11d,1,caso_indagacion,Caso de estudio: Elección de protocolo de transporte en consultas breves de nombres,0.5
+R31,P2,rec-api-e4e06b5c-25d1-4754-aeb6-9f5d259aa2d8,3,pregunta_detonante,Transmisión en tiempo real y costo de la fiabilidad,1.0
+R32,P2,rec-api-4ffb3d01-f13a-4ee2-b336-2762e48798b4,1,pregunta_detonante,El dilema de la velocidad frente a la fiabilidad en tiempo real,0.6
+R33,P2,rec-api-99e7f06e-b319-45b0-9786-5fca500da093,2,ejercicio_aplicacion,Ejercicio de aplicación: elección entre ambos,0.125
+R34,P2,rec-api-075f16a8-fed8-4e9f-b76d-c24a12d60125,3,item_opcion_multiple,Evaluación sobre conexión y tratamiento de datos en TCP frente a UDP,0.3077
+R35,P2,rec-api-94b62e97-2eb6-4a53-b7e1-c84b7711ef7f,4,caso_indagacion,Caso de indagación: Diagnóstico de tráfico en consultas breves y datagramas,0.4444
+R36,P2,rec-api-276fc126-5072-4567-ac5b-7d6918e645bb,4,item_opcion_multiple,Evaluación sobre la gestión de flujo y unidades de datos en TCP y UDP,0.0
+R37,P2,rec-api-db3340ab-6f4f-4947-8e34-d47b95b542d4,3,explicacion,Formalización del protocolo UDP: transmisión de datagramas independientes y modelo best-effort,0.8333
+R38,P2,rec-api-61153587-76eb-4bfe-946b-710f0cd7961e,4,ejercicio_aplicacion,Ejercicio de aplicación: elección entre ambos,0.2222
+R39,P2,rec-api-f1647a99-3b8d-4089-a461-525ebb26b6da,4,item_opcion_multiple,Evaluación sobre el tratamiento de errores y entrega en UDP,0.4286
+R40,P2,rec-api-a2703d71-02f3-43f9-9f79-fb9c26cf57a3,2,glosario,Glosario de la unidad: Protocolo TCP y mecanismos de transporte orientado a conexión,1.0
+R41,P2,rec-api-ad7274a3-49dd-47f2-b931-a6e91aa91e6e,1,item_opcion_multiple,"Evaluación sobre fiabilidad, control de flujo y manejo de datos en la capa de transporte",0.3333
+R42,P2,rec-api-2762db95-6798-45e5-b00b-643108e98295,5,caso_indagacion,Análisis del control de flujo y la entrega en la transferencia masiva de datos,0.5556
+R43,P2,rec-api-eb6cf67a-422b-4806-856d-485567f4a2fe,5,explicacion,Mecanismos de conexión y confiabilidad en los protocolos TCP y UDP,1.0
+R44,P2,rec-api-5ea913a5-b7ad-482a-8fa4-eca85955816a,4,caso_indagacion,Caso de indagación: Transferencia masiva de datos y control de congestión,0.1429
+R45,P2,rec-api-5357e0a8-c085-46a6-8396-68cddf1fa71d,3,pregunta_detonante,Sobrecarga de cabeceras y soporte de conexiones en el servidor,0.8182
+R46,P2,rec-api-1d2676e0-5236-4b65-b57a-05cd48dcdb60,1,item_opcion_multiple,"Evaluación de roles y orientación a conexión en TCP, UDP e IP",0.2727
