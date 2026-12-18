@@ -2,7 +2,7 @@
 
 Evidencia de la v6 de GEN-P4 ([specs/006](../../../../specs/006-plan-de-generacion/spec.md), [research R7](../../../../specs/006-plan-de-generacion/research.md#r7-medición-de-la-duplicación-p4)). Las versiones v1 a v5 están en esta misma carpeta (`v1-…` a `v5-…`); la v5 se descartó porque se generó con otro modelo.
 
-> **Estado:** la generación está completa. El recálculo con embeddings y la fidelidad (`--recompute --faithfulness`) **no se pudieron hacer por la cuota de la API de Gemini**. Las cifras de repetición de este README salen de la **similitud léxica (provisional)** y la fidelidad con plan queda **pendiente por cuota de la API**.
+> **Estado:** la generación está completa. El recálculo con embeddings y la fidelidad (`--recompute --faithfulness`) **no se pudieron hacer por el límite diario de 1 000 solicitudes de embeddings del plan gratuito de Google AI Studio** (error 429 `RESOURCE_EXHAUSTED`; ver [límite de cuota](limite-cuota-20261218.md)). El recálculo se detuvo en los embeddings, así que la fidelidad con plan no llegó a calificarse. Las cifras de repetición de este README salen de la **similitud léxica (provisional)** y la fidelidad con plan queda **pendiente por cuota de la API**.
 
 ## Objetivo
 
@@ -127,11 +127,12 @@ aiOnly (solo recursos del modelo):
 
 ## Limitaciones
 
-- **Errores de Google (503 y 429):** obligaron a descartar la primera tanda con plan y dejaron la segunda en 8 válidas de 18. Las corridas válidas tienen mucho respaldo: 30 de 64 pasos con plan, frente a 17 de 80 en la línea base.
+- **Errores de Google (503 y 429):** obligaron a descartar la primera tanda con plan y dejaron la segunda en 8 válidas de 18. En los intentos 11 a 18 de esa tanda, 62 de 64 pasos cayeron al respaldo por 429. Las corridas válidas tienen mucho respaldo: 30 de 64 pasos con plan, frente a 17 de 80 en la línea base.
 - **n = 10 frente a 8:** la muestra es chica y no llegó al objetivo de 10 con plan; con este n solo se detectan efectos grandes.
 - **Más respaldo con plan que sin plan:** la comparación con todos los recursos mezcla el efecto del plan con el del generador por reglas. Por eso la principal es aiOnly, que a su vez se apoya en menos recursos (66 con plan).
 - **Similitud léxica:** el Jaccard de palabras capta copias casi literales, no paráfrasis. Las cifras son provisionales hasta el recálculo con embeddings y no se comparan con las v3r y v4, que usaron embeddings. El piloto (embeddings) tampoco es comparable con los informes `-gen`.
-- **Fidelidad sin medir:** falta la parte de la observación 15 que pide la fidelidad con plan.
+- **Cuota diaria de embeddings:** el plan gratuito de Google AI Studio permite 1 000 solicitudes de embeddings por día, y se agotó (429 `RESOURCE_EXHAUSTED`; ver [límite de cuota](limite-cuota-20261218.md)). Por eso no hubo recálculo con embeddings, y QA-06 y QA-17 con el modelo real no se intentaron.
+- **Fidelidad sin medir:** falta la parte de la observación 15 que pide la fidelidad con plan. No llegó a calificarse porque el recálculo se detuvo antes, en los embeddings.
 
 ## Comandos
 
