@@ -225,18 +225,59 @@ def test_xml_escaping_in_all_fields():
     assert b"&amp;" in exported.content or b"<![CDATA[" in exported.content
 
 
-def test_export_strips_f1_f2_markers_from_general_feedback():
+def test_export_strips_f1_f2_markers_from_body_feedback_and_general_feedback():
     item_with_markers = {
         **QUESTION,
         "id": "r-sin-f1-f2",
+        "body": "Según [F1], ¿cuál tiene menos retardo? (F2)",
         "citations": [
             {"claim": "[F1] UDP no confirma la entrega. (F2)", "fragmentIds": ["f1", "f2"]},
             {"claim": "F1: Prioriza baja latencia F2.", "fragmentIds": ["f2"]},
+        ],
+        "options": [
+            {
+                "id": "a",
+                "text": "UDP",
+                "isCorrect": True,
+                "feedback": "F1: no espera confirmaciones.",
+                "decision": "pendiente",
+            },
+            {
+                "id": "b",
+                "text": "TCP",
+                "isCorrect": False,
+                "feedback": "Retransmite lo perdido (F2).",
+                "decision": "aceptado",
+            },
+            {
+                "id": "c",
+                "text": "SCTP",
+                "isCorrect": False,
+                "feedback": "Es orientado a la conexión.",
+                "decision": "aceptado",
+            },
         ],
     }
     exported = MoodleXmlExporter().export([item_with_markers], COURSE, UNIT)
     assert validate(exported.content) == []
     [question] = read_questions(exported.content)
-    assert "F1" not in question.general_feedback
-    assert "F2" not in question.general_feedback
+    assert "[F1]" not in question.prompt and "(F2)" not in question.prompt
+    assert "F1:" not in question.general_feedback and "[F1]" not in question.general_feedback
     assert "UDP no confirma la entrega." in question.general_feedback
+    root = ET.fromstring(exported.content)
+    feedbacks = [fb.text or "" for fb in root.findall(".//answer/feedback/text")]
+    assert all("F1:" not in fb and "(F2)" not in fb for fb in feedbacks)
+
+
+def test_preserves_legitimate_f1_f2_in_genetics_text():
+    genetics_item = {
+        **QUESTION,
+        "id": "r-genetica",
+        "body": "La generación F1 es uniforme; en F2 aparece la segregación 3:1.",
+        "citations": [{"claim": "El cruce F1 da descendencia F2.", "fragmentIds": ["f1"]}],
+    }
+    exported = MoodleXmlExporter().export([genetics_item], COURSE, UNIT)
+    assert validate(exported.content) == []
+    [question] = read_questions(exported.content)
+    assert "F1" in question.prompt and "F2" in question.prompt
+    assert "F1" in question.general_feedback and "F2" in question.general_feedback

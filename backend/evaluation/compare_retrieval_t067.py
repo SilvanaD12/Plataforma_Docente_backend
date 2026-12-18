@@ -1,3 +1,11 @@
+"""Comparación léxica reproducible sin red (BM25 vs. TF-IDF coseno, RRF y combinación convexa).
+
+Nota metodológica: `lexica_tfidf` calcula similitud coseno TF-IDF local (sin embeddings
+ni pgvector). En muestras pequeñas (p. ej., 5 casos puntuados), las variaciones de MRR o
+puntaje pueden deberse a un solo caso, por lo que no deben interpretarse como una
+ventaja concluyente de un método sobre otro.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -62,8 +70,8 @@ def _tokens(text: str) -> list[str]:
     return re.findall(r"[a-z0-9áéíóúüñ]{2,}", text.lower())
 
 
-def dense_tfidf_cosine(query: str, chunks: list[dict[str, Any]], top_k: int) -> list[tuple[dict[str, Any], float]]:
-    """Similitud coseno TF-IDF local para comparación densa reproducible sin red."""
+def lexical_tfidf_cosine(query: str, chunks: list[dict[str, Any]], top_k: int) -> list[tuple[dict[str, Any], float]]:
+    """Similitud coseno TF-IDF léxica local reproducible sin red."""
     doc_tokens = [_tokens(c["text"]) for c in chunks]
     q_counts = Counter(_tokens(query))
     if not q_counts or not chunks:
@@ -94,7 +102,7 @@ def dense_tfidf_cosine(query: str, chunks: list[dict[str, Any]], top_k: int) -> 
 
 def fuse_rrf(
     bm25_list: list[dict[str, Any]],
-    dense_list: list[dict[str, Any]],
+    tfidf_list: list[dict[str, Any]],
     top_k: int,
     rrf_k: int = 60,
 ) -> list[dict[str, Any]]:
@@ -104,7 +112,7 @@ def fuse_rrf(
         cid = item["id"]
         by_id[cid] = item
         scores[cid] = scores.get(cid, 0.0) + 1.0 / (rrf_k + rank + 1)
-    for rank, item in enumerate(dense_list):
+    for rank, item in enumerate(tfidf_list):
         cid = item["id"]
         by_id[cid] = item
         scores[cid] = scores.get(cid, 0.0) + 1.0 / (rrf_k + rank + 1)
@@ -114,7 +122,7 @@ def fuse_rrf(
 
 def fuse_convex(
     bm25_scored: list[tuple[dict[str, Any], float]],
-    dense_scored: list[tuple[dict[str, Any], float]],
+    tfidf_scored: list[tuple[dict[str, Any], float]],
     top_k: int,
     alpha: float = 0.5,
 ) -> list[dict[str, Any]]:
@@ -127,13 +135,13 @@ def fuse_convex(
         return {c["id"]: (s - lo) / span for c, s in pairs}
 
     b_norm = norm_map(bm25_scored)
-    d_norm = norm_map(dense_scored)
+    t_norm = norm_map(tfidf_scored)
     by_id: dict[str, dict[str, Any]] = {c["id"]: c for c, _ in bm25_scored}
-    for c, _ in dense_scored:
+    for c, _ in tfidf_scored:
         by_id.setdefault(c["id"], c)
-    all_ids = set(b_norm) | set(d_norm)
+    all_ids = set(b_norm) | set(t_norm)
     combined = [
-        (cid, alpha * d_norm.get(cid, 0.0) + (1.0 - alpha) * b_norm.get(cid, 0.0))
+        (cid, alpha * t_norm.get(cid, 0.0) + (1.0 - alpha) * b_norm.get(cid, 0.0))
         for cid in all_ids
     ]
     combined.sort(key=lambda kv: kv[1], reverse=True)
@@ -143,7 +151,7 @@ def fuse_convex(
 def evaluate(cases_path: Path, corpus_dir: Path, alpha: float = 0.5) -> dict[str, Any]:
     payload = json.loads(cases_path.read_text(encoding="utf-8"))
     all_chunks = build_chunks(corpus_dir)
-    methods = ["bm25", "dense", "rrf", "convex"]
+    methods = ["bm25", "lexica_tfidf", "rrf", "convex"]
     metrics: dict[str, dict[str, list[float]]] = {
         m: {"hit_at_k": [], "mrr": [], "doc_precision_at_k": []} for m in methods
     }
@@ -158,14 +166,14 @@ def evaluate(cases_path: Path, corpus_dir: Path, alpha: float = 0.5) -> dict[str
 
         bm25_raw = retrieve_relevant_chunks(query, scoped_chunks, top_k=k)
         bm25_pairs = [(c, float(c.get("relevance", 0.0))) for c in bm25_raw]
-        dense_pairs = dense_tfidf_cosine(query, scoped_chunks, top_k=k)
-        dense_raw = [{**c, "score": s} for c, s in dense_pairs]
-        rrf_raw = fuse_rrf(bm25_raw, dense_raw, top_k=k)
-        convex_raw = fuse_convex(bm25_pairs, dense_pairs, top_k=k, alpha=alpha)
+        tfidf_pairs = lexical_tfidf_cosine(query, scoped_chunks, top_k=k)
+        tfidf_raw = [{**c, "score": s} for c, s in tfidf_pairs]
+        rrf_raw = fuse_rrf(bm25_raw, tfidf_raw, top_k=k)
+        convex_raw = fuse_convex(bm25_pairs, tfidf_pairs, top_k=k, alpha=alpha)
 
         by_method = {
             "bm25": bm25_raw,
-            "dense": dense_raw,
+            "lexica_tfidf": tfidf_raw,
             "rrf": rrf_raw,
             "convex": convex_raw,
         }
