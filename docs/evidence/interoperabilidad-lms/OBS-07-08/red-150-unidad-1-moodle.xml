@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category"><category><text>$course$/top/RED-150 · Unidad 1/Nivel 2 · Intermedio</text></category><info format="html"><text><![CDATA[<p>Cada pregunta vale 20 puntos.</p>]]></text></info><idnumber></idnumber></question>
+  <question type="multichoice">
+    <name><text>Comprobacion de mecanismos de transporte y puertos</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Seleccione la alternativa que describa correctamente el funcionamiento de los mecanismos de la capa de transporte y sus identificadores segun los materiales de estudio.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: La capa de transporte resuelve el problema de la entrega de paquetes mediante los números de puerto y la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. TCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>La capa de transporte utiliza los números de puerto para identificar a qué aplicación pertenece cada paquete, y el protocolo TCP establece una conexión previa mediante el saludo de tres vías.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Es correcto, ya que la capa de transporte utiliza los puertos para identificar las aplicaciones y TCP emplea el saludo de tres vías para establecer la conexión.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>La combinación de dirección IP y puerto, denominada socket, es gestionada exclusivamente por la capa física para realizar saltos entre enrutadores.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. Los sockets (IP y puerto) pertenecen a la capa de transporte y identifican extremos de comunicación entre procesos, no son manejados por la capa física ni sirven para realizar saltos entre enrutadores.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>La capa de transporte realiza el enrutamiento físico de paquetes mediante direcciones MAC y utiliza exclusivamente el saludo de tres vías para todos los protocolos.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. El enrutamiento físico y el uso de direcciones MAC corresponden a capas inferiores (como la capa de red o enlace), y el saludo de tres vías es específico de protocolos orientados a conexión como TCP, no de todos los protocolos de transporte.</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>El saludo de tres vías es el mecanismo mediante el cual la capa de transporte direcciona los datagramas sin necesidad de utilizar números de puerto.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. Los números de puerto son indispensables en la capa de transporte para identificar cada extremo de la comunicación, mientras que el saludo de tres vías es un mecanismo de establecimiento de conexión.</p>]]></text></feedback>
+    </answer>
+  </question>
+  <question type="multichoice">
+    <name><text>Evaluación sobre TCP e IP en redes de datos</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Seleccione la alternativa que describa correctamente las características principales de los protocolos TCP e IP según los materiales de estudio.</p>]]></text></questiontext>
+    <generalfeedback format="html"><text><![CDATA[<p>Para repasar: TCP es un protocolo de transporte orientado a conexión y fiable, mientras que IP es un protocolo de internet no orientado a conexión que permite el envío de datos entre origen y destino a través de una red.</p>]]></text></generalfeedback>
+    <defaultgrade>20.0000000</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <single>true</single>
+    <shuffleanswers>true</shuffleanswers>
+    <answernumbering>abc</answernumbering>
+    <showstandardinstruction>0</showstandardinstruction>
+    <correctfeedback format="html"><text><![CDATA[<p>Respuesta correcta.</p>]]></text></correctfeedback>
+    <partiallycorrectfeedback format="html"><text><![CDATA[<p>Respuesta parcialmente correcta.</p>]]></text></partiallycorrectfeedback>
+    <incorrectfeedback format="html"><text><![CDATA[<p>Respuesta incorrecta.</p>]]></text></incorrectfeedback>
+    <shownumcorrect/>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>IP funciona como un protocolo de transporte orientado a conexión que utiliza números de puerto para el saludo de tres vías.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. IP es un protocolo de la capa de internet no orientado a conexión, y el saludo de tres vías es un mecanismo propio de TCP en la capa de transporte [F1, F3, F5].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>TCP es un protocolo sin conexión y ligero diseñado específicamente para transmitir datagramas sin confirmación de entrega.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. TCP es un protocolo orientado a conexión y fiable que aborda la confiabilidad, características que pertenecen al protocolo UDP [F1, F2, F6].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="0" format="html">
+      <text><![CDATA[<p>IP se encarga exclusivamente de garantizar un flujo de bytes ordenado y sin errores en la capa de transporte.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Incorrecto. IP opera como un protocolo de la capa de internet para enviar datagramas de manera no confiable, mientras que el control de un flujo de bytes ordenado y fiable corresponde a TCP en la capa de transporte [F2, F3, F5].</p>]]></text></feedback>
+    </answer>
+    <answer fraction="100" format="html">
+      <text><![CDATA[<p>TCP proporciona una comunicación fiable y orientada a conexión, en tanto que IP permite el envío de datos a través de la red de forma no orientada a conexión.</p>]]></text>
+      <feedback format="html"><text><![CDATA[<p>Es correcto, ya que los materiales señalan que TCP opera en la capa de transporte proporcionando una comunicación fiable y orientada a conexión, mientras que IP es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino [F1, F5].</p>]]></text></feedback>
+    </answer>
+  </question>
+</quiz>
