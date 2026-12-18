@@ -11,7 +11,7 @@ from sqlalchemy import Column, DateTime, String, Text, delete, select
 
 from platform5e.application.ports.outbound.referent_repository_port import ReferentRepositoryPort
 from platform5e.domain.generation.generation_plan import Referent
-from platform5e.infrastructure.persistence.database import Base, SessionLocal
+from platform5e.infrastructure.persistence.database import Base, SessionLocal, engine
 from platform5e.infrastructure.persistence.error_translation import translate_persistence_errors
 
 
@@ -29,6 +29,12 @@ class ReferentORM(Base):
 
 
 class SQLAlchemyReferentRepository(ReferentRepositoryPort):
+    @translate_persistence_errors
+    def __init__(self) -> None:
+        # En PostgreSQL la tabla la crea la migración 20261202000001_referents.sql; SQLite no corre migraciones.
+        if engine.dialect.name == "sqlite":
+            ReferentORM.__table__.create(engine, checkfirst=True)
+
     @translate_persistence_errors
     def replace_unit_referents(
         self,
