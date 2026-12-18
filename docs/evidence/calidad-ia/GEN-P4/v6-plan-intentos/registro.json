@@ -1,0 +1,141 @@
+{
+ "regla": "válida solo si el plan lo redactó Gemini (source=ai); 10 válidas, máximo 18 intentos",
+ "intentos": [
+  {
+   "intento": 1,
+   "plan": "rules",
+   "requestId": "gen-req-d8c797ee-1523-4e67-9502-28a68cc185b4",
+   "pasos": "IA 5 / respaldo 3",
+   "valido": false
+  },
+  {
+   "intento": 2,
+   "plan": "ai",
+   "requestId": "gen-req-75c433af-974b-4e6f-b8c2-7a0cd75f6730",
+   "pasos": "IA 5 / respaldo 3",
+   "valido": true
+  },
+  {
+   "intento": 3,
+   "plan": "ai",
+   "requestId": "gen-req-b11bc665-f3ff-4721-940c-48ad7d2492bf",
+   "pasos": "IA 1 / respaldo 7",
+   "valido": true
+  },
+  {
+   "intento": 4,
+   "plan": "ai",
+   "requestId": "gen-req-b0e729f8-5688-40f6-a6b0-5f8eb57579d2",
+   "pasos": "IA 6 / respaldo 2",
+   "valido": true
+  },
+  {
+   "intento": 5,
+   "plan": "ai",
+   "requestId": "gen-req-2b51d445-4004-4718-b5d0-047dc462187a",
+   "pasos": "IA 5 / respaldo 3",
+   "valido": true
+  },
+  {
+   "intento": 6,
+   "plan": "ai",
+   "requestId": "gen-req-0e5d80d9-ed35-458f-a68a-2caaa92f45b8",
+   "pasos": "IA 6 / respaldo 2",
+   "valido": true
+  },
+  {
+   "intento": 7,
+   "plan": "ai",
+   "requestId": "gen-req-57334b1e-5eff-4f2a-a793-b071854f1f76",
+   "pasos": "IA 7 / respaldo 1",
+   "valido": true
+  },
+  {
+   "intento": 8,
+   "plan": "rules",
+   "requestId": "gen-req-d5363d55-0833-4785-b25e-3761c3ba884a",
+   "pasos": "IA 6 / respaldo 2",
+   "valido": false
+  },
+  {
+   "intento": 9,
+   "plan": "ai",
+   "requestId": "gen-req-564ce07f-57d1-4f06-ba73-737ac6ae98bb",
+   "pasos": "IA 3 / respaldo 5",
+   "valido": true
+  },
+  {
+   "intento": 10,
+   "plan": "ai",
+   "requestId": "gen-req-8a97dfe8-26ee-424d-b552-0c56cb2426ca",
+   "pasos": "IA 1 / respaldo 7",
+   "valido": true
+  },
+  {
+   "intento": 11,
+   "plan": "rules",
+   "requestId": "gen-req-2c29809b-64cd-4d99-ad87-9fb8b92e0aa4",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 12,
+   "plan": "rules",
+   "requestId": "gen-req-0799ec37-0e7b-4ac6-bde2-c2834d8fc1e6",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 13,
+   "plan": "rules",
+   "requestId": "gen-req-406c739a-02e0-41d7-b36d-49aed9a5c933",
+   "pasos": "IA 1 / respaldo 7",
+   "valido": false
+  },
+  {
+   "intento": 14,
+   "plan": "rules",
+   "requestId": "gen-req-44978564-8083-448b-875d-0f3e7625a813",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 15,
+   "plan": "rules",
+   "requestId": "gen-req-ffff8f3e-693b-485a-b999-5d0449256a7f",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 16,
+   "plan": "rules",
+   "requestId": "gen-req-83be46f1-b5d7-4f19-a43c-5deb0687b5d7",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 17,
+   "plan": "rules",
+   "requestId": "gen-req-abd17fe2-ab89-479d-96ad-b7b5cdbab848",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  },
+  {
+   "intento": 18,
+   "plan": "rules",
+   "requestId": "gen-req-96eb3410-ded3-41ae-9e6b-7759d14a2a22",
+   "pasos": "IA 0 / respaldo 8",
+   "valido": false
+  }
+ ],
+ "validos": [
+  "gen-req-75c433af-974b-4e6f-b8c2-7a0cd75f6730",
+  "gen-req-b11bc665-f3ff-4721-940c-48ad7d2492bf",
+  "gen-req-b0e729f8-5688-40f6-a6b0-5f8eb57579d2",
+  "gen-req-2b51d445-4004-4718-b5d0-047dc462187a",
+  "gen-req-0e5d80d9-ed35-458f-a68a-2caaa92f45b8",
+  "gen-req-57334b1e-5eff-4f2a-a793-b071854f1f76",
+  "gen-req-564ce07f-57d1-4f06-ba73-737ac6ae98bb",
+  "gen-req-8a97dfe8-26ee-424d-b552-0c56cb2426ca"
+ ]
+}

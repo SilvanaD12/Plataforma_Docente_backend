@@ -1,0 +1,1614 @@
+{
+  "measure": "P4 · duplicación entre recursos de una misma generación",
+  "mode": "baseline",
+  "api": "http://127.0.0.1:8000",
+  "corpus": "evaluation/corpus_t067",
+  "resourceTypes": [
+    "pregunta_detonante",
+    "sondeo_diagnostico",
+    "guia_exploracion",
+    "caso_indagacion",
+    "explicacion",
+    "glosario",
+    "ejercicio_aplicacion",
+    "item_opcion_multiple"
+  ],
+  "quantity": 2,
+  "instructions": "Protocolos de transporte TCP y UDP: conexión, confiabilidad, control de flujo y datagramas",
+  "threshold": 0.885,
+  "sentenceThreshold": 0.865,
+  "similarity": "embeddings (coseno), gemini-embedding-001",
+  "server": "GENERATION_IMPLICIT_PLAN=false (cuerpo anterior, redactado como antes de GEN-P1)",
+  "createdAt": "2026-12-18T03:32:47.372447+00:00",
+  "summary": {
+    "runs": 1,
+    "finishedRuns": 1,
+    "duplicateRate": 0.0917,
+    "meanDuplicateRatePerRun": 0.0917,
+    "meanMaxSimilarity": 0.9068,
+    "sentenceNearDuplicateRate": 0.3731,
+    "meanSentenceRatePerRun": 0.3731,
+    "meanReexplainedConcepts": 0.0,
+    "meanReexplainedEvidenceConcepts": 0.0,
+    "crossTypeDuplicateRate": 0.0536,
+    "crossTypeSentenceRate": 0.194,
+    "variantsDuplicateRate": 0.625,
+    "variantsSentenceRate": 0.1791,
+    "resourcesPerRequest": 16.0,
+    "steps": 8,
+    "aiSteps": 6,
+    "fallbackSteps": 2,
+    "rulesSteps": 0,
+    "stepsWithoutGenerator": 0,
+    "planWarnings": 0,
+    "undeliveredResources": 0,
+    "planGenerators": {
+      "ai": 0,
+      "rules": 0
+    },
+    "aiOnly": {
+      "duplicateRate": 0.1061,
+      "meanDuplicateRatePerRun": 0.1061,
+      "meanMaxSimilarity": 0.9085,
+      "sentenceNearDuplicateRate": 0.2703,
+      "meanSentenceRatePerRun": 0.2703,
+      "meanReexplainedConcepts": 0.0,
+      "meanReexplainedEvidenceConcepts": 0.0,
+      "crossTypeDuplicateRate": 0.0667,
+      "crossTypeSentenceRate": 0.2162,
+      "variantsDuplicateRate": 0.5,
+      "variantsSentenceRate": 0.0541,
+      "resources": 12
+    },
+    "faithfulness": null
+  },
+  "runs": [
+    {
+      "key": "p4-baseline-20261218T033149-1",
+      "requestId": "gen-req-b3f235ff-2d0d-4a8e-bdc1-c353050c09f7",
+      "requestPlanId": null,
+      "status": "succeeded",
+      "steps": [
+        {
+          "resourceType": "pregunta_detonante",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "sondeo_diagnostico",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "guia_exploracion",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": false,
+          "fallback": true,
+          "fallbackReason": "Gemini · gemini-3.5-flash-lite no respondió (Gemini respondió 503). Se usó el generador por reglas.",
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "caso_indagacion",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "explicacion",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "glosario",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": false,
+          "fallback": true,
+          "fallbackReason": "Gemini · gemini-3.5-flash-lite no respondió (Gemini respondió 503). Se usó el generador por reglas.",
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "ejercicio_aplicacion",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        },
+        {
+          "resourceType": "item_opcion_multiple",
+          "planItemPosition": null,
+          "delivered": 2,
+          "usesAi": true,
+          "fallback": false,
+          "fallbackReason": null,
+          "planWarnings": 0
+        }
+      ],
+      "generators": {
+        "aiSteps": 6,
+        "fallbackSteps": 2,
+        "rulesSteps": 0,
+        "stepsWithoutGenerator": 0
+      },
+      "fallbacks": [
+        {
+          "resourceType": "guia_exploracion",
+          "planItemPosition": null,
+          "reason": "Gemini · gemini-3.5-flash-lite no respondió (Gemini respondió 503). Se usó el generador por reglas."
+        },
+        {
+          "resourceType": "glosario",
+          "planItemPosition": null,
+          "reason": "Gemini · gemini-3.5-flash-lite no respondió (Gemini respondió 503). Se usó el generador por reglas."
+        }
+      ],
+      "expectedResources": 16,
+      "undelivered": [],
+      "planWarnings": [],
+      "rejectionKinds": {},
+      "planGenerator": null,
+      "planConcepts": null,
+      "evidenceConcepts": [
+        "control de flujo",
+        "transmission control protocol",
+        "user datagram protocol",
+        "capa de red",
+        "modelo osi",
+        "transmisión de audio",
+        "capa de transporte",
+        "transporte fiable",
+        "capa de transporte del modelo",
+        "protocolo de control de transmisión",
+        "comunicación confiable",
+        "dirección ip",
+        "entrega best-effort",
+        "control de congestión",
+        "cuatro campos",
+        "puerto de destino",
+        "puerto de origen",
+        "suma de verificación",
+        "DNS",
+        "IP"
+      ],
+      "resources": [
+        {
+          "id": "rec-api-c239d9d1-d3af-4301-870a-778e0f9714ef",
+          "title": "Eleccion de protocolo de transporte para transmision en tiempo real",
+          "type": "pregunta_detonante",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Eleccion de protocolo de transporte para transmision en tiempo real\nImagina que estas disenando un sistema de transmision de video en tiempo real para una plataforma educativa universitaria en el Peru y te enfrentas al desafio de elegir entre TCP y UDP. Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+          "sentenceText": "Imagina que estas disenando un sistema de transmision de video en tiempo real para una plataforma educativa universitaria en el Peru y te enfrentas al desafio de elegir entre TCP y UDP. Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+          "contexts": [
+            "Protocolo de datagramas de usuario\n\nEl protocolo de datagramas de usuario (en inglés: User Datagram Protocol o UDP) es un protocolo del nivel de transporte (encapsulado entre la capa de red y la capa de aplicación del modelo OSI) basado en la transmisión sin conexión de datagramas y representa una alternativa al protocolo TCP (Transmission Control Protocol). Ese protocolo permite el envío de datagramas de forma rápida en redes IP sin establecer previamente una conexión, dado que el propio datagrama incorpora suficiente información sobre el destinatario en su cabecera.​ Tampoco tiene confirmación ni control de flujo, por lo que los paquetes pueden adelantarse unos a otros; y tampoco se sabe si ha llegado correctamente, ya que no hay confirmación de entrega o recepción. Su uso principal es para protocolos como DHCP, BOOTP, DNS y demás protocolos en los que el intercambio de paquetes de la conexión/desconexión son mayores, o no son rentables con respecto a la información transmitida, así como para la transmisión de audio y vídeo en tiempo real, donde no es posible realizar retransmisiones por los estrictos requisitos de retardo que se tiene en estos casos.",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor"
+          ]
+        },
+        {
+          "id": "rec-api-14ac5abd-af1f-4421-8941-e8a112b3d6be",
+          "title": "Impacto del tamanios de la cabecera en el rendimiento de la red",
+          "type": "pregunta_detonante",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Impacto del tamanios de la cabecera en el rendimiento de la red\nDurante el analisis del trafico de una red corporativa utilizando herramientas de captura, se observa que ciertas aplicaciones generan un flujo masivo de paquetes pequenos y numerosos, como muestras de audio. Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores. ¿De que manera esta diferencia estructural en el tamano de la cabecera afecta directamente el rendimiento y la eficiencia de la red cuando se transmiten paquetes pequenos y numerosos?",
+          "sentenceText": "Durante el analisis del trafico de una red corporativa utilizando herramientas de captura, se observa que ciertas aplicaciones generan un flujo masivo de paquetes pequenos y numerosos, como muestras de audio. Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores. ¿De que manera esta diferencia estructural en el tamano de la cabecera afecta directamente el rendimiento y la eficiencia de la red cuando se transmiten paquetes pequenos y numerosos?",
+          "contexts": [
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor"
+          ]
+        },
+        {
+          "id": "rec-api-f6424094-f3ca-4a41-9ce6-43fde2c80582",
+          "title": "Explorando concepciones sobre la conexion y confiabilidad en transporte",
+          "type": "sondeo_diagnostico",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Explorando concepciones sobre la conexion y confiabilidad en transporte\nEstimado docente, este sondeo diagnostico esta disenado para activar ideas previas y detectar concepciones alternativas en los estudiantes sobre el funcionamiento de los protocolos de la capa de transporte, enfocandose en la conexion y la confiabilidad de TCP y UDP.",
+          "sentenceText": "Estimado docente, este sondeo diagnostico esta disenado para activar ideas previas y detectar concepciones alternativas en los estudiantes sobre el funcionamiento de los protocolos de la capa de transporte, enfocandose en la conexion y la confiabilidad de TCP y UDP.",
+          "contexts": [
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 2\n\n2.4 Control de congestión\n\nEl control de congestión protege a la red, no al receptor. El emisor mantiene una ventana de congestión (cwnd) y envía, como máximo, el menor valor entre cwnd y rwnd. Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh. Después entra en evitación de congestión, donde cwnd crece de forma lineal, aproximadamente un segmento por RTT. Si se detecta una pérdida, TCP interpreta que la red está congestionada y reduce su ritmo: tras un timeout, cwnd vuelve a un valor mínimo y ssthresh baja a la mitad; tras tres ACK duplicados, cwnd se reduce a la mitad. Variantes modernas como CUBIC y BBR refinan este comportamiento. 3. UDP: transporte ligero sin conexión\n\n3.1 Cabecera de 8 bytes\n\nUDP, definido en la RFC 768, es deliberadamente mínimo. Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes."
+          ]
+        },
+        {
+          "id": "rec-api-7c7f2df4-0a79-4976-b570-dc57d8c4b4f8",
+          "title": "Sondeo sobre la estructura de cabeceras y control en TCP y UDP",
+          "type": "sondeo_diagnostico",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Sondeo sobre la estructura de cabeceras y control en TCP y UDP\nEste segundo recurso diagnostico permite a los docentes universitarios identificar concepciones erroneas comunes vinculadas al tamano de las cabeceras, el control de trafico y el impacto en la latencia de las aplicaciones.",
+          "sentenceText": "Este segundo recurso diagnostico permite a los docentes universitarios identificar concepciones erroneas comunes vinculadas al tamano de las cabeceras, el control de trafico y el impacto en la latencia de las aplicaciones.",
+          "contexts": [
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar.",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 2\n\n2.4 Control de congestión\n\nEl control de congestión protege a la red, no al receptor. El emisor mantiene una ventana de congestión (cwnd) y envía, como máximo, el menor valor entre cwnd y rwnd. Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh. Después entra en evitación de congestión, donde cwnd crece de forma lineal, aproximadamente un segmento por RTT. Si se detecta una pérdida, TCP interpreta que la red está congestionada y reduce su ritmo: tras un timeout, cwnd vuelve a un valor mínimo y ssthresh baja a la mitad; tras tres ACK duplicados, cwnd se reduce a la mitad. Variantes modernas como CUBIC y BBR refinan este comportamiento. 3. UDP: transporte ligero sin conexión\n\n3.1 Cabecera de 8 bytes\n\nUDP, definido en la RFC 768, es deliberadamente mínimo. Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes.",
+            "Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP. No es una regla absoluta: HTTP/3 funciona sobre QUIC, que se construye sobre UDP e incorpora fiabilidad y cifrado propios, y DNS usa UDP para consultas breves. 5. Conclusión\n\nTCP y UDP no compiten: resuelven necesidades distintas. TCP aporta conexión, orden, fiabilidad, ventana deslizante y control de congestión, a cambio de mayor cabecera y latencia. UDP ofrece una cabecera de 8 bytes y entrega best-effort, trasladando a la aplicación las decisiones de fiabilidad. Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo."
+          ]
+        },
+        {
+          "id": "rec-api-fb4cd34c-7ffb-494a-bd1b-fb8cd73cbe6b",
+          "title": "Guía de exploración: elección entre ambos",
+          "type": "guia_exploracion",
+          "planItemPosition": null,
+          "drafter": "fallback",
+          "text": "Guía de exploración: elección entre ambos\nObjetivo: explorar elección entre ambos y su relación con checksum.\n\nPasos:\n1. Lee este fragmento del material: «Trabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino.»\n2. Subraya las palabras clave y escribe con tus palabras qué es elección entre ambos.\n3. Lee este otro fragmento: «Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP.»\n4. Compara ambos fragmentos: ¿qué tienen en común elección entre ambos y checksum? Anótalo en una tabla.\n5. Escribe una pregunta que te gustaría investigar sobre el tema.\n\nRegistro: anota tus observaciones y compártelas con tu grupo.",
+          "sentenceText": "Objetivo: explorar elección entre ambos y su relación con checksum.\n\nPasos:\n1. Lee este fragmento del material: «Trabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino.»\n2. Subraya las palabras clave y escribe con tus palabras qué es elección entre ambos.\n3. Lee este otro fragmento: «Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP.»\n4. Compara ambos fragmentos: ¿qué tienen en común elección entre ambos y checksum? Anótalo en una tabla.\n5. Escribe una pregunta que te gustaría investigar sobre el tema.\n\nRegistro: anota tus observaciones y compártelas con tu grupo.",
+          "contexts": [
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples."
+          ]
+        },
+        {
+          "id": "rec-api-b34ae573-13c9-4175-8273-4e029a59fa4e",
+          "title": "Guía de exploración: checksum",
+          "type": "guia_exploracion",
+          "planItemPosition": null,
+          "drafter": "fallback",
+          "text": "Guía de exploración: checksum\nObjetivo: explorar checksum y su relación con pregunta clave.\n\nPasos:\n1. Lee este fragmento del material: «Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP.»\n2. Subraya las palabras clave y escribe con tus palabras qué es checksum.\n3. Lee este otro fragmento: «No emplea control del flujo ni ordena los paquetes.»\n4. Compara ambos fragmentos: ¿qué tienen en común checksum y pregunta clave? Anótalo en una tabla.\n5. Escribe una pregunta que te gustaría investigar sobre el tema.\n\nRegistro: anota tus observaciones y compártelas con tu grupo.",
+          "sentenceText": "Objetivo: explorar checksum y su relación con pregunta clave.\n\nPasos:\n1. Lee este fragmento del material: «Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP.»\n2. Subraya las palabras clave y escribe con tus palabras qué es checksum.\n3. Lee este otro fragmento: «No emplea control del flujo ni ordena los paquetes.»\n4. Compara ambos fragmentos: ¿qué tienen en común checksum y pregunta clave? Anótalo en una tabla.\n5. Escribe una pregunta que te gustaría investigar sobre el tema.\n\nRegistro: anota tus observaciones y compártelas con tu grupo.",
+          "contexts": [
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples."
+          ]
+        },
+        {
+          "id": "rec-api-e3b2dbcc-445c-4deb-848e-41d764f0c684",
+          "title": "Analisis de transmision de datos en una red universitaria",
+          "type": "caso_indagacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Analisis de transmision de datos en una red universitaria\nEn una red de campus universitario, se evalua el comportamiento de dos aplicaciones diferentes: una plataforma institucional de transferencia de archivos grandes y un sistema interno de transmision de muestras de audio breves. Los ingenieros de red deben determinar como operan los protocolos de transporte subyacentes en terminos de establecimiento de conexion, uso de cabeceras y gestion de entrega de paquetes.",
+          "sentenceText": "En una red de campus universitario, se evalua el comportamiento de dos aplicaciones diferentes: una plataforma institucional de transferencia de archivos grandes y un sistema interno de transmision de muestras de audio breves. Los ingenieros de red deben determinar como operan los protocolos de transporte subyacentes en terminos de establecimiento de conexion, uso de cabeceras y gestion de entrega de paquetes.",
+          "contexts": [
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar.",
+            "TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión. Por otro lado, IP (Protocolo de Internet) es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino a través de una red de conmutación de paquetes. En este tipo de redes, la información se transmite en unidades llamadas paquetes o datagramas.",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Protocolo de datagramas de usuario\n\nEl protocolo de datagramas de usuario (en inglés: User Datagram Protocol o UDP) es un protocolo del nivel de transporte (encapsulado entre la capa de red y la capa de aplicación del modelo OSI) basado en la transmisión sin conexión de datagramas y representa una alternativa al protocolo TCP (Transmission Control Protocol). Ese protocolo permite el envío de datagramas de forma rápida en redes IP sin establecer previamente una conexión, dado que el propio datagrama incorpora suficiente información sobre el destinatario en su cabecera.​ Tampoco tiene confirmación ni control de flujo, por lo que los paquetes pueden adelantarse unos a otros; y tampoco se sabe si ha llegado correctamente, ya que no hay confirmación de entrega o recepción. Su uso principal es para protocolos como DHCP, BOOTP, DNS y demás protocolos en los que el intercambio de paquetes de la conexión/desconexión son mayores, o no son rentables con respecto a la información transmitida, así como para la transmisión de audio y vídeo en tiempo real, donde no es posible realizar retransmisiones por los estrictos requisitos de retardo que se tiene en estos casos.",
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples."
+          ]
+        },
+        {
+          "id": "rec-api-0657a18f-d6a9-47df-8132-305f8cc73ee4",
+          "title": "Evaluacion de trafico de red y tamanos de cabecera",
+          "type": "caso_indagacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Evaluacion de trafico de red y tamanos de cabecera\nDurante la supervision de una infraestructura de red, se analiza el impacto que generan los paquetes pequenos y numerosos en el rendimiento general. Se detecta que algunas herramientas de consulta y transmision rapida utilizan protocolos con cabeceras minimas de un tamano fijo de 8 bytes, mientras que otros servicios demandan estructuras de control mas robustas.",
+          "sentenceText": "Durante la supervision de una infraestructura de red, se analiza el impacto que generan los paquetes pequenos y numerosos en el rendimiento general. Se detecta que algunas herramientas de consulta y transmision rapida utilizan protocolos con cabeceras minimas de un tamano fijo de 8 bytes, mientras que otros servicios demandan estructuras de control mas robustas.",
+          "contexts": [
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 2\n\n2.4 Control de congestión\n\nEl control de congestión protege a la red, no al receptor. El emisor mantiene una ventana de congestión (cwnd) y envía, como máximo, el menor valor entre cwnd y rwnd. Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh. Después entra en evitación de congestión, donde cwnd crece de forma lineal, aproximadamente un segmento por RTT. Si se detecta una pérdida, TCP interpreta que la red está congestionada y reduce su ritmo: tras un timeout, cwnd vuelve a un valor mínimo y ssthresh baja a la mitad; tras tres ACK duplicados, cwnd se reduce a la mitad. Variantes modernas como CUBIC y BBR refinan este comportamiento. 3. UDP: transporte ligero sin conexión\n\n3.1 Cabecera de 8 bytes\n\nUDP, definido en la RFC 768, es deliberadamente mínimo. Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes.",
+            "Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP. No es una regla absoluta: HTTP/3 funciona sobre QUIC, que se construye sobre UDP e incorpora fiabilidad y cifrado propios, y DNS usa UDP para consultas breves. 5. Conclusión\n\nTCP y UDP no compiten: resuelven necesidades distintas. TCP aporta conexión, orden, fiabilidad, ventana deslizante y control de congestión, a cambio de mayor cabecera y latencia. UDP ofrece una cabecera de 8 bytes y entrega best-effort, trasladando a la aplicación las decisiones de fiabilidad. Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo."
+          ]
+        },
+        {
+          "id": "rec-api-7a056d56-cbdd-4c15-a36b-9265267b339b",
+          "title": "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+          "type": "explicacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Diferencias funcionales entre TCP y UDP en la capa de transporte\nLa capa de transporte proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos, resolviendo mediante los números de puerto la identificación de cada aplicación [F5]. Los dos protocolos principales que operan en esta capa son TCP, que es orientado a conexión y fiable, y UDP, que opera sin conexión y de forma ligera [F5]. TCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías y garantiza la fiabilidad a través de acuses de recibo y retransmisiones [F5, F6].\n\nPor el contrario, UDP es un protocolo basado en la transmisión sin conexión de datagramas que no emplea ninguna sincronización entre el origen y el destino [F1, F2]. UDP ofrece una entrega denominada best-effort, lo que significa que envía cada datagrama sin garantías de entrega, orden o control de flujo, utilizando una cabecera simple de 8 bytes [F2, F6].",
+          "sentenceText": "La capa de transporte proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos, resolviendo mediante los números de puerto la identificación de cada aplicación [F5]. Los dos protocolos principales que operan en esta capa son TCP, que es orientado a conexión y fiable, y UDP, que opera sin conexión y de forma ligera [F5]. TCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías y garantiza la fiabilidad a través de acuses de recibo y retransmisiones [F5, F6].\n\nPor el contrario, UDP es un protocolo basado en la transmisión sin conexión de datagramas que no emplea ninguna sincronización entre el origen y el destino [F1, F2]. UDP ofrece una entrega denominada best-effort, lo que significa que envía cada datagrama sin garantías de entrega, orden o control de flujo, utilizando una cabecera simple de 8 bytes [F2, F6].",
+          "contexts": [
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Protocolo de datagramas de usuario\n\nEl protocolo de datagramas de usuario (en inglés: User Datagram Protocol o UDP) es un protocolo del nivel de transporte (encapsulado entre la capa de red y la capa de aplicación del modelo OSI) basado en la transmisión sin conexión de datagramas y representa una alternativa al protocolo TCP (Transmission Control Protocol). Ese protocolo permite el envío de datagramas de forma rápida en redes IP sin establecer previamente una conexión, dado que el propio datagrama incorpora suficiente información sobre el destinatario en su cabecera.​ Tampoco tiene confirmación ni control de flujo, por lo que los paquetes pueden adelantarse unos a otros; y tampoco se sabe si ha llegado correctamente, ya que no hay confirmación de entrega o recepción. Su uso principal es para protocolos como DHCP, BOOTP, DNS y demás protocolos en los que el intercambio de paquetes de la conexión/desconexión son mayores, o no son rentables con respecto a la información transmitida, así como para la transmisión de audio y vídeo en tiempo real, donde no es posible realizar retransmisiones por los estrictos requisitos de retardo que se tiene en estos casos.",
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor"
+          ]
+        },
+        {
+          "id": "rec-api-86b92677-65ec-4495-9334-cb1d3012f95b",
+          "title": "Mecanismos de control y características de las cabeceras",
+          "type": "explicacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Mecanismos de control y características de las cabeceras\nEl protocolo TCP está diseñado para enviar grandes cantidades de información de forma fiable, gestionando aspectos como retransmisiones, pérdida de paquetes y el orden de entrega mediante una cabecera compleja que ocupa entre 20 y 60 bytes [F3, F6]. Además, TCP incorpora mecanismos de control de flujo y congestión para proteger la red, manteniendo una ventana de congestión y regulando el ritmo de transmisión [F6, F9].\n\nEn contraste, UDP no realiza seguimiento de estado ni introduce retardos para establecer conexiones, lo que permite un menor consumo de memoria y procesamiento [F3, F6]. Su cabecera contiene únicamente cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación, sumando un total de 8 bytes que reducen al mínimo la carga adicional en la red [F6, F9].",
+          "sentenceText": "El protocolo TCP está diseñado para enviar grandes cantidades de información de forma fiable, gestionando aspectos como retransmisiones, pérdida de paquetes y el orden de entrega mediante una cabecera compleja que ocupa entre 20 y 60 bytes [F3, F6]. Además, TCP incorpora mecanismos de control de flujo y congestión para proteger la red, manteniendo una ventana de congestión y regulando el ritmo de transmisión [F6, F9].\n\nEn contraste, UDP no realiza seguimiento de estado ni introduce retardos para establecer conexiones, lo que permite un menor consumo de memoria y procesamiento [F3, F6]. Su cabecera contiene únicamente cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación, sumando un total de 8 bytes que reducen al mínimo la carga adicional en la red [F6, F9].",
+          "contexts": [
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 2\n\n2.4 Control de congestión\n\nEl control de congestión protege a la red, no al receptor. El emisor mantiene una ventana de congestión (cwnd) y envía, como máximo, el menor valor entre cwnd y rwnd. Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh. Después entra en evitación de congestión, donde cwnd crece de forma lineal, aproximadamente un segmento por RTT. Si se detecta una pérdida, TCP interpreta que la red está congestionada y reduce su ritmo: tras un timeout, cwnd vuelve a un valor mínimo y ssthresh baja a la mitad; tras tres ACK duplicados, cwnd se reduce a la mitad. Variantes modernas como CUBIC y BBR refinan este comportamiento. 3. UDP: transporte ligero sin conexión\n\n3.1 Cabecera de 8 bytes\n\nUDP, definido en la RFC 768, es deliberadamente mínimo. Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes."
+          ]
+        },
+        {
+          "id": "rec-api-b2ccd84e-af33-4711-b2e8-fa61c57c1c75",
+          "title": "Glosario: Protocolos de transporte",
+          "type": "glosario",
+          "planItemPosition": null,
+          "drafter": "fallback",
+          "text": "Glosario: Protocolos de transporte\nElección entre ambos: La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia.\nChecksum: El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor.\nPregunta clave: Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo.\nUDP: Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero.\nTCP: TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones.\nIP: Por otro lado, IP (Protocolo de Internet) es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino a través de una red de conmutación de paquetes.\nOSI: TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión.\nSYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+          "sentenceText": "Elección entre ambos: La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia.\nChecksum: El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor.\nPregunta clave: Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo.\nUDP: Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero.\nTCP: TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones.\nIP: Por otro lado, IP (Protocolo de Internet) es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino a través de una red de conmutación de paquetes.\nOSI: TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión.\nSYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+          "contexts": [
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP. No es una regla absoluta: HTTP/3 funciona sobre QUIC, que se construye sobre UDP e incorpora fiabilidad y cifrado propios, y DNS usa UDP para consultas breves. 5. Conclusión\n\nTCP y UDP no compiten: resuelven necesidades distintas. TCP aporta conexión, orden, fiabilidad, ventana deslizante y control de congestión, a cambio de mayor cabecera y latencia. UDP ofrece una cabecera de 8 bytes y entrega best-effort, trasladando a la aplicación las decisiones de fiabilidad. Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo.",
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar.",
+            "TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión. Por otro lado, IP (Protocolo de Internet) es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino a través de una red de conmutación de paquetes. En este tipo de redes, la información se transmite en unidades llamadas paquetes o datagramas."
+          ]
+        },
+        {
+          "id": "rec-api-0b05ec8c-e933-4c82-9bd3-056f31958500",
+          "title": "Glosario: Protocolos de transporte",
+          "type": "glosario",
+          "planItemPosition": null,
+          "drafter": "fallback",
+          "text": "Glosario: Protocolos de transporte\nSYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.\nACK: La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente.\nFTP: La pila de protocolos TCP/IP incluye varios protocolos fundamentales, como FTP, SMTP, UDP, IP y ARP.\nSMTP: Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP.\nRTT: Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh.\nNFS: Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red.\nCUBIC: Variantes modernas como CUBIC y BBR refinan este comportamiento.\nRFC: UDP, definido en la RFC 768, es deliberadamente mínimo.",
+          "sentenceText": "SYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.\nACK: La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente.\nFTP: La pila de protocolos TCP/IP incluye varios protocolos fundamentales, como FTP, SMTP, UDP, IP y ARP.\nSMTP: Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP.\nRTT: Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh.\nNFS: Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red.\nCUBIC: Variantes modernas como CUBIC y BBR refinan este comportamiento.\nRFC: UDP, definido en la RFC 768, es deliberadamente mínimo.",
+          "contexts": [
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "El modelo especifica el protocolo que debe ser usado en cada capa, y suele hablarse de modelo de referencia ya que es usado como una gran herramienta para la enseñanza de comunicación de redes. Existen diversos protocolos diseñados según el tipo de comunicación que se requiere. Entre ellos, el conjunto de protocolos TCP/IP se ha consolidado como el estándar predominante en redes corporativas, debido a su interoperabilidad y amplia adopción. Las redes basadas en TCP/IP ofrecen una alta escalabilidad, lo que permite su implementación en infraestructuras de diversos tamaños, desde pequeñas redes locales hasta sistemas de gran escala. TCP/IP es un conjunto de protocolos de comunicación diseñados para la interconexión de redes, permitiendo la transmisión de datos entre dispositivos en distintas plataformas de software. Es ampliamente soportado por la mayoría de los sistemas operativos y se considera el protocolo de red predeterminado en muchos de ellos. La pila de protocolos TCP/IP incluye varios protocolos fundamentales, como FTP, SMTP, UDP, IP y ARP. TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión.",
+            "Por eso HTTP y HTTPS (versiones 1.1 y 2), FTP, SFTP y los protocolos de correo SMTP e IMAP se apoyan en TCP. No es una regla absoluta: HTTP/3 funciona sobre QUIC, que se construye sobre UDP e incorpora fiabilidad y cifrado propios, y DNS usa UDP para consultas breves. 5. Conclusión\n\nTCP y UDP no compiten: resuelven necesidades distintas. TCP aporta conexión, orden, fiabilidad, ventana deslizante y control de congestión, a cambio de mayor cabecera y latencia. UDP ofrece una cabecera de 8 bytes y entrega best-effort, trasladando a la aplicación las decisiones de fiabilidad. Al diseñar o diagnosticar un servicio, la pregunta clave es si conviene más recibir todo correctamente, aunque tarde, o recibir a tiempo, aunque se pierda algo.",
+            "Protocolos TCP y UDP - Ingeniería de redes Página 2\n\n2.4 Control de congestión\n\nEl control de congestión protege a la red, no al receptor. El emisor mantiene una ventana de congestión (cwnd) y envía, como máximo, el menor valor entre cwnd y rwnd. Al iniciar, el algoritmo de arranque lento (slow start) parte de un valor pequeño y duplica cwnd en cada RTT hasta alcanzar un umbral llamado ssthresh. Después entra en evitación de congestión, donde cwnd crece de forma lineal, aproximadamente un segmento por RTT. Si se detecta una pérdida, TCP interpreta que la red está congestionada y reduce su ritmo: tras un timeout, cwnd vuelve a un valor mínimo y ssthresh baja a la mitad; tras tres ACK duplicados, cwnd se reduce a la mitad. Variantes modernas como CUBIC y BBR refinan este comportamiento. 3. UDP: transporte ligero sin conexión\n\n3.1 Cabecera de 8 bytes\n\nUDP, definido en la RFC 768, es deliberadamente mínimo. Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes.",
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar."
+          ]
+        },
+        {
+          "id": "rec-api-d1e70ed9-7d25-454d-9f6e-7130b5511ae7",
+          "title": "Evaluacion de protocolo para notificaciones criticas",
+          "type": "ejercicio_aplicacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Evaluacion de protocolo para notificaciones criticas\nImagina que trabajas como arquitecto de redes en una institución educativa en el Perú y te solicitan diseñar el módulo de notificaciones de emergencia para un campus universitario descentralizado. Este sistema debe enviar alertas instantáneas a los dispositivos móviles de los estudiantes. Si una alerta se retrasa demasiado, pierde su utilidad operativa, pero si un paquete se corrompe, el sistema debe garantizar que el receptor detecte el error o que la estructura asegure el manejo adecuado del datagrama. Analiza los requerimientos y selecciona la alternativa que describa correctamente el comportamiento del protocolo adecuado bajo estos criterios de diseño.",
+          "sentenceText": "Imagina que trabajas como arquitecto de redes en una institución educativa en el Perú y te solicitan diseñar el módulo de notificaciones de emergencia para un campus universitario descentralizado. Este sistema debe enviar alertas instantáneas a los dispositivos móviles de los estudiantes. Si una alerta se retrasa demasiado, pierde su utilidad operativa, pero si un paquete se corrompe, el sistema debe garantizar que el receptor detecte el error o que la estructura asegure el manejo adecuado del datagrama. Analiza los requerimientos y selecciona la alternativa que describa correctamente el comportamiento del protocolo adecuado bajo estos criterios de diseño.",
+          "contexts": [
+            "Protocolos TCP y UDP - Ingeniería de redes Página 1\n\nCapa de transporte: comparación entre TCP y UDP\n\nMaterial educativo de ingeniería de redes. Contenido original de libre uso educativo. 1. La capa de transporte\n\nLa capa de transporte, cuarta del modelo OSI, proporciona comunicación lógica entre procesos que se ejecutan en equipos distintos. La capa de red entrega paquetes de un host a otro mediante direcciones IP, pero no sabe a qué aplicación pertenece cada paquete. La capa de transporte resuelve ese problema con los números de puerto: la combinación de dirección IP y puerto, llamada socket, identifica de forma única a cada extremo de una comunicación. Los dos protocolos principales son TCP (Transmission Control Protocol), orientado a conexión y fiable, y UDP (User Datagram Protocol), sin conexión y ligero. La elección entre ambos es una decisión de diseño que equilibra fiabilidad y latencia. 2. TCP: transporte fiable orientado a conexión\n\n2.1 Saludo de tres vías\n\nTCP establece una conexión antes de intercambiar datos mediante el saludo de tres vías (three-way handshake). En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio."
+          ]
+        },
+        {
+          "id": "rec-api-544f292e-303b-4712-8658-60ce9e312840",
+          "title": "Diagnostico de trafico para transmision masiva de datos academicos",
+          "type": "ejercicio_aplicacion",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Diagnostico de trafico para transmision masiva de datos academicos\nDurante la auditoría de los servidores de una universidad, se detecta que una aplicación interna de respaldo y sincronización masiva de expedientes académicos presenta un alto volumen de intercambio de información. El equipo de sistemas nota que la aplicación requiere enviar grandes bloques de datos de manera completamente fiable, gestionando de forma automática las pérdidas de paquetes, los duplicados y el orden de entrega sin recargar al programador con dicha complejidad. Selecciona la opción que explica el funcionamiento del protocolo empleado en este escenario.",
+          "sentenceText": "Durante la auditoría de los servidores de una universidad, se detecta que una aplicación interna de respaldo y sincronización masiva de expedientes académicos presenta un alto volumen de intercambio de información. El equipo de sistemas nota que la aplicación requiere enviar grandes bloques de datos de manera completamente fiable, gestionando de forma automática las pérdidas de paquetes, los duplicados y el orden de entrega sin recargar al programador con dicha complejidad. Selecciona la opción que explica el funcionamiento del protocolo empleado en este escenario.",
+          "contexts": [
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar."
+          ]
+        },
+        {
+          "id": "rec-api-74c6a286-cf45-4a68-9f6f-de0eeae60d4f",
+          "title": "Evaluacion de caracteristicas de la capa de transporte",
+          "type": "item_opcion_multiple",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Evaluacion de caracteristicas de la capa de transporte\nSeleccione la alternativa que describe correctamente la funcionalidad y operacion de los protocolos TCP y UDP en la capa de transporte.\nTCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.\nUDP establece un saludo de tres vias similar a TCP para garantizar que ningun datagrama se pierda en la red.\nUDP incluye de forma predeterminada complejos mecanismos de control de flujo y congestion para proteger al receptor.\nTCP transmite datagramas de forma independiente sin mantener estado de conexion ni seguimiento de parametros.",
+          "sentenceText": "Seleccione la alternativa que describe correctamente la funcionalidad y operacion de los protocolos TCP y UDP en la capa de transporte.\nTCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.\nUDP establece un saludo de tres vias similar a TCP para garantizar que ningun datagrama se pierda en la red.\nUDP incluye de forma predeterminada complejos mecanismos de control de flujo y congestion para proteger al receptor.\nTCP transmite datagramas de forma independiente sin mantener estado de conexion ni seguimiento de parametros.",
+          "contexts": [
+            "TCP (Protocolo de Control de Transmisión) opera en la capa de transporte del modelo OSI y proporciona una comunicación confiable y orientada a conexión. Por otro lado, IP (Protocolo de Internet) es un protocolo no orientado a conexión que permite el envío de datos entre el origen y el destino a través de una red de conmutación de paquetes. En este tipo de redes, la información se transmite en unidades llamadas paquetes o datagramas.",
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Protocolo de datagramas de usuario\n\nEl protocolo de datagramas de usuario (en inglés: User Datagram Protocol o UDP) es un protocolo del nivel de transporte (encapsulado entre la capa de red y la capa de aplicación del modelo OSI) basado en la transmisión sin conexión de datagramas y representa una alternativa al protocolo TCP (Transmission Control Protocol). Ese protocolo permite el envío de datagramas de forma rápida en redes IP sin establecer previamente una conexión, dado que el propio datagrama incorpora suficiente información sobre el destinatario en su cabecera.​ Tampoco tiene confirmación ni control de flujo, por lo que los paquetes pueden adelantarse unos a otros; y tampoco se sabe si ha llegado correctamente, ya que no hay confirmación de entrega o recepción. Su uso principal es para protocolos como DHCP, BOOTP, DNS y demás protocolos en los que el intercambio de paquetes de la conexión/desconexión son mayores, o no son rentables con respecto a la información transmitida, así como para la transmisión de audio y vídeo en tiempo real, donde no es posible realizar retransmisiones por los estrictos requisitos de retardo que se tiene en estos casos.",
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar."
+          ]
+        },
+        {
+          "id": "rec-api-2580d315-028a-428a-b863-6e3f320fc5e9",
+          "title": "Analisis de cabeceras y fiabilidad en redes",
+          "type": "item_opcion_multiple",
+          "planItemPosition": null,
+          "drafter": "ai",
+          "text": "Analisis de cabeceras y fiabilidad en redes\nIdentifique la afirmacion correcta sobre el impacto de las cabeceras y la entrega de paquetes segun el protocolo utilizado.\nLa cabecera UDP es mas compleja que la de TCP porque debe administrar el reordenamiento de todos los bloques de bytes.\nLa cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.\nTCP descarta los segmentos danados mediante el checksum sin notificar ni solicitar retransmision al emisor.\nEl tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+          "sentenceText": "Identifique la afirmacion correcta sobre el impacto de las cabeceras y la entrega de paquetes segun el protocolo utilizado.\nLa cabecera UDP es mas compleja que la de TCP porque debe administrar el reordenamiento de todos los bloques de bytes.\nLa cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.\nTCP descarta los segmentos danados mediante el checksum sin notificar ni solicitar retransmision al emisor.\nEl tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+          "contexts": [
+            "Su cabecera contiene solo cuatro campos de 16 bits: puerto de origen, puerto de destino, longitud y suma de verificación (checksum), para un total de 8 bytes. La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente. Esa diferencia importa cuando los paquetes son pequeños y numerosos, como las muestras de audio de una llamada. Además, UDP no mantiene estado de conexión, lo que reduce el consumo de memoria y procesamiento. 3.2 Entrega best-effort\n\nUDP ofrece una entrega best-effort (\"mejor esfuerzo\"): envía cada datagrama sin garantías. No hay saludo inicial, acuses de recibo, retransmisión, ordenamiento ni control de congestión. Cada datagrama es independiente, por lo que puede perderse, duplicarse o llegar en distinto orden. El checksum permite detectar corrupción, pero el datagrama dañado simplemente se descarta, sin aviso al emisor. Si una aplicación necesita fiabilidad sobre UDP, debe implementarla por su cuenta. 4. Comparación y criterios de elección\n\nCaracterística TCP UDP\n\nConexión Sí, saludo de tres vías No\n\nFiabilidad ACK y retransmisión Best-effort\n\nOrden de entrega Garantizado No garantizado\n\nCabecera 20 a 60 bytes 8 bytes\n\nFlujo y congestión Sí No\n\nLatencia Mayor Menor",
+            "Las características principales de este protocolo son:\n\nTrabaja sin conexión, es decir, que no emplea ninguna sincronización entre el origen y el destino. Trabaja con paquetes o datagramas enteros, no con bytes individuales como TCP. Una aplicación que emplea el protocolo UDP intercambia información en forma de bloques de bytes, de forma que por cada bloque de bytes enviado de la capa de aplicación a la capa de transporte, se envía un paquete UDP. No es fiable. No emplea control del flujo ni ordena los paquetes. Su gran ventaja es que provoca poca carga adicional en la red, ya que es sencillo y emplea cabeceras muy simples.",
+            "UDP: proporciona un nivel de transporte no fiable de datagramas, ya que apenas añade la información necesaria para la comunicación extremo a extremo al paquete que envía al nivel inferior. Lo utilizan aplicaciones como NFS (Network File System) y RCP (comando para copiar ficheros entre ordenadores remotos), pero sobre todo se emplea en tareas de control y en la transmisión de audio y vídeo a través de una red. No introduce retardos para establecer una conexión, no mantiene estado de conexión alguno y no realiza seguimiento de estos parámetros. Así, un servidor dedicado a una aplicación particular puede soportar más clientes activos cuando la aplicación corre sobre UDP en lugar de sobre TCP. TCP: es el protocolo que proporciona un transporte fiable de flujo de bits entre aplicaciones. Está pensado para poder enviar grandes cantidades de información de forma fiable, liberando al programador de la dificultad de gestionar la fiabilidad de la conexión (retransmisiones, pérdida de paquetes, orden en el que llegan los paquetes, duplicados de paquetes...) que gestiona el propio protocolo. Pero la complejidad de la gestión de la fiabilidad tiene un coste en eficiencia, ya que para llevar a cabo las gestiones anteriores se tiene que añadir bastante información a los paquetes que enviar."
+          ]
+        }
+      ],
+      "metrics": {
+        "resources": 16,
+        "pairs": 120,
+        "duplicatePairs": 11,
+        "duplicateRate": 0.0917,
+        "meanMaxSimilarity": 0.9068,
+        "duplicates": [
+          {
+            "first": 1,
+            "second": 7,
+            "similarity": 0.927,
+            "titles": [
+              "Impacto del tamanios de la cabecera en el rendimiento de la red",
+              "Evaluacion de trafico de red y tamanos de cabecera"
+            ]
+          },
+          {
+            "first": 1,
+            "second": 15,
+            "similarity": 0.909,
+            "titles": [
+              "Impacto del tamanios de la cabecera en el rendimiento de la red",
+              "Analisis de cabeceras y fiabilidad en redes"
+            ]
+          },
+          {
+            "first": 2,
+            "second": 3,
+            "similarity": 0.9319,
+            "titles": [
+              "Explorando concepciones sobre la conexion y confiabilidad en transporte",
+              "Sondeo sobre la estructura de cabeceras y control en TCP y UDP"
+            ]
+          },
+          {
+            "first": 4,
+            "second": 5,
+            "similarity": 0.8991,
+            "titles": [
+              "Guía de exploración: elección entre ambos",
+              "Guía de exploración: checksum"
+            ]
+          },
+          {
+            "first": 8,
+            "second": 9,
+            "similarity": 0.8876,
+            "titles": [
+              "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+              "Mecanismos de control y características de las cabeceras"
+            ]
+          },
+          {
+            "first": 8,
+            "second": 10,
+            "similarity": 0.9164,
+            "titles": [
+              "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+              "Glosario: Protocolos de transporte"
+            ]
+          },
+          {
+            "first": 8,
+            "second": 14,
+            "similarity": 0.9238,
+            "titles": [
+              "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+              "Evaluacion de caracteristicas de la capa de transporte"
+            ]
+          },
+          {
+            "first": 9,
+            "second": 15,
+            "similarity": 0.8939,
+            "titles": [
+              "Mecanismos de control y características de las cabeceras",
+              "Analisis de cabeceras y fiabilidad en redes"
+            ]
+          },
+          {
+            "first": 10,
+            "second": 11,
+            "similarity": 0.892,
+            "titles": [
+              "Glosario: Protocolos de transporte",
+              "Glosario: Protocolos de transporte"
+            ]
+          },
+          {
+            "first": 10,
+            "second": 14,
+            "similarity": 0.8865,
+            "titles": [
+              "Glosario: Protocolos de transporte",
+              "Evaluacion de caracteristicas de la capa de transporte"
+            ]
+          },
+          {
+            "first": 14,
+            "second": 15,
+            "similarity": 0.9104,
+            "titles": [
+              "Evaluacion de caracteristicas de la capa de transporte",
+              "Analisis de cabeceras y fiabilidad en redes"
+            ]
+          }
+        ],
+        "crossType": {
+          "pairs": 112,
+          "duplicatePairs": 6,
+          "duplicateRate": 0.0536,
+          "examples": [
+            {
+              "titles": [
+                "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                "Evaluacion de trafico de red y tamanos de cabecera"
+              ],
+              "types": [
+                "pregunta_detonante",
+                "caso_indagacion"
+              ],
+              "similarity": 0.927
+            },
+            {
+              "titles": [
+                "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ],
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ],
+              "similarity": 0.909
+            },
+            {
+              "titles": [
+                "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                "Glosario: Protocolos de transporte"
+              ],
+              "types": [
+                "explicacion",
+                "glosario"
+              ],
+              "similarity": 0.9164
+            },
+            {
+              "titles": [
+                "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                "Evaluacion de caracteristicas de la capa de transporte"
+              ],
+              "types": [
+                "explicacion",
+                "item_opcion_multiple"
+              ],
+              "similarity": 0.9238
+            },
+            {
+              "titles": [
+                "Mecanismos de control y características de las cabeceras",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ],
+              "types": [
+                "explicacion",
+                "item_opcion_multiple"
+              ],
+              "similarity": 0.8939
+            }
+          ]
+        },
+        "variants": {
+          "pairs": 8,
+          "duplicatePairs": 5,
+          "duplicateRate": 0.625,
+          "examples": [
+            {
+              "titles": [
+                "Explorando concepciones sobre la conexion y confiabilidad en transporte",
+                "Sondeo sobre la estructura de cabeceras y control en TCP y UDP"
+              ],
+              "types": [
+                "sondeo_diagnostico",
+                "sondeo_diagnostico"
+              ],
+              "similarity": 0.9319
+            },
+            {
+              "titles": [
+                "Guía de exploración: elección entre ambos",
+                "Guía de exploración: checksum"
+              ],
+              "types": [
+                "guia_exploracion",
+                "guia_exploracion"
+              ],
+              "similarity": 0.8991
+            },
+            {
+              "titles": [
+                "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                "Mecanismos de control y características de las cabeceras"
+              ],
+              "types": [
+                "explicacion",
+                "explicacion"
+              ],
+              "similarity": 0.8876
+            },
+            {
+              "titles": [
+                "Glosario: Protocolos de transporte",
+                "Glosario: Protocolos de transporte"
+              ],
+              "types": [
+                "glosario",
+                "glosario"
+              ],
+              "similarity": 0.892
+            },
+            {
+              "titles": [
+                "Evaluacion de caracteristicas de la capa de transporte",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ],
+              "types": [
+                "item_opcion_multiple",
+                "item_opcion_multiple"
+              ],
+              "similarity": 0.9104
+            }
+          ]
+        }
+      },
+      "sentences": {
+        "sentences": 67,
+        "threshold": 0.865,
+        "all": {
+          "nearDuplicateSentences": 25,
+          "rate": 0.3731,
+          "examples": [
+            {
+              "first": "Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+              "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+              "similarity": 0.8671,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "ACK: La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente.",
+              "similarity": 0.8748,
+              "types": [
+                "pregunta_detonante",
+                "glosario"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+              "similarity": 0.8676,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "La cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.",
+              "similarity": 0.9436,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "El tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+              "similarity": 0.8791,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            }
+          ]
+        },
+        "crossType": {
+          "nearDuplicateSentences": 13,
+          "rate": 0.194,
+          "examples": [
+            {
+              "first": "Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+              "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+              "similarity": 0.8671,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "ACK: La cabecera TCP, en cambio, ocupa como mínimo 20 bytes y puede llegar a 60 con opciones, pues incluye números de secuencia y de acuse, longitud de cabecera, indicadores (SYN, ACK, FIN, RST, PSH, URG), ventana, checksum y puntero urgente.",
+              "similarity": 0.8748,
+              "types": [
+                "pregunta_detonante",
+                "glosario"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+              "similarity": 0.8676,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "La cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.",
+              "similarity": 0.9436,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            },
+            {
+              "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+              "second": "El tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+              "similarity": 0.8791,
+              "types": [
+                "pregunta_detonante",
+                "item_opcion_multiple"
+              ]
+            }
+          ]
+        },
+        "variants": {
+          "nearDuplicateSentences": 12,
+          "rate": 0.1791,
+          "examples": [
+            {
+              "first": "Objetivo: explorar elección entre ambos y su relación con checksum.",
+              "second": "Objetivo: explorar checksum y su relación con pregunta clave.",
+              "similarity": 0.912,
+              "types": [
+                "guia_exploracion",
+                "guia_exploracion"
+              ]
+            },
+            {
+              "first": "Compara ambos fragmentos: ¿qué tienen en común elección entre ambos y checksum?",
+              "second": "Compara ambos fragmentos: ¿qué tienen en común checksum y pregunta clave?",
+              "similarity": 0.9277,
+              "types": [
+                "guia_exploracion",
+                "guia_exploracion"
+              ]
+            },
+            {
+              "first": "Escribe una pregunta que te gustaría investigar sobre el tema.",
+              "second": "Escribe una pregunta que te gustaría investigar sobre el tema.",
+              "similarity": 1.0,
+              "types": [
+                "guia_exploracion",
+                "guia_exploracion"
+              ]
+            },
+            {
+              "first": "Registro: anota tus observaciones y compártelas con tu grupo.",
+              "second": "Registro: anota tus observaciones y compártelas con tu grupo.",
+              "similarity": 1.0,
+              "types": [
+                "guia_exploracion",
+                "guia_exploracion"
+              ]
+            },
+            {
+              "first": "SYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+              "second": "SYN: En el primer paso, el cliente envía un segmento con el indicador SYN activado y un número de secuencia inicial aleatorio.",
+              "similarity": 1.0,
+              "types": [
+                "glosario",
+                "glosario"
+              ]
+            }
+          ]
+        }
+      },
+      "conceptReexplanation": {
+        "source": "evidence",
+        "concepts": 20,
+        "reexplained": 0,
+        "rate": 0.0,
+        "items": [],
+        "table": [
+          {
+            "concept": "control de flujo",
+            "mentioned": 4,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transmission control protocol",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "user datagram protocol",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de red",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "modelo osi",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transmisión de audio",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de transporte",
+            "mentioned": 5,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transporte fiable",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de transporte del modelo",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "protocolo de control de transmisión",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "comunicación confiable",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "dirección ip",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "entrega best-effort",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "control de congestión",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "cuatro campos",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "puerto de destino",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "puerto de origen",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "suma de verificación",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "DNS",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "IP",
+            "mentioned": 2,
+            "developed": 1,
+            "defined": 1
+          }
+        ]
+      },
+      "conceptReexplanationEvidence": {
+        "source": "evidence",
+        "concepts": 20,
+        "reexplained": 0,
+        "rate": 0.0,
+        "items": [],
+        "table": [
+          {
+            "concept": "control de flujo",
+            "mentioned": 4,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transmission control protocol",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "user datagram protocol",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de red",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "modelo osi",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transmisión de audio",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de transporte",
+            "mentioned": 5,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "transporte fiable",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "capa de transporte del modelo",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "protocolo de control de transmisión",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "comunicación confiable",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "dirección ip",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "entrega best-effort",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "control de congestión",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "cuatro campos",
+            "mentioned": 2,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "puerto de destino",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "puerto de origen",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "suma de verificación",
+            "mentioned": 1,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "DNS",
+            "mentioned": 0,
+            "developed": 0,
+            "defined": 0
+          },
+          {
+            "concept": "IP",
+            "mentioned": 2,
+            "developed": 1,
+            "defined": 1
+          }
+        ]
+      },
+      "aiOnly": {
+        "resources": 12,
+        "metrics": {
+          "resources": 12,
+          "pairs": 66,
+          "duplicatePairs": 7,
+          "duplicateRate": 0.1061,
+          "meanMaxSimilarity": 0.9085,
+          "duplicates": [
+            {
+              "first": 1,
+              "second": 5,
+              "similarity": 0.927,
+              "titles": [
+                "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                "Evaluacion de trafico de red y tamanos de cabecera"
+              ]
+            },
+            {
+              "first": 1,
+              "second": 11,
+              "similarity": 0.909,
+              "titles": [
+                "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ]
+            },
+            {
+              "first": 2,
+              "second": 3,
+              "similarity": 0.9319,
+              "titles": [
+                "Explorando concepciones sobre la conexion y confiabilidad en transporte",
+                "Sondeo sobre la estructura de cabeceras y control en TCP y UDP"
+              ]
+            },
+            {
+              "first": 6,
+              "second": 7,
+              "similarity": 0.8876,
+              "titles": [
+                "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                "Mecanismos de control y características de las cabeceras"
+              ]
+            },
+            {
+              "first": 6,
+              "second": 10,
+              "similarity": 0.9238,
+              "titles": [
+                "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                "Evaluacion de caracteristicas de la capa de transporte"
+              ]
+            },
+            {
+              "first": 7,
+              "second": 11,
+              "similarity": 0.8939,
+              "titles": [
+                "Mecanismos de control y características de las cabeceras",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ]
+            },
+            {
+              "first": 10,
+              "second": 11,
+              "similarity": 0.9104,
+              "titles": [
+                "Evaluacion de caracteristicas de la capa de transporte",
+                "Analisis de cabeceras y fiabilidad en redes"
+              ]
+            }
+          ],
+          "crossType": {
+            "pairs": 60,
+            "duplicatePairs": 4,
+            "duplicateRate": 0.0667,
+            "examples": [
+              {
+                "titles": [
+                  "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                  "Evaluacion de trafico de red y tamanos de cabecera"
+                ],
+                "types": [
+                  "pregunta_detonante",
+                  "caso_indagacion"
+                ],
+                "similarity": 0.927
+              },
+              {
+                "titles": [
+                  "Impacto del tamanios de la cabecera en el rendimiento de la red",
+                  "Analisis de cabeceras y fiabilidad en redes"
+                ],
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ],
+                "similarity": 0.909
+              },
+              {
+                "titles": [
+                  "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                  "Evaluacion de caracteristicas de la capa de transporte"
+                ],
+                "types": [
+                  "explicacion",
+                  "item_opcion_multiple"
+                ],
+                "similarity": 0.9238
+              },
+              {
+                "titles": [
+                  "Mecanismos de control y características de las cabeceras",
+                  "Analisis de cabeceras y fiabilidad en redes"
+                ],
+                "types": [
+                  "explicacion",
+                  "item_opcion_multiple"
+                ],
+                "similarity": 0.8939
+              }
+            ]
+          },
+          "variants": {
+            "pairs": 6,
+            "duplicatePairs": 3,
+            "duplicateRate": 0.5,
+            "examples": [
+              {
+                "titles": [
+                  "Explorando concepciones sobre la conexion y confiabilidad en transporte",
+                  "Sondeo sobre la estructura de cabeceras y control en TCP y UDP"
+                ],
+                "types": [
+                  "sondeo_diagnostico",
+                  "sondeo_diagnostico"
+                ],
+                "similarity": 0.9319
+              },
+              {
+                "titles": [
+                  "Diferencias funcionales entre TCP y UDP en la capa de transporte",
+                  "Mecanismos de control y características de las cabeceras"
+                ],
+                "types": [
+                  "explicacion",
+                  "explicacion"
+                ],
+                "similarity": 0.8876
+              },
+              {
+                "titles": [
+                  "Evaluacion de caracteristicas de la capa de transporte",
+                  "Analisis de cabeceras y fiabilidad en redes"
+                ],
+                "types": [
+                  "item_opcion_multiple",
+                  "item_opcion_multiple"
+                ],
+                "similarity": 0.9104
+              }
+            ]
+          }
+        },
+        "sentences": {
+          "sentences": 37,
+          "threshold": 0.865,
+          "all": {
+            "nearDuplicateSentences": 10,
+            "rate": 0.2703,
+            "examples": [
+              {
+                "first": "Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+                "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+                "similarity": 0.8671,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+                "similarity": 0.8676,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "La cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.",
+                "similarity": 0.9436,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "El tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+                "similarity": 0.8791,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Los dos protocolos principales que operan en esta capa son TCP, que es orientado a conexión y fiable, y UDP, que opera sin conexión y de forma ligera [F5].",
+                "second": "Seleccione la alternativa que describe correctamente la funcionalidad y operacion de los protocolos TCP y UDP en la capa de transporte.",
+                "similarity": 0.8707,
+                "types": [
+                  "explicacion",
+                  "item_opcion_multiple"
+                ]
+              }
+            ]
+          },
+          "crossType": {
+            "nearDuplicateSentences": 8,
+            "rate": 0.2162,
+            "examples": [
+              {
+                "first": "Sabiendo que los protocolos de transmision de audio y video en tiempo real tienen estrictos requisitos de retardo donde no es posible realizar retransmisiones, y que UDP ofrece una entrega best-effort sin establecer conexion previa mientras que TCP garantiza un transporte fiable orientado a conexion mediante un saludo de tres vias, ¿por que se prefiere UDP en lugar de TCP para este escenario a pesar de no garantizar la entrega de todos los paquetes?",
+                "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+                "similarity": 0.8671,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "TCP proporciona conexion orientada a la fiabilidad mediante saludo de tres vias, acuses de recibo y retransmision, mientras que UDP opera sin conexion bajo un esquema best-effort de 8 bytes de cabecera.",
+                "similarity": 0.8676,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "La cabecera TCP mide de 20 a 60 bytes al incluir control y numeros de secuencia, en tanto la cabecera UDP ocupa un tamaño fijo de 8 bytes.",
+                "similarity": 0.9436,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Al revisar las especificaciones tecnicas, se advierte que la cabecera UDP ocupa un total de 8 bytes con solo cuatro campos, mientras que la cabecera TCP ocupa como minimo 20 bytes y puede llegar hasta los 60 bytes debido a la inclusion de numeros de secuencia, acuses e indicadores.",
+                "second": "El tamano de la cabecera TCP es siempre fijo de 8 bytes independientemente de las opciones utilizadas.",
+                "similarity": 0.8791,
+                "types": [
+                  "pregunta_detonante",
+                  "item_opcion_multiple"
+                ]
+              },
+              {
+                "first": "Los dos protocolos principales que operan en esta capa son TCP, que es orientado a conexión y fiable, y UDP, que opera sin conexión y de forma ligera [F5].",
+                "second": "Seleccione la alternativa que describe correctamente la funcionalidad y operacion de los protocolos TCP y UDP en la capa de transporte.",
+                "similarity": 0.8707,
+                "types": [
+                  "explicacion",
+                  "item_opcion_multiple"
+                ]
+              }
+            ]
+          },
+          "variants": {
+            "nearDuplicateSentences": 2,
+            "rate": 0.0541,
+            "examples": [
+              {
+                "first": "Analiza los requerimientos y selecciona la alternativa que describa correctamente el comportamiento del protocolo adecuado bajo estos criterios de diseño.",
+                "second": "Selecciona la opción que explica el funcionamiento del protocolo empleado en este escenario.",
+                "similarity": 0.867,
+                "types": [
+                  "ejercicio_aplicacion",
+                  "ejercicio_aplicacion"
+                ]
+              }
+            ]
+          }
+        },
+        "conceptReexplanation": {
+          "source": "evidence",
+          "concepts": 20,
+          "reexplained": 0,
+          "rate": 0.0,
+          "items": [],
+          "table": [
+            {
+              "concept": "control de flujo",
+              "mentioned": 3,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transmission control protocol",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "user datagram protocol",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de red",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "modelo osi",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transmisión de audio",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de transporte",
+              "mentioned": 3,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transporte fiable",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de transporte del modelo",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "protocolo de control de transmisión",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "comunicación confiable",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "dirección ip",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "entrega best-effort",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "control de congestión",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "cuatro campos",
+              "mentioned": 2,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "puerto de destino",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "puerto de origen",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "suma de verificación",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "DNS",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "IP",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            }
+          ]
+        },
+        "conceptReexplanationEvidence": {
+          "source": "evidence",
+          "concepts": 20,
+          "reexplained": 0,
+          "rate": 0.0,
+          "items": [],
+          "table": [
+            {
+              "concept": "control de flujo",
+              "mentioned": 3,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transmission control protocol",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "user datagram protocol",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de red",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "modelo osi",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transmisión de audio",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de transporte",
+              "mentioned": 3,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "transporte fiable",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "capa de transporte del modelo",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "protocolo de control de transmisión",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "comunicación confiable",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "dirección ip",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "entrega best-effort",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "control de congestión",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "cuatro campos",
+              "mentioned": 2,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "puerto de destino",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "puerto de origen",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "suma de verificación",
+              "mentioned": 1,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "DNS",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            },
+            {
+              "concept": "IP",
+              "mentioned": 0,
+              "developed": 0,
+              "defined": 0
+            }
+          ]
+        }
+      },
+      "faithfulness": null
+    }
+  ]
+}
