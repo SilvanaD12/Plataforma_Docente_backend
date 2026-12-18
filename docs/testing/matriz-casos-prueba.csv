@@ -1,65 +1,65 @@
 Caso de Prueba #,Casos de Uso,Area/Módulo,Estado,Severidad,Comentarios
-CP-QA1212-01,,Cuentas y cursos,PASE,,
-CP-QA1212-02,,Cuentas y cursos,PASE,,
-CP-QA1212-03,,Material y evidencia,PASE,,
-CP-GEN-01,Pedido de un recurso individual,Generación,PASE,,202 Accepted; el pedido llega a succeeded con el recurso guardado y sus fragmentos citados. Automatizada: test_an_individual_request_is_created_and_finishes
-CP-GEN-02,Secuencia 5E con un agente por etapa,Generación,PASE,,"Cada paso lo redacta el agente de su etapa, en el orden 5E. Automatizada: test_a_sequence_request_is_drafted_by_one_agent_per_stage"
-CP-GEN-03,Reenvío con la misma clave de idempotencia,Generación,PASE,,El reenvío devuelve el mismo pedido (200); otro contenido responde 409 IDEMPOTENCY_KEY_REUSED
-CP-GEN-04,Pedido sin clave o sin sesión,Generación,PASE,,"400 IDEMPOTENCY_KEY_REQUIRED, 422 INVALID_PARAMETERS y 401"
-CP-GEN-05,Unidad sin material procesado,Generación,PASE,,400 NO_PROCESSED_MATERIAL y no se crea ningún pedido
-CP-GEN-06,Tipo que no corresponde a la modalidad,Generación,PASE,,422 RESOURCE_TYPE_NOT_IN_MODALITY y la lista de pedidos queda vacía
-CP-GEN-07,Tercer pedido activo,Generación,PASE,,429 TOO_MANY_ACTIVE_REQUESTS con cabecera Retry-After
-CP-GEN-08,Pedido de otro docente,Generación,PASE,,"404 GENERATION_REQUEST_NOT_FOUND y 404 UNIT_NOT_FOUND, iguales a los de un id inexistente"
-CP-GEN-09,Actividad kinestésica,Generación,PASE,,"Actividad de Explorar con 3 o más pasos citando fragmentos, materiales, espacio y 5 a 90 minutos"
-CP-GEN-10,Regenerar desde Revisión,Generación,PASE,,"El anterior queda descartado y el nuevo pendiente, con referencia al anterior; repetir no crea otro"
-CP-GEN-11,Pedido escrito en el chat,Generación,PASE,,Devuelve los tipos interpretados sin crear ningún pedido
-CP-QA05-06,,Generación,PASE,,
-CP-QA1212-04,,Generación,,,Completar: uno de los 14 casos de Generación quedó OBSERVADO
-CP-QA1212-05,,Generación,,,Completar: uno de los 14 casos de Generación quedó OBSERVADO
-CP-PLAN-01,Crear un plan,Plan de generación,PASE,,"201, plan en borrador, versión 1; la misma clave devuelve el mismo plan"
-CP-PLAN-02,Tema que el material no cubre (QA-05),Plan de generación,PASE,,"422 INSUFFICIENT_EVIDENCE, el mensaje nombra los términos faltantes y no se crea el plan"
-CP-PLAN-03,Entradas inválidas,Plan de generación,PASE,,422 INVALID_PARAMETERS o RESOURCE_TYPE_NOT_IN_MODALITY y ningún plan (4 de 4)
-CP-PLAN-04,Editar y aprobar,Plan de generación,PASE,,Versión vieja: 409 PLAN_VERSION_CONFLICT; plan inválido: 422 PLAN_INVALID; corregido: 200 approved
-CP-PLAN-05,Generar desde el plan aprobado,Plan de generación,PASE,,"202; un paso por ítem, solo fragmentos del plan, y el plan queda used"
-CP-PLAN-06,Plan no aprobado o desactualizado,Plan de generación,PASE,,"422 PLAN_NOT_APPROVED, 409 PLAN_VERSION_CONFLICT y 404 PLAN_NOT_FOUND"
-CP-PLAN-07,Material cambiado después de aprobar,Plan de generación,PASE,,409 PLAN_EVIDENCE_STALE con el documento afectado; el plan sigue aprobado
-CP-PLAN-08,Plan ya usado,Plan de generación,PASE,,409 PLAN_ALREADY_USED
-CP-PLAN-09,Plan de otro docente,Plan de generación,PASE,,"404 PLAN_NOT_FOUND, igual que un plan inexistente"
-CP-REV-01,,Revisión y exportación,PASE,,
-CP-REV-02,,Revisión y exportación,PASE,,
-CP-REV-03,,Revisión y exportación,PASE,,
-CP-REV-04,,Revisión y exportación,PASE,,
-CP-REV-05,,Revisión y exportación,PASE,,
-CP-REV-06,,Revisión y exportación,PASE,,
-CP-REV-07,,Revisión y exportación,PASE,,
-CP-REV-08,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
-CP-REV-09,,Revisión y exportación,PASE,,
-CP-REV-10,,Revisión y exportación,PASE,,
-CP-REV-11,,Revisión y exportación,PASE,,
-CP-REV-12,,Revisión y exportación,PASE,,
-CP-REV-13,,Revisión y exportación,PASE,,
-CP-REV-14,,Revisión y exportación,PASE,,
-CP-REV-15,,Revisión y exportación,PASE,,
-CP-REV-16,,Revisión y exportación,PASE,,
-CP-REV-17,,Revisión y exportación,PASE,,
-CP-REV-18,,Revisión y exportación,PASE,,
-CP-REV-19,,Revisión y exportación,PASE,,
-CP-REV-20,,Revisión y exportación,PASE,,
-CP-REV-21,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
-CP-REV-22,,Revisión y exportación,PASE,,
-CP-REV-23,,Revisión y exportación,PASE,,
-CP-REV-24,,Revisión y exportación,OBSERVADO,,Observado. Completar descripción y severidad
-CP-REV-E2E,,Revisión y exportación,,,Completar: el 4.º observado de esta área está entre CP-REV-E2E y CP-QA1212-06 a 08
-CP-QA1212-06,,Revisión y exportación,,,Completar
-CP-QA1212-07,,Revisión y exportación,,,Completar
-CP-QA1212-08,,Revisión y exportación,,,Completar
-CP-QA03-01,Importación en Moodle 5.3.1,Interoperabilidad con LMS,PASE,,7 preguntas multiformato importadas sin errores
-CP-HU008-01,Importación de paquete SCORM 1.2,Interoperabilidad con LMS,PASE,,Paquete de 5 recursos importado y navegable en Chamilo
-CP-QA08-01,Protección del inicio de sesión,Seguridad,PASE,,"429 al 6.º intento fallido en 15 min, con Retry-After"
-CP-QA04-01,,Seguridad,PASE,,
-CP-QA02-01,Diagnóstico de dependencias,"Disponibilidad, despliegue y mantenibilidad",PASE,,"GET /health/dependencies con Neon, Gemini y Wikipedia en up"
-CP-QA12-01,Dominio propio y HTTPS,"Disponibilidad, despliegue y mantenibilidad",PASE,,Migración a .tech validada; redirección 308 del alias de Vercel
-CP-QA04-02,Validación funcional integral en producción,"Disponibilidad, despliegue y mantenibilidad",PASE,,"8 pasos completados, Moodle XML validado (12/12/2026)"
-CP-QA18-01,,Estrés y disponibilidad,PASE,,
-CP-QA18-02,,Estrés y disponibilidad,PASE,,
-CP-QA18-03,,Estrés y disponibilidad,,,Completar: el observado de esta área
+CP-QA1212-01,Acceso con sesión iniciada en producción (plataformadocente.tech),Cuentas y cursos,PASE,—,Pasa.
+CP-QA1212-02,Crear un curso y una unidad con su resultado de aprendizaje,Cuentas y cursos,PASE,—,Pasa.
+CP-QA1212-03,"Cargar y procesar material (TXT de una página, dos fragmentos)",Material y evidencia,PASE,—,Pasa.
+CP-GEN-01,Pedido de un recurso individual,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-02,Secuencia 5E con un agente por etapa,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-03,Reenvío con la misma clave,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-04,Pedido sin clave o sin sesión,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-05,Unidad sin material procesado,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-06,Tipo que no corresponde a la modalidad,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-07,Tercer pedido activo,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-08,Pedido de otro docente,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-09,Actividad kinestésica,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-10,Regenerar desde Revisión,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-GEN-11,Pedido escrito en el chat,Generación,PASE,—,Pasa (pruebas automáticas).
+CP-QA05-06,Rechazo del documento distractor (C-06) y latencia del pedido de generación,Generación,PASE,—,Pasa: el distractor se rechaza con INSUFFICIENT_EVIDENCE; p95 del pedido de 68 a 96 ms.
+CP-QA1212-04,Planificar recursos con instrucciones extensas,Generación,OBSERVADO,2,"Planificación con respaldo: el primer plan se rechazó porque la comprobación de cobertura léxica tomó palabras de unas instrucciones extensas como términos del tema; con «TCP y UDP» se creó el plan (QA-04, 12/12/2026)."
+CP-QA1212-05,Aprobar el plan y generar los recursos,Generación,PASE,—,Pasa.
+CP-PLAN-01,Crear un plan,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-02,Tema que el material no cubre (QA-05),Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-03,Entradas inválidas,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-04,Editar y aprobar,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-05,Generar desde el plan aprobado,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-06,Plan no aprobado o desactualizado,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-07,Material cambiado después de aprobar,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-08,Plan ya usado,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-PLAN-09,Plan de otro docente,Plan de generación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-01,El sistema verifica la nueva versión contra la copia histórica con el umbral guardado y muestra el resultado.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-02,"Con formato u orden, la huella y la verificación se conservan.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-03,Se muestra el estado (insuficiente o pendiente) con su motivo y la aprobación queda bloqueada.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-04,El distractor editado se evalúa y aparece un aviso si la evidencia lo hace defendible.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-05,El resultado de la versión anterior no habilita la aprobación; el sistema verifica la versión actual.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-06,"La evidencia histórica sigue vinculada y la verificación se conserva, porque el contenido y las fuentes vinculadas no cambiaron.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-07,"Cada archivo incluye solo los recursos aprobados, con verificación vigente y compatibles con el formato.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-08,"Al cambiar prompt o guion, el archivo deja de usarse y la aprobación se bloquea hasta pulsar Generar de nuevo.",Revisión y exportación,OBSERVADO,2,Las pruebas automáticas pasan; la parte manual no se ejecutó porque la generación de imágenes de Gemini responde 429 en el plan gratuito (limitación declarada).
+CP-REV-09,"El historial sigue mostrando la fecha, el formato, el nombre del archivo, el curso y la unidad (el curso aparece como eliminado).",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-10,"Sin edición, conserva su estado y sigue exportable.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-11,El recurso aparece en «Pendientes de revisión» con su motivo; no se puede aprobar ni exportar mientras siga así.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-12,El recurso nuevo queda para revisión con su huella y su verificación.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-13,El recurso anterior queda igual y se muestra el motivo del rechazo.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-14,"La pestaña B recibe un conflicto de versión: no se modifica la versión vigente ni su verificación, lo escrito se conserva y se pide recargar el recurs",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-15,"Con solo formato (bodyHtml), la huella y la verificación no cambian.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-16,"Se muestran las páginas del paquete en marcos aislados (sandbox=""allow-scripts"", sin allow-same-origin) y la lista de excluidos con su motivo.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-17,"Aparece el aviso de posibles duplicados con los pares que superan el umbral (0,70 por defecto, REVIEW_DUPLICATE_THRESHOLD) y la tasa de duplicidad.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-18,Se informa que la evidencia del plan cambió (409 PLAN_EVIDENCE_STALE) con la lista de documentos y fragmentos faltantes.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-19,El aviso muestra por separado los duplicados internos y los que coinciden con otra unidad del curso.,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-20,La barra resume Pendientes (n) · Aprobados (n) · Descartados (n); solo «Pendientes de revisión» abre por defecto; las tarjetas se ordenan por etapa 5E,Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-21,Cada paso queda disponible para el siguiente; el Moodle XML descargado es válido; la descarga sigue en el historial después de borrar el curso.,Revisión y exportación,PASE,—,"Pasa: Playwright con backend real, 1 de 1 (17/12/2026, PR #53 del frontend)."
+CP-REV-22,"El archivo pasa el validador; Moodle importa las preguntas sin errores, con 100 % en la correcta, 0 % en las erróneas, retroalimentación y categoría p",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-23,"Los elementos aparecen en el orden Enganchar → Explorar → Explicar → Elaborar → Evaluar, aunque se hayan aprobado en otro orden.",Revisión y exportación,PASE,—,Pasa (pruebas automáticas).
+CP-REV-24,"La lección se crea con los 5 elementos en orden, con estilos, y la API SCORM registra el avance.",Revisión y exportación,PASE,—,"Importación y navegación comprobadas el 13/11/2026; evaluación por niveles respondida el 18/12/2026 con el paquete SCORM de la v1.0.2: «Passed», 67/100 (captura 07b, PR #126 del backend)."
+CP-REV-E2E,Revisión y exportación con backend real (Playwright),Revisión y exportación,PASE,—,"Pasa: 3 de 3 con backend real (16/12/2026, PR #49 del frontend). La corrida del 09/12/2026 había dado 0 de 2 por expectativas de interfaz desactualizadas."
+CP-QA1212-06,Revisar y aprobar dos preguntas de opción múltiple,Revisión y exportación,PASE,—,Pasa. Aviso de similitud del 90 % revisado: una pregunta evalúa TCP y la otra UDP.
+CP-QA1212-07,Exportar a Moodle XML y validar el archivo,Revisión y exportación,PASE,—,Pasa. Las marcas internas de cita en la retroalimentación se corrigieron en la v1.0.2 (PR #124 del backend).
+CP-QA1212-08,Registrar la descarga en el historial,Revisión y exportación,PASE,—,Pasa.
+CP-QA03-01,Importación del Moodle XML en el banco de preguntas de Moodle 5.3.1,Interoperabilidad con LMS,PASE,—,Pasa.
+CP-HU008-01,Importación del paquete SCORM 1.2 en Chamilo,Interoperabilidad con LMS,PASE,—,Pasa.
+CP-QA08-01,Bloqueo tras cinco intentos fallidos de inicio de sesión,Seguridad,PASE,—,Pasa.
+CP-QA04-01,Respuesta 429 del inicio de sesión en producción,Seguridad,PASE,—,Pasa.
+CP-QA02-01,Diagnóstico de dependencias (GET /health/dependencies),"Disponibilidad, despliegue y mantenibilidad",PASE,—,Pasa.
+CP-QA12-01,Dominio propio con HTTPS y CORS (plataformadocente.tech),"Disponibilidad, despliegue y mantenibilidad",PASE,—,Pasa.
+CP-QA04-02,"Despliegue en producción: Neon, migraciones y /health","Disponibilidad, despliegue y mantenibilidad",PASE,—,Pasa.
+CP-QA18-01,Punto de quiebre con JMeter,Estrés y disponibilidad,PASE,—,"Pasa: saturación en 400 hilos, sin errores 5xx."
+CP-QA18-02,Recuperación ante fallas inducidas (MTTR),Estrés y disponibilidad,PASE,—,"Pasa: MTTR de 9,42 s con fallas inducidas."
+CP-QA18-03,Escalamiento horizontal con Docker Compose,Estrés y disponibilidad,OBSERVADO,1,"Solo el paso 3 es evidencia válida; los escalones de 1 réplica con 25, 100 y 200 usuarios quedaron invalidados por huecos de muestreo."
