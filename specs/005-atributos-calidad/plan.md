@@ -141,7 +141,8 @@ unset LLM_API_KEY
 .venv/bin/python -m uvicorn platform5e.main:create_application --factory --app-dir src --host 127.0.0.1 --port 8000
 
 # 3. Medición (terminal 2, también desde backend/)
-export EVAL_EMAIL=carga.qa06@correo.pe EVAL_PASSWORD=clave-segura-9
+export EVAL_EMAIL=carga.qa06@correo.pe
+read -rs EVAL_PASSWORD && export EVAL_PASSWORD   # la contraseña no queda en el historial
 .venv/bin/python scripts/measure_generation_load.py --api http://127.0.0.1:8000 --teachers 5
 
 # 4. Al terminar

@@ -29,6 +29,11 @@ from dataclasses import dataclass
 from platform5e.application.ports.outbound.unit_exporter_port import ExportedFile, UnitExporterPort
 from platform5e.domain.generation.gamification import BADGES, PASSING_PERCENT, Level, by_level
 from platform5e.domain.generation.resource_formats import AUDIO, IMAGE, INTERACTIVE, VISUAL, resource_format
+from platform5e.infrastructure.exporters.citation_markers import (
+    strip_citation_markers,
+    strip_citation_markers_deep,
+    strip_citation_markers_paragraphs,
+)
 from platform5e.infrastructure.exporters.visual_renderer import SvgVisualRenderer, can_render
 from platform5e.infrastructure.html_sanitizer import clean_html
 
@@ -58,11 +63,12 @@ def _paragraphs(text: str) -> str:
 
 def body_html(resource: Mapping) -> str:
     """El texto con formato del editor (limpio) o, si no se editó, los párrafos del texto generado."""
-    formatted = clean_html(resource.get("bodyHtml"))
-    return formatted or _paragraphs(resource.get("body", ""))
+    formatted = clean_html(strip_citation_markers(resource.get("bodyHtml")) or None)
+    return formatted or _paragraphs(strip_citation_markers_paragraphs(resource.get("body", "")))
 
 
 def _json_for_script(value: object) -> str:
+    value = strip_citation_markers_deep(value)  # los marcadores de cita no llegan al estudiante
     return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
 
 
@@ -174,7 +180,7 @@ def _sources(resource: Mapping) -> str:
 def _question(options: list[Mapping]) -> str:
     choices = "".join(
         f'<label class="choice"><input type="radio" name="answer" value="{i}" '
-        f'data-correct="{"true" if o.get("isCorrect") else "false"}" data-feedback="{_esc(o.get("feedback"))}"> '
+        f'data-correct="{"true" if o.get("isCorrect") else "false"}" data-feedback="{_esc(strip_citation_markers(o.get("feedback")))}"> '
         f"<span>{LETTERS[i]}) {_esc(o.get('text'))}</span></label>"
         for i, o in enumerate(options)
     )
@@ -233,7 +239,7 @@ def _quiz_item(resource: Mapping, number: int, level: Level, locked: bool) -> st
     off = " disabled" if locked else ""
     choices = "".join(
         f'<label class="choice"><input type="radio" name="q{number}" value="{i}"{off} '
-        f'data-correct="{"true" if o.get("isCorrect") else "false"}" data-feedback="{_esc(o.get("feedback"))}"> '
+        f'data-correct="{"true" if o.get("isCorrect") else "false"}" data-feedback="{_esc(strip_citation_markers(o.get("feedback")))}"> '
         f"<span>{LETTERS[i]}) {_esc(o.get('text'))}</span></label>"
         for i, o in enumerate(_exported_options(resource))
     )

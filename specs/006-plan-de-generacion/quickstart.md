@@ -41,7 +41,8 @@ Con 20 planes seguidos de la secuencia de V1, medir el tiempo de `POST /generati
 Script (T020), con el backend local en marcha (`LLM_PROVIDER=rules`), desde `backend/`:
 
 ```bash
-export EVAL_EMAIL=latencia.plan@correo.pe EVAL_PASSWORD=clave-segura-9
+export EVAL_EMAIL=latencia.plan@correo.pe
+read -rs EVAL_PASSWORD && export EVAL_PASSWORD   # la contraseña no queda en el historial
 .venv/bin/python scripts/measure_plan_latency.py --api http://127.0.0.1:8000   # --plans 20 por defecto
 ```
 
