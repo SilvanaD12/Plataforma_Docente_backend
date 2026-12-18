@@ -1,0 +1,96 @@
+{
+  "baseline": "v6-gemini-baseline-gen.json",
+  "plan": "v6-gemini-plan-gen.json",
+  "recomputed": false,
+  "similarity": {
+    "baseline": "lexical (provisional: Jaccard de most_similar, sin REV-P3)",
+    "plan": "lexical (provisional: Jaccard de most_similar, sin REV-P3)"
+  },
+  "metric": "runs[].sentences.crossType: nearDuplicateSentences / sentences",
+  "all": {
+    "baselineRates": [
+      0.1562,
+      0.1176,
+      0.0519,
+      0.1231,
+      0.0299,
+      0.0357,
+      0.0,
+      0.0,
+      0.0484,
+      0.1194
+    ],
+    "planRates": [
+      0.0294,
+      0.0408,
+      0.0,
+      0.0597,
+      0.06,
+      0.0,
+      0.0444,
+      0.0755
+    ],
+    "medianBaseline": 0.0502,
+    "medianPlan": 0.0426,
+    "meanBaseline": 0.0682,
+    "meanPlan": 0.0387,
+    "skippedBaseline": [],
+    "skippedPlan": [],
+    "test": {
+      "nBaseline": 10,
+      "nPlan": 8,
+      "U": 50.0,
+      "ties": true,
+      "rankBiserial": 0.25,
+      "rZ": 0.2105,
+      "pOneSided": 0.1981,
+      "pTwoSided": 0.3962,
+      "method": "scipy asymptotic (corrección por empates y continuidad)",
+      "pOneSidedExact": 0.1972,
+      "pTwoSidedExact": 0.3925
+    }
+  },
+  "aiOnly": {
+    "baselineRates": [
+      0.05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0357,
+      0.0,
+      0.0,
+      0.0357,
+      0.0
+    ],
+    "planRates": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "medianBaseline": 0.0,
+    "medianPlan": 0.0,
+    "meanBaseline": 0.0121,
+    "meanPlan": 0.0,
+    "skippedBaseline": [],
+    "skippedPlan": [],
+    "test": {
+      "nBaseline": 10,
+      "nPlan": 8,
+      "U": 52.0,
+      "ties": true,
+      "rankBiserial": 0.3,
+      "rZ": 0.3873,
+      "pOneSided": 0.0577,
+      "pTwoSided": 0.1153,
+      "method": "scipy asymptotic (corrección por empates y continuidad)",
+      "pOneSidedExact": 0.1471,
+      "pTwoSidedExact": 0.2157
+    }
+  }
+}
