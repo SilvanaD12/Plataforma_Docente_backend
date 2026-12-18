@@ -1,0 +1,481 @@
+{
+  "metadata": {
+    "date": "2026-12-18",
+    "embedding_model": "gemini-embedding-001",
+    "fusion_inputs": [
+      "bm25",
+      "densa"
+    ],
+    "alpha": 0.5,
+    "rrf_k": 60,
+    "num_chunks": 127,
+    "num_cases_scored": 5,
+    "cases_file": "evaluation\\cases_t067.json",
+    "corpus_dir": "evaluation\\corpus_t067"
+  },
+  "summary": {
+    "bm25": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_precision_at_k": 0.475,
+      "c06_no_evidence_pass": 1
+    },
+    "densa": {
+      "recall_at_k": 1.0,
+      "mrr": 0.9,
+      "doc_precision_at_k": 0.625,
+      "c06_no_evidence_pass": 1
+    },
+    "rrf": {
+      "recall_at_k": 1.0,
+      "mrr": 0.8667,
+      "doc_precision_at_k": 0.5,
+      "c06_no_evidence_pass": 1
+    },
+    "convex": {
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "doc_precision_at_k": 0.575,
+      "c06_no_evidence_pass": 1
+    },
+    "lexica_tfidf": {
+      "recall_at_k": 1.0,
+      "mrr": 0.85,
+      "doc_precision_at_k": 0.475,
+      "c06_no_evidence_pass": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "C-01",
+      "sourceDocument": "Modelo OSI.txt",
+      "topK": 8,
+      "results": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.875,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "protocolos_tcp_udp.pdf"
+          ]
+        },
+        "densa": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 1.0,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 1.0,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "convex": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 1.0,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "lexica_tfidf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.875,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-02",
+      "sourceDocument": "Protocolo de datagramas de usuario.txt",
+      "topK": 8,
+      "results": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt",
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        },
+        "densa": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.625,
+          "top_docs": [
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf"
+          ]
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "mrr": 0.3333,
+          "doc_precision_at_k": 0.375,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf"
+          ]
+        },
+        "convex": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.5,
+          "top_docs": [
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "Modelo OSI.txt",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        },
+        "lexica_tfidf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.375,
+          "top_docs": [
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt",
+            "protocolos_tcp_udp.pdf",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "bases_datos_relacionales.txt",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-03",
+      "sourceDocument": "protocolos_tcp_udp.pdf",
+      "topK": 8,
+      "results": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.5,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf"
+          ]
+        },
+        "densa": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "convex": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "protocolos_tcp_udp.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "lexica_tfidf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "protocolos_tcp_udp.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "protocolos_tcp_udp.pdf",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-04",
+      "sourceDocument": "direccionamiento_ip_enrutamiento.pptx",
+      "topK": 8,
+      "results": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.125,
+          "top_docs": [
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "densa": {
+          "recall_at_k": 1.0,
+          "mrr": 0.5,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "direccionamiento_ip_enrutamiento.pptx",
+            "protocolos_tcp_udp.pdf",
+            "Modelo OSI.txt"
+          ]
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.125,
+          "top_docs": [
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt"
+          ]
+        },
+        "convex": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.25,
+          "top_docs": [
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt"
+          ]
+        },
+        "lexica_tfidf": {
+          "recall_at_k": 1.0,
+          "mrr": 0.25,
+          "doc_precision_at_k": 0.125,
+          "top_docs": [
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "Modelo OSI.txt",
+            "direccionamiento_ip_enrutamiento.pptx",
+            "Modelo OSI.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Protocolo de datagramas de usuario.txt",
+            "Modelo OSI.txt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-05",
+      "sourceDocument": "guia_laboratorio_wireshark.docx.pdf",
+      "topK": 8,
+      "results": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.625,
+          "top_docs": [
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Modelo OSI.txt"
+          ]
+        },
+        "densa": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 1.0,
+          "top_docs": [
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf"
+          ]
+        },
+        "rrf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.75,
+          "top_docs": [
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        },
+        "convex": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.875,
+          "top_docs": [
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt"
+          ]
+        },
+        "lexica_tfidf": {
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "doc_precision_at_k": 0.75,
+          "top_docs": [
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "Protocolo de datagramas de usuario.txt",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "guia_laboratorio_wireshark.docx.pdf",
+            "protocolos_tcp_udp.pdf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "C-06",
+      "expect": "no_evidence",
+      "results": {
+        "bm25": {
+          "no_evidence_pass": 1
+        },
+        "densa": {
+          "no_evidence_pass": 1
+        },
+        "rrf": {
+          "no_evidence_pass": 1
+        },
+        "convex": {
+          "no_evidence_pass": 1
+        },
+        "lexica_tfidf": {
+          "no_evidence_pass": 1
+        }
+      }
+    }
+  ]
+}
