@@ -598,3 +598,33 @@ def test_embeddings_are_requested_in_batches_and_once_per_text(measure):
     assert len(scores) == 7 and embedder.batches == [3, 3, 1]  # 7 textos distintos en 3 llamadas
     similarity(texts[:3])
     assert embedder.batches == [3, 3, 1]  # ya estaban: ninguna llamada más
+
+
+def test_a_429_on_a_batch_waits_and_retries_the_same_batch_without_losing_the_previous_ones(measure, monkeypatch):
+    class QuotaError(Exception):
+        def __init__(self):
+            super().__init__("límite de uso de Gemini alcanzado en los embeddings (429).")
+            self.status_code = 429
+
+    class Throttled:
+        model = "embeddings-falsos"
+
+        def __init__(self):
+            self.batches = []
+            self.failures_left = 2
+
+        def embed_documents(self, texts):
+            self.batches.append(list(texts))
+            if len(self.batches) > 1 and self.failures_left:  # el segundo lote choca dos veces con la cuota
+                self.failures_left -= 1
+                raise QuotaError()
+            return [[float(len(text)), 1.0] for text in texts]
+
+    monkeypatch.setattr(measure, "EMBEDDING_RETRY_WAIT", 0)
+    embedder = Throttled()
+    texts = ["a", "bb", "ccc"]
+    matrix = measure.EmbeddingSimilarity(embedder, batch_size=2, show_progress=False)(texts)
+
+    expected = measure.EmbeddingSimilarity(Throttled(), batch_size=3, show_progress=False)(texts)  # sin 429
+    assert matrix == expected
+    assert embedder.batches == [["a", "bb"], ["ccc"], ["ccc"], ["ccc"]]  # el primer lote no se vuelve a pedir

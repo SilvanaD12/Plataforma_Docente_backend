@@ -103,6 +103,8 @@ MAX_MEASURED_CONCEPTS = 20
 MAX_EXAMPLES = 5
 MAX_CALIBRATION_SENTENCE_PAIRS = 500
 EMBEDDING_BATCH = 100
+EMBEDDING_RETRIES = 10  # reintentos de un lote de embeddings ante 429
+EMBEDDING_RETRY_WAIT = 65  # segundos: la cuota de Gemini se repone por minuto
 # Campos de la estructura que son títulos o encabezados, no oraciones.
 HEADING_KEYS = frozenset({"title", "titulo", "headline", "heading", "central", "label", "caption", "name"})
 MODES = ("baseline", "plan")
@@ -214,12 +216,25 @@ class EmbeddingSimilarity:
         missing = [text for text in dict.fromkeys(texts) if text not in self._cache]
         for start in range(0, len(missing), self._batch_size):
             batch = missing[start:start + self._batch_size]
-            for text, vector in zip(batch, self._embedder.embed_documents(batch)):
+            for text, vector in zip(batch, self._embed_with_retry(batch)):
                 self._cache[text] = vector
             self.calls += 1
             if self._show_progress and len(missing) > self._batch_size:
                 progress(f"Embeddings: {min(start + self._batch_size, len(missing))}/{len(missing)} textos")
         return [self._cache[text] for text in texts]
+
+    def _embed_with_retry(self, batch: Sequence[str]) -> list[list[float]]:
+        """Ante un 429 (cuota por minuto de los embeddings) espera y reintenta el mismo lote, sin perder lo calculado."""
+        for attempt in range(1, EMBEDDING_RETRIES + 1):
+            try:
+                return self._embedder.embed_documents(list(batch))
+            except Exception as exc:  # AIProviderError del adaptador de Gemini
+                if getattr(exc, "status_code", None) != 429 or attempt == EMBEDDING_RETRIES:
+                    raise
+                progress(f"Embeddings: límite de uso (429); espero {EMBEDDING_RETRY_WAIT} s "
+                         f"(intento {attempt} de {EMBEDDING_RETRIES})")
+                time.sleep(EMBEDDING_RETRY_WAIT)
+        raise RuntimeError("sin intentos de embeddings")
 
     def __call__(self, texts: Sequence[str]) -> list[list[float]]:
         vectors = self.vectors(texts)

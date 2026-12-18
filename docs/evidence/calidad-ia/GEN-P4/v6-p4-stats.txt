@@ -1,0 +1,44 @@
+Línea base: v6-gemini-baseline-gen.json (10 corridas) · similitud: lexical (provisional: Jaccard de most_similar, sin REV-P3)
+Con plan:   v6-gemini-plan-gen.json (8 corridas) · similitud: lexical (provisional: Jaccard de most_similar, sin REV-P3)
+Umbral de oración: 0.6 (línea base) / 0.6 (plan)
+AVISO: no hay recálculo con embeddings; las cifras son provisionales (similitud léxica).
+
+Línea base, por corrida:
+  run  IA/resp  plan   oraciones  entre tipos  tasa      oraciones IA  entre tipos IA  reexplicados
+    1  6/2      —             64           10   15.62 %            40               2             1
+    2  6/2      —             68            8   11.76 %            47               0             0
+    3  5/3      —             77            4    5.19 %            41               0             0
+    4  5/3      —             65            8   12.31 %            37               0             0
+    5  6/2      —             67            2    2.99 %            53               0             1
+    6  8/0      —             56            2    3.57 %            56               2             1
+    7  8/0      —             45            0    0.00 %            45               0             0
+    8  6/2      —             61            0    0.00 %            43               0             2
+    9  7/1      —             62            3    4.84 %            56               2             1
+   10  6/2      —             67            8   11.94 %            46               0             1
+
+Con plan, por corrida:
+  run  IA/resp  plan   oraciones  entre tipos  tasa      oraciones IA  entre tipos IA  reexplicados
+    1  5/3      ai            68            2    2.94 %            38               0             1
+    2  1/7      ai            49            2    4.08 %             4               0             0
+    3  6/2      ai            55            0    0.00 %            49               0             0
+    4  5/3      ai            67            4    5.97 %            31               0             2
+    5  6/2      ai            50            3    6.00 %            34               0             1
+    6  7/1      ai            56            0    0.00 %            55               0             0
+    7  3/5      ai            45            2    4.44 %            18               0             0
+    8  1/7      ai            53            4    7.55 %             6               0             1
+
+Todos los recursos:
+  mediana línea base 5.02 % · mediana con plan 4.26 %
+  media línea base 6.82 % · media con plan 3.87 %
+  n = 10 frente a 8 · U = 50
+  p exacto por permutación: unilateral = 0.1972 · bilateral = 0.3925
+  scipy asymptotic (corrección por empates y continuidad): unilateral = 0.1981 · bilateral = 0.3962
+  biserial por rangos = 0.25 · r = z/√N = 0.21
+
+aiOnly (solo recursos del modelo):
+  mediana línea base 0.00 % · mediana con plan 0.00 %
+  media línea base 1.21 % · media con plan 0.00 %
+  n = 10 frente a 8 · U = 52
+  p exacto por permutación: unilateral = 0.1471 · bilateral = 0.2157
+  scipy asymptotic (corrección por empates y continuidad): unilateral = 0.0577 · bilateral = 0.1153
+  biserial por rangos = 0.30 · r = z/√N = 0.39

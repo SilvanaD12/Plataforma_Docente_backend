@@ -125,7 +125,8 @@ Con PostgreSQL en Docker, los mismos comandos de la pila local de [QA-17](../005
 **Tiempo del plan (T020, [quickstart V9](quickstart.md#v9--tiempos)).** Con el backend de arriba (`LLM_PROVIDER=rules`), en otra terminal desde `backend/`:
 
 ```bash
-export EVAL_EMAIL=latencia.plan@correo.pe EVAL_PASSWORD=clave-segura-9
+export EVAL_EMAIL=latencia.plan@correo.pe
+read -rs EVAL_PASSWORD && export EVAL_PASSWORD   # la contraseña no queda en el historial
 .venv/bin/python scripts/measure_plan_latency.py --api http://127.0.0.1:8000   # 20 planes de la secuencia de V1
 ```
 
@@ -146,7 +147,7 @@ Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada
 - `GENERATION_REQUIRE_PLAN=true` tiene prioridad: el pedido sin plan se rechaza con `422 PLAN_REQUIRED` aunque el interruptor esté en `false`.
 - Un plan aprobado (`{planId, planVersion}`) se genera igual con los dos valores.
 
-**El modelo, siempre explícito.** Toda medición (P4, Ragas, carga) define `LLM_MODEL` con el modelo de generación de producción, `gemini-3.5-flash-lite`, que es también el modelo por defecto del código y el de Render. El juez de Ragas usa `gemini-3.8-flash`: solo califica y no tiene el tope de 60 s de la generación. El 17/12/2026 se probó `gemini-3.8-flash` para generar y se descartó: en el piloto de GEN-P4 los 8 pasos cayeron al generador por reglas por errores 503, 429 y tiempos de espera de Google. Sin `LLM_MODEL` el backend ya usa `gemini-3.5-flash-lite`; la v5 se corrió con el modelo por defecto anterior (`gemini-3.8-flash`), con otros tiempos y mucho más respaldo, y se descartó ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
+**El modelo, siempre explícito.** Toda medición (P4, Ragas, carga) define `LLM_MODEL` con el modelo de generación de producción, `gemini-3.5-flash-lite`, que es también el modelo por defecto del código y el de Render, y el que se declara en el informe. Es el mismo con el que se midieron la v1 a la v4. El juez de Ragas usa `gemini-3.8-flash`: solo califica y no tiene el tope de 60 s de la generación. El 17/12/2026 se probó `gemini-3.8-flash` para generar y se descartó: en el piloto de GEN-P4 los 8 pasos cayeron al generador por reglas por errores 503, 429 y tiempos de espera de Google (0 de 8 pasos con IA), y una llamada mínima tardó 3 min 10 s, frente a 2,1 s con `gemini-3.5-flash-lite` ([evidencia de la v6](../../docs/evidence/calidad-ia/GEN-P4/README.md)). Sin `LLM_MODEL` el backend ya usa `gemini-3.5-flash-lite`; la v5 se corrió con el modelo por defecto anterior (`gemini-3.8-flash`), con otros tiempos y mucho más respaldo, y se descartó ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
 
 **Las dos corridas usan el mismo código, el mismo servidor y la misma base**, con Gemini y el corpus de T067; solo cambia `GENERATION_IMPLICIT_PLAN` al arrancar el backend. Así la diferencia medida es la del plan, no la de otras correcciones del código. Desde `backend/`, con la clave local de Gemini en la terminal del backend (nunca en Render):
 
@@ -167,7 +168,8 @@ GENERATION_IMPLICIT_PLAN=true .venv/bin/python -m uvicorn platform5e.main:create
 ```bash
 # Otra terminal, mientras corre cada backend. La cuenta debe ser siempre la misma: la que crea los pedidos es la
 # única que puede leerlos después para recalcular o calibrar (otra cuenta recibe 404).
-export EVAL_EMAIL=duplicacion.p4@correo.pe EVAL_PASSWORD=clave-segura-9
+export EVAL_EMAIL=duplicacion.p4@correo.pe
+read -rs EVAL_PASSWORD && export EVAL_PASSWORD   # la contraseña no queda en el historial
 # Con el backend 1 (línea base)
 .venv/bin/python evaluation/measure_duplication.py --mode baseline --corpus evaluation/corpus_t067 --runs 5 \
   --quantity 2 --threshold 0.885 --sentence-threshold 0.865 --out ../docs/evidence/calidad-ia/GEN-P4/v4-gemini-baseline.json
@@ -185,7 +187,8 @@ export EVAL_EMAIL=duplicacion.p4@correo.pe EVAL_PASSWORD=clave-segura-9
 **Medición final (v5).** Las dos corridas con los arreglos de T027, 5 corridas por modo, los umbrales de `calibration-v2.json` y la fidelidad. En la terminal de la medición hacen falta Ragas (`pip install -r evaluation/requirements.txt` en el entorno de la medición, como para `run_ragas.py`) y la clave del juez; sin Ragas o sin clave, la medición se detiene antes de generar.
 
 ```bash
-export EVAL_EMAIL=duplicacion.p4@correo.pe EVAL_PASSWORD=clave-segura-9
+export EVAL_EMAIL=duplicacion.p4@correo.pe
+read -rs EVAL_PASSWORD && export EVAL_PASSWORD   # la contraseña no queda en el historial
 read -rs GEMINI_API_KEY && export GEMINI_API_KEY   # el juez de run_ragas.py; la clave no queda en el historial
 # Con el backend 1 (línea base, GENERATION_IMPLICIT_PLAN=false)
 .venv/bin/python evaluation/measure_duplication.py --mode baseline --corpus evaluation/corpus_t067 --runs 5 \
