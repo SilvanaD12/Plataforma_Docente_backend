@@ -26,7 +26,7 @@ La hoja «Instrucciones» de cada archivo los repite.
 - **Error de contenido (Sí/No).** Si el recurso dice algo técnicamente falso, esté o no en los fragmentos.
 
 Las hojas no muestran la puntuación del juez automático, para que no influya. Esa puntuación está en
-`recursos.csv` y la usa solo el script.
+`resources.csv` y la usa solo el script.
 
 ## Cálculo
 
@@ -36,7 +36,7 @@ python calcular_kappa.py <carpeta con las 4 hojas completas>
 
 El script calcula el kappa de Cohen por pareja y en total (meta del I4: κ ≥ 0,41), el acuerdo
 porcentual y la correlación de Spearman entre la media humana y el juez (Ragas Faithfulness,
-gemini-3.8-flash). Escribe `resultados.md` y `resultados.csv` en esa carpeta. Solo necesita `openpyxl`.
+gemini-3.8-flash). Escribe `results.md` y `results.csv` en esa carpeta. Solo necesita `openpyxl`.
 
 ## Reglas del proceso
 

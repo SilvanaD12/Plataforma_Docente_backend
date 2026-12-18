@@ -1,16 +1,20 @@
 """Acuerdo entre anotadores (kappa de Cohen) para la anotación manual de fidelidad.
 
 Uso:
-    python calcular_kappa.py <carpeta con las 4 hojas completas> [recursos.csv]
+    python calcular_kappa.py <carpeta con las 4 hojas completas> [resources.csv]
 
 Lee anotacion_P1_*.xlsx y anotacion_P2_*.xlsx (dos por pareja), calcula por pareja
 y en total el kappa de Cohen de la fidelidad (0, 1, 2) y del error de contenido (Sí/No),
 y compara la media de las dos personas con la puntuación del juez automático.
-Escribe resultados.md y resultados.csv en la carpeta de las hojas.
+Escribe results.md y results.csv en la carpeta de las hojas.
 Solo necesita openpyxl.
 """
-import csv, glob, os, sys
+import csv
+import glob
+import os
+import sys
 from collections import Counter
+
 from openpyxl import load_workbook
 
 META = 0.41
@@ -41,15 +45,15 @@ def kappa(a, b):
 
 
 def rangos(v):
-    orden = sorted(range(len(v)), key=lambda i: v[i])
+    order = sorted(range(len(v)), key=lambda i: v[i])
     r = [0.0] * len(v)
     i = 0
-    while i < len(orden):
+    while i < len(order):
         j = i
-        while j + 1 < len(orden) and v[orden[j + 1]] == v[orden[i]]:
+        while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
             j += 1
         for t in range(i, j + 1):
-            r[orden[t]] = (i + j) / 2 + 1
+            r[order[t]] = (i + j) / 2 + 1
         i = j + 1
     return r
 
@@ -71,8 +75,9 @@ def landis(k):
 
 def main():
     carpeta = sys.argv[1]
-    maestro = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "recursos.csv")
-    juez = {r["id"]: float(r["juez_fidelidad"]) for r in csv.DictReader(open(maestro, encoding="utf-8"))}
+    maestro = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "resources.csv")
+    with open(maestro, encoding="utf-8") as f:
+        juez = {r["id"]: float(r["juez_fidelidad"]) for r in csv.DictReader(f)}
     filas, lineas, todos_a, todos_b, err_a, err_b = [], [], [], [], [], []
     for par in ("P1", "P2"):
         hojas = sorted(glob.glob(os.path.join(carpeta, f"anotacion_{par}_*.xlsx")))
@@ -97,7 +102,7 @@ def main():
     ke, poe = kappa(err_a, err_b)
     media = [f[9] for f in filas]; jz = [f[10] for f in filas]
     rho = spearman(media, jz)
-    with open(os.path.join(carpeta, "resultados.csv"), "w", newline="", encoding="utf-8") as f:
+    with open(os.path.join(carpeta, "results.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["id", "pareja", "anotador_a", "fidelidad_a", "error_a", "anotador_b", "fidelidad_b", "error_b", "acuerdo", "media_humana", "juez"])
         w.writerows(filas)
@@ -109,9 +114,10 @@ def main():
         f"| **Total** | {len(todos_a)} | {po:.1%} | **{k:.3f}** | {poe:.1%} | {ke:.3f} |", "",
         f"Correlación de Spearman entre la media de las dos personas y la puntuación del juez automático (Ragas Faithfulness, gemini-3.8-flash): ρ = {rho:.3f}.", "",
         "Escala de Landis y Koch: ≤0,20 leve; 0,21–0,40 aceptable; 0,41–0,60 moderado; 0,61–0,80 sustancial; >0,80 casi perfecto.",
-        "El detalle por recurso está en `resultados.csv`.",
+        "El detalle por recurso está en `results.csv`.",
     ]
-    open(os.path.join(carpeta, "resultados.md"), "w", encoding="utf-8").write("\n".join(md) + "\n")
+    with open(os.path.join(carpeta, "results.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(md) + "\n")
     print("\n".join(md))
 
 
