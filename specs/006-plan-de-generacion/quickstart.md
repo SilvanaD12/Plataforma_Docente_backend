@@ -47,7 +47,7 @@ export EVAL_EMAIL=latencia.plan@correo.pe EVAL_PASSWORD=clave-segura-9
 
 **Resultado con reglas (T020, 25/11/2026):** 20 de 20 planes creados, sin fallos ni problemas de validación; p50 34,4 ms, p95 40,8 ms y máximo 49,1 ms, todos del planificador por reglas. Cumple la meta (p95 < 1 s). Evidencia en [`docs/evidence/calidad-ia/GEN-P1/`](../../docs/evidence/calidad-ia/GEN-P1/README.md).
 
-Prepara la unidad con `corpus_t067`, crea 20 planes seguidos (sin aprobarlos ni generar), imprime p50, p95 y máximo, cuántos fallaron y qué planificador armó cada plan (`generator.usesAi`, `fallback` y `attempts`), y guarda el informe en `evaluation/results/plan-latency-<planificador>-<fecha>.json`. Solo corre contra un backend local (`localhost`, `127.0.0.1` o `::1`). **Con Gemini (opcional, sin medir para no gastar créditos del proveedor):** el mismo comando con el backend en `LLM_PROVIDER=gemini` y `LLM_MODEL=gemini-3.8-flash` (el de producción desde el 17/12/2026), con la clave local y nunca en Render.
+Prepara la unidad con `corpus_t067`, crea 20 planes seguidos (sin aprobarlos ni generar), imprime p50, p95 y máximo, cuántos fallaron y qué planificador armó cada plan (`generator.usesAi`, `fallback` y `attempts`), y guarda el informe en `evaluation/results/plan-latency-<planificador>-<fecha>.json`. Solo corre contra un backend local (`localhost`, `127.0.0.1` o `::1`). **Con Gemini (opcional, sin medir para no gastar créditos del proveedor):** el mismo comando con el backend en `LLM_PROVIDER=gemini` y `LLM_MODEL=gemini-3.5-flash-lite` (el de producción), con la clave local y nunca en Render.
 
 ## V10 · Duplicación (P4)
 

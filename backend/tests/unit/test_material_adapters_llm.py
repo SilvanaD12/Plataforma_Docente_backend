@@ -137,7 +137,7 @@ def test_gemini_sends_instructions_and_reads_the_text():
     generator = GeminiLanguageModel("gemini", "clave", client=client)
     output = generator.generate(TEST_GENERATION_CONTEXT)
     assert output == EXPECTED_LLM_OUTPUT
-    assert requests[0].url.path.endswith("/models/gemini-3.8-flash:generateContent")
+    assert requests[0].url.path.endswith("/models/gemini-3.5-flash-lite:generateContent")
     assert requests[0].headers["x-goog-api-key"] == "clave"
     payload = json.loads(requests[0].content)
     assert payload["generationConfig"]["responseMimeType"] == "application/json"

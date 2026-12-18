@@ -129,7 +129,7 @@ export EVAL_EMAIL=latencia.plan@correo.pe EVAL_PASSWORD=clave-segura-9
 .venv/bin/python scripts/measure_plan_latency.py --api http://127.0.0.1:8000   # 20 planes de la secuencia de V1
 ```
 
-Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada plan (`generator.usesAi` y `attempts`), y guarda el informe en `evaluation/results/plan-latency-rules-<fecha>.json`. Solo corre contra `localhost`, `127.0.0.1` o `::1`. Con Gemini (opcional): el mismo comando con el backend en `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.8-flash` (el de producción desde el 17/12/2026) y la clave local.
+Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada plan (`generator.usesAi` y `attempts`), y guarda el informe en `evaluation/results/plan-latency-rules-<fecha>.json`. Solo corre contra `localhost`, `127.0.0.1` o `::1`. Con Gemini (opcional): el mismo comando con el backend en `LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-3.5-flash-lite` (el de producción) y la clave local.
 
 ## Medición de P4
 
@@ -146,14 +146,14 @@ Imprime p50, p95 y máximo de `POST /generation-plans` y el planificador de cada
 - `GENERATION_REQUIRE_PLAN=true` tiene prioridad: el pedido sin plan se rechaza con `422 PLAN_REQUIRED` aunque el interruptor esté en `false`.
 - Un plan aprobado (`{planId, planVersion}`) se genera igual con los dos valores.
 
-**El modelo, siempre explícito.** Toda medición (P4, Ragas, carga) define `LLM_MODEL` con el modelo de producción del momento. Las corridas de P4 se hicieron con `gemini-3.5-flash-lite`, el que tenía Render hasta el 17/12/2026; desde esa fecha producción usa `gemini-3.8-flash`, el modelo por defecto del código, y una medición nueva debe usar ese. Sin `LLM_MODEL`, el backend usa el modelo por defecto del código (`gemini-3.8-flash`): así se corrió la v5, con otros tiempos y mucho más respaldo, y se descartó ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
+**El modelo, siempre explícito.** Toda medición (P4, Ragas, carga) define `LLM_MODEL` con el modelo de generación de producción, `gemini-3.5-flash-lite`, que es también el modelo por defecto del código y el de Render. El juez de Ragas usa `gemini-3.8-flash`: solo califica y no tiene el tope de 60 s de la generación. El 17/12/2026 se probó `gemini-3.8-flash` para generar y se descartó: en el piloto de GEN-P4 los 8 pasos cayeron al generador por reglas por errores 503, 429 y tiempos de espera de Google. Sin `LLM_MODEL` el backend ya usa `gemini-3.5-flash-lite`; la v5 se corrió con el modelo por defecto anterior (`gemini-3.8-flash`), con otros tiempos y mucho más respaldo, y se descartó ([research R7](research.md#r7-medición-de-la-duplicación-p4)).
 
 **Las dos corridas usan el mismo código, el mismo servidor y la misma base**, con Gemini y el corpus de T067; solo cambia `GENERATION_IMPLICIT_PLAN` al arrancar el backend. Así la diferencia medida es la del plan, no la de otras correcciones del código. Desde `backend/`, con la clave local de Gemini en la terminal del backend (nunca en Render):
 
 ```bash
 # Terminal del backend: misma base para las dos corridas
 export DATABASE_URL="sqlite:///$(pwd)/p4.db" LLM_PROVIDER=gemini GENERATION_REQUIRE_PLAN=false
-export LLM_MODEL=gemini-3.5-flash-lite   # el que tenía Render al medir P4; para medir de nuevo, gemini-3.8-flash
+export LLM_MODEL=gemini-3.5-flash-lite   # el de producción y el del código
 read -rs LLM_API_KEY && export LLM_API_KEY   # la clave no queda en el historial
 
 # 1. Línea base: GENERATION_IMPLICIT_PLAN=false (solo para medir)
