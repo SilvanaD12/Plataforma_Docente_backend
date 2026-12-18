@@ -247,7 +247,7 @@ def create_application() -> FastAPI:
     llm_api_key = read_setting("LLM_API_KEY").strip() or None
     llm_provider = (read_setting("LLM_PROVIDER") or ("gemini" if llm_api_key else "rules")).lower().strip()
     gemini_configured = llm_provider not in {"rules", "reglas"} and bool(llm_api_key)
-    gemini_model = read_setting("LLM_MODEL").strip() or "gemini-3.8-flash"
+    gemini_model = read_setting("LLM_MODEL").strip() or "gemini-3.5-flash-lite"
     gemini_base_url = read_setting("LLM_BASE_URL").strip() or None
 
     dependency_probes = [

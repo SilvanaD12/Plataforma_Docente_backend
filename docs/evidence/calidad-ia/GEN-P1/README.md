@@ -35,4 +35,4 @@ Datos: [`plan-latency-rules.json`](plan-latency-rules.json), copia de `backend/e
 
 ## Gemini (opcional, sin medir)
 
-La parte de V9 con Gemini (p95 < 30 s) es opcional y no se midió, para no gastar créditos del proveedor. Para medirla: el mismo comando con el backend en `LLM_PROVIDER=gemini` y `LLM_MODEL=gemini-3.8-flash` (el de producción desde el 17/12/2026), con la clave local y nunca en Render.
+La parte de V9 con Gemini (p95 < 30 s) es opcional y no se midió, para no gastar créditos del proveedor. Para medirla: el mismo comando con el backend en `LLM_PROVIDER=gemini` y `LLM_MODEL=gemini-3.5-flash-lite` (el de producción), con la clave local y nunca en Render.

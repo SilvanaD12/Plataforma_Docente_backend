@@ -17,7 +17,7 @@ Difficulty = Literal["basica", "intermedia", "avanzada"]
 
 
 class GeneratorInfo(ApiResponse):
-    description: str = Field(examples=["Gemini (gemini-3.8-flash)"])
+    description: str = Field(examples=["Gemini (gemini-3.5-flash-lite)"])
     uses_ai: bool = Field(description="False when the rule-based generator is active.")
     provider: str = Field(examples=["gemini", "rules"])
     model: str | None = None
