@@ -27,7 +27,7 @@ from platform5e.infrastructure.llm.call_deadline import (
 )
 
 DEFAULT_MODELS: dict[str, str] = {
-    "gemini": "gemini-3.8-flash",  # gemini-2.5-flash responde 404 a las claves nuevas
+    "gemini": "gemini-3.5-flash-lite",  # 3.8-flash: 503, 429 y ReadTimeout en el plan gratuito (piloto GEN-P4, 17/12/2026); 2.5-flash: 404
     "anthropic": "claude-sonnet-5-5",
     "openai": "gpt-5.4-mini",
 }
